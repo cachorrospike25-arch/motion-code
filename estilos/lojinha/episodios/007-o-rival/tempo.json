@@ -1,0 +1,74 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "gancho",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 3.773,
+   "fala": {
+    "t0": 0.25,
+    "t1": 3.523,
+    "texto": "Abriram uma loja igualzinha à sua. Bem na frente."
+   }
+  },
+  {
+   "cena": "clientes",
+   "entrada": null,
+   "t0": 3.773,
+   "t1": 8.973,
+   "fala": {
+    "t0": 3.973,
+    "t1": 7.609,
+    "texto": "Mesmo chaveiro, por R$ 7. O seu custa R$ 10."
+   }
+  },
+  {
+   "cena": "vazio",
+   "entrada": null,
+   "t0": 8.973,
+   "t1": 12.773,
+   "fala": {
+    "t0": 9.173,
+    "t1": 10.991,
+    "texto": "No dia seguinte: zero clientes."
+   }
+  },
+  {
+   "cena": "conta",
+   "entrada": null,
+   "t0": 12.773,
+   "t1": 18.314,
+   "fala": {
+    "t0": 12.973,
+    "t1": 18.064,
+    "texto": "Mas faz a conta: ele lucra só R$ 2 por venda. Você, R$ 5."
+   }
+  },
+  {
+   "cena": "final",
+   "entrada": null,
+   "t0": 18.314,
+   "t1": 23.514,
+   "fala": {
+    "t0": 18.514,
+    "t1": 22.878,
+    "texto": "E agora? Baixa pra R$ 6 ou mantém R$ 10 com brinde?"
+   }
+  },
+  {
+   "cena": "fim",
+   "entrada": null,
+   "t0": 23.514,
+   "t1": 26.873,
+   "fala": {
+    "t0": 23.714,
+    "t1": 26.623,
+    "texto": "Comenta 6 ou brinde e segue o perfil."
+   }
+  }
+ ],
+ "total": 26.873,
+ "episodio": 7
+}

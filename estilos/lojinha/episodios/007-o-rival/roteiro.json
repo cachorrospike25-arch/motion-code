@@ -1,0 +1,17 @@
+{
+ "titulo": "Abriram uma loja igual à sua, bem na frente",
+ "episodio": 7,
+ "formato": "9:16",
+ "fps": 30,
+ "voz": "narrador",
+ "respiro": 0.25,
+ "financas": "vídeo independente (a votação do 006 segue aberta). Caixa R$ 200, estoque 20 chaveiros, custo R$ 5, seu preço R$ 10 (lucro R$ 5 por venda). O rival da frente vende o mesmo chaveiro a R$ 7 (lucro R$ 2). Clientes do dia: 12 → 3 → 0. Gancho: baixar pra R$ 6 (lucro R$ 1) ou manter R$ 10 com brinde.",
+ "atos": [
+  {"cena": "gancho", "dura": 3.4, "narracao": {"em": 0.25, "texto": "Abriram uma loja igualzinha à sua. Bem na frente."}},
+  {"cena": "clientes", "dura": 5.2, "narracao": {"em": 0.2, "texto": "Mesmo chaveiro, por R$ 7. O seu custa R$ 10.", "voz_texto": "Mesmo chaveiro, por sete reais. O seu custa dez."}},
+  {"cena": "vazio", "dura": 3.8, "narracao": {"em": 0.2, "texto": "No dia seguinte: zero clientes."}},
+  {"cena": "conta", "dura": 5.4, "narracao": {"em": 0.2, "texto": "Mas faz a conta: ele lucra só R$ 2 por venda. Você, R$ 5.", "voz_texto": "Mas faz a conta: ele lucra só dois reais por venda. Você, cinco."}},
+  {"cena": "final", "dura": 5.2, "narracao": {"em": 0.2, "texto": "E agora? Baixa pra R$ 6 ou mantém R$ 10 com brinde?", "voz_texto": "E agora? Baixa pra seis reais ou mantém dez com brinde?"}},
+  {"cena": "fim", "dura": 3.2, "narracao": {"em": 0.2, "texto": "Comenta 6 ou brinde e segue o perfil.", "voz_texto": "Comenta seis ou brinde e segue o perfil."}}
+ ]
+}

@@ -144,18 +144,25 @@ function c5(t){ // CTA
  g.fillStyle=INK;g.fillRect(0,0,W,H);poeira(t,'#3A3740');
  rotulo('// PRÓXIMO PASSO',90,300,ORG,t/.5);
  linha('Chama no',90,450,130,CREAM,(t-.05)/.45);
- linha('WhatsApp.',90,640,190,ORG,(t-.18)/.5,'serif');
+ linha('Direct.',90,660,220,ORG,(t-.18)/.5,'serif');
+ aviao(t);
  // botão
  const ap=eb((t-.45)/.5),tq=cl((t-1.25)/.6),pr=tq>0&&tq<.25?.94:1;
  if(ap>0){g.save();g.translate(W/2,1000);g.scale(ap*pr,ap*pr);
   g.save();g.shadowColor='rgba(255,90,31,.55)';g.shadowBlur=60;rr(-400,-100,800,200,100);g.fillStyle=ORG;g.fill();g.restore();
-  g.fillStyle=INK;g.font=fonte(70);g.textAlign='center';g.textBaseline='middle';g.fillText('QUERO O TESTE  →',0,6);g.restore()}
+  g.fillStyle=INK;g.font=fonte(70);g.textAlign='center';g.textBaseline='middle';g.fillText('MANDA “QUERO”  →',0,6);g.restore()}
  if(t>.9){const mv=eo((t-.9)/.4);dedo(W/2+150+(1-mv)*250,1045+(1-mv)*320,tq,CREAM)}
  // linhas finais
  const a=cl((t-1.4)/.3);g.save();g.globalAlpha=a;g.textAlign='center';
- g.font=fonte(34,'mono');g.fillStyle=CREAM;g.fillText('↑ LINK NA BIO',W/2,1230);
+ g.font=fonte(34,'mono');g.fillStyle=CREAM;g.fillText('NO DIRECT DO INSTAGRAM',W/2,1230);
  rr(W/2-250,1310,500,100,50);g.lineWidth=4;g.strokeStyle=CREAM;g.stroke();g.font=fonte(46);g.fillStyle=CREAM;g.fillText('+ Segue o perfil',W/2,1376);g.restore();
 }
+function aviao(t){ // aviãozinho do direct: entra ao lado do título e sai voando depois do toque
+ const a=eb((t-.35)/.5);if(a<=0)return;const f=cl((t-1.4)/1.0),fe=f*f;
+ g.save();g.translate(860+fe*400,540-fe*500);g.rotate(-.35-fe*.3);g.scale(a,a);
+ g.fillStyle=CREAM;g.beginPath();g.moveTo(-90,10);g.lineTo(100,-70);g.lineTo(20,90);g.lineTo(0,25);g.closePath();g.fill();
+ g.strokeStyle=INK;g.lineWidth=8;g.lineJoin='round';g.beginPath();g.moveTo(0,25);g.lineTo(100,-70);g.stroke();g.restore();
+ if(f>0&&f<1){g.save();g.strokeStyle=ORG;g.lineWidth=5;g.setLineDash([14,16]);g.globalAlpha=1-f;g.beginPath();g.moveTo(860,540);g.quadraticCurveTo(980,520,860+fe*400,540-fe*500);g.stroke();g.restore()}}
 const CENAS=[c1,c2,c3,c4,c5];
 function corte(t){ // painel diagonal que varre nos cortes
  for(let i=1;i<5;i++){const d=t-Q[i];if(d>-.28&&d<.28){const p=d<0?eio((d+.28)/.28):1+eio(d/.28);

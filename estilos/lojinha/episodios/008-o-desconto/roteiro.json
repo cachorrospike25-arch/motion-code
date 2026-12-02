@@ -1,0 +1,18 @@
+{
+ "titulo": "O cliente que pede desconto em tudo",
+ "episodio": 8,
+ "formato": "9:16",
+ "fps": 30,
+ "voz": "narrador",
+ "respiro": 0.15,
+ "palavras_por_segundo": 3.2,
+ "financas": "vídeo independente, curto (~20 s), feito para compartilhar (marcar o amigo). Chaveiro: custo R$ 5, preço R$ 10, lucro R$ 5. O cliente pede por R$ 5 (50% de desconto): lucro R$ 0. Gancho: dá desconto ou diz não? Comentar DÁ ou NÃO.",
+ "atos": [
+  {"cena": "gancho", "dura": 2.2, "narracao": {"em": 0.1, "texto": "Todo dono de loja conhece esse cliente."}},
+  {"cena": "pedido", "dura": 3.0, "narracao": {"em": 0.1, "texto": "Leva por R$ 5? Eu sou cliente fiel!", "voz_texto": "Leva por cinco reais? Eu sou cliente fiel!"}},
+  {"cena": "insiste", "dura": 3.0, "narracao": {"em": 0.1, "texto": "E ainda quer levar dois pelo preço de um.", "voz_texto": "E ainda quer levar dois pelo preço de um."}},
+  {"cena": "conta", "dura": 4.0, "narracao": {"em": 0.1, "texto": "O chaveiro custou R$ 5. Vendendo a R$ 5, seu lucro é zero.", "voz_texto": "O chaveiro custou cinco reais. Vendendo a cinco, seu lucro é zero."}},
+  {"cena": "final", "dura": 3.6, "narracao": {"em": 0.1, "texto": "Dá desconto ou diz não? Marca aquele amigo que pede desconto em tudo."}},
+  {"cena": "fim", "dura": 2.4, "narracao": {"em": 0.1, "texto": "Comenta dá ou não e segue o perfil.", "voz_texto": "Comenta dá ou não, e segue o perfil."}}
+ ]
+}

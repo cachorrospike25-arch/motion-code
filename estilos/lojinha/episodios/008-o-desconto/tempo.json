@@ -1,0 +1,74 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "gancho",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 2.438,
+   "fala": {
+    "t0": 0.1,
+    "t1": 2.288,
+    "texto": "Todo dono de loja conhece esse cliente."
+   }
+  },
+  {
+   "cena": "pedido",
+   "entrada": null,
+   "t0": 2.438,
+   "t1": 5.438,
+   "fala": {
+    "t0": 2.538,
+    "t1": 5.038,
+    "texto": "Leva por R$ 5? Eu sou cliente fiel!"
+   }
+  },
+  {
+   "cena": "insiste",
+   "entrada": null,
+   "t0": 5.438,
+   "t1": 8.501,
+   "fala": {
+    "t0": 5.538,
+    "t1": 8.351,
+    "texto": "E ainda quer levar dois pelo preço de um."
+   }
+  },
+  {
+   "cena": "conta",
+   "entrada": null,
+   "t0": 8.501,
+   "t1": 12.814,
+   "fala": {
+    "t0": 8.601,
+    "t1": 12.664,
+    "texto": "O chaveiro custou R$ 5. Vendendo a R$ 5, seu lucro é zero."
+   }
+  },
+  {
+   "cena": "final",
+   "entrada": null,
+   "t0": 12.814,
+   "t1": 17.127,
+   "fala": {
+    "t0": 12.914,
+    "t1": 16.977,
+    "texto": "Dá desconto ou diz não? Marca aquele amigo que pede desconto em tudo."
+   }
+  },
+  {
+   "cena": "fim",
+   "entrada": null,
+   "t0": 17.127,
+   "t1": 19.877,
+   "fala": {
+    "t0": 17.227,
+    "t1": 19.727,
+    "texto": "Comenta dá ou não e segue o perfil."
+   }
+  }
+ ],
+ "total": 19.877,
+ "episodio": 8
+}

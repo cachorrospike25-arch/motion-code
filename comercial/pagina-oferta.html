@@ -2,134 +2,318 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Fraunces:ital,wght@1,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Fraunces:ital,wght@1,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* Layout: coluna única estreita, feita para abrir pelo link da bio no celular. Cores do Story S1. */
+/* Layout: coluna central de 680px; o pedido guiado é o centro da página. Sem servidor: tudo roda no navegador e termina no direct. */
 :root{
-  --bg:#121115; --card:#1c1b21; --line:#34323c; --fg:#F3EDE2; --muted:#A9A396;
-  --acc:#FF5A1F; --acc-fg:#121115; --hi:#FFD23F;
+  --bg:#F6F2EA; --surface:#FFFDF8; --line:#E2D9C6; --fg:#0E1A2B; --muted:#5E6573;
+  --acc:#9A6F25; --acc-strong:#0E1A2B; --on-acc:#FFFDF8; --soft:#EFE5D0; --ok:#2E7D5B; --err:#B3261E;
   --sans:Inter,"Helvetica Neue",Arial,sans-serif; --serif:Fraunces,Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#F3EDE2;--card:#FBF8F2;--line:#D9D1C2;--fg:#121115;--muted:#6B665B;--acc-fg:#FBF8F2;--hi:#FF5A1F;color-scheme:light}}
-:root[data-theme="light"]{--bg:#F3EDE2;--card:#FBF8F2;--line:#D9D1C2;--fg:#121115;--muted:#6B665B;--acc-fg:#FBF8F2;--hi:#FF5A1F;color-scheme:light}
-:root[data-theme="dark"]{color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0B1524;--surface:#12203A;--line:#26385A;--fg:#F3EEE3;--muted:#A8B0BF;--acc:#D8B26A;--acc-strong:#D8B26A;--on-acc:#0B1524;--soft:#1A2A47;--ok:#6CC59B;--err:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0B1524;--surface:#12203A;--line:#26385A;--fg:#F3EEE3;--muted:#A8B0BF;--acc:#D8B26A;--acc-strong:#D8B26A;--on-acc:#0B1524;--soft:#1A2A47;--ok:#6CC59B;--err:#FF8A80;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--sans);padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px));padding-block:0}
-.wrap{max-width:640px;margin:0 auto}
-.eyebrow{font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-h1,h2,h3{text-wrap:balance;margin:0}
-h1{font:900 clamp(40px,11vw,64px)/.98 var(--sans);letter-spacing:-.03em;margin-top:18px}
-h1 em,h2 em{font:italic 700 1em/1 var(--serif);color:var(--acc);letter-spacing:-.01em}
-h2{font:900 clamp(28px,7.5vw,40px)/1.05 var(--sans);letter-spacing:-.02em}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--sans);padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:680px;margin:0 auto}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-.02em}
 p{margin:0}
-.hero{padding-block:56px 40px}
-.lead{margin-top:20px;font-size:19px;color:var(--muted);max-width:34em}
+em{font:italic 600 1em/1 var(--serif);color:var(--acc);letter-spacing:0}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;border-bottom:1px solid var(--line)}
+.brand{font:800 16px/1 var(--sans);letter-spacing:-.01em}
+.brand span{font:italic 600 16px/1 var(--serif);color:var(--acc)}
+.top a{font:600 14px/1 var(--sans);text-decoration:none;border:1px solid var(--line);padding:10px 14px;border-radius:999px;background:var(--surface)}
+.hero{padding-block:48px 36px}
+h1{font:900 clamp(38px,10vw,60px)/1.02 var(--sans);margin-top:16px}
+.lead{margin-top:18px;font-size:19px;color:var(--muted);max-width:34em}
 .lead b{color:var(--fg);font-weight:600}
-.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--acc-fg);text-decoration:none;font:900 18px/1 var(--sans);padding:20px 26px;border-radius:999px;margin-top:28px;min-height:56px}
-.btn:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
-.btn:hover{filter:brightness(1.08)}
-.note{font:500 13px/1.4 var(--mono);color:var(--muted);margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 16px/1 var(--sans);padding:17px 22px;border-radius:999px;text-decoration:none;min-height:52px}
+.btn.pri{background:var(--acc-strong);color:var(--bg)}
+.btn.sec{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+.btn.gold{background:var(--acc);color:var(--on-acc)}
+.btn:hover{filter:brightness(1.07)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.opt input:focus-visible+span,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;font:500 13px/1.4 var(--mono);color:var(--muted)}
 section{padding-block:44px;border-top:1px solid var(--line)}
-section>h2{margin-top:12px}
-.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
-.steps li{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+h2{font:900 clamp(27px,7vw,38px)/1.08 var(--sans);margin-top:12px}
+.sub{color:var(--muted);margin-top:10px}
+.steps{list-style:none;padding:0;margin:22px 0 0}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--line)}
 .steps li:last-child{border-bottom:0}
-.steps b{font:900 22px/1.2 var(--sans)}
-.steps .t{font:500 13px/1 var(--mono);color:var(--acc);grid-row:span 2;padding-top:6px;min-width:56px}
+.steps .t{font:500 13px/1.6 var(--mono);color:var(--acc);grid-row:span 2}
+.steps b{font:800 19px/1.3 var(--sans)}
 .steps p{color:var(--muted);grid-column:2}
-.pk{display:grid;gap:14px;margin-top:26px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px}
+.pk{display:grid;gap:12px;margin-top:22px}
+@media (min-width:640px){.pk{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .card.main{border:2px solid var(--acc)}
-.card h3{font:900 24px/1.1 var(--sans)}
-.price{font:900 44px/1 var(--sans);letter-spacing:-.03em;margin:14px 0 4px}
-.price small{font:500 15px/1 var(--mono);color:var(--muted);letter-spacing:0}
-.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--hi);color:#121115;padding:6px 10px;border-radius:999px;margin-bottom:14px}
-.card ul{padding:0;margin:16px 0 0;list-style:none;display:grid;gap:8px}
-.card li{padding-left:24px;position:relative;color:var(--muted)}
-.card li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:6px;border-left:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(-45deg)}
-.extras{margin-top:18px;color:var(--muted);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
-.chips li{border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:15px;background:var(--card)}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-summary{font:700 18px/1.3 var(--sans);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.card h3{font:800 21px/1.2 var(--sans)}
+.price{font:900 36px/1.1 var(--sans);letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
+.price small{font:500 14px/1 var(--mono);color:var(--muted);letter-spacing:0}
+.card p.d{color:var(--muted);font-size:15px}
+.card .btn{margin-top:12px;align-self:flex-start;padding:13px 18px;min-height:44px;font-size:15px}
+.badge{align-self:flex-start;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--soft);color:var(--acc);padding:6px 9px;border-radius:999px}
+.extras{margin-top:16px;color:var(--muted);font-size:15px}
+/* pedido guiado */
+.wiz{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:22px}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:20px}
+.prog i{height:5px;border-radius:9px;background:var(--line)}
+.prog i.on{background:var(--acc)}
+.stepname{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wiz h3{font:800 22px/1.25 var(--sans);margin:8px 0 18px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font:600 15px/1.3 var(--sans);margin-bottom:10px;padding:0}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{position:relative;display:block;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.opt span{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg);font-weight:600;min-height:52px}
+.opt span small{font:500 13px/1.3 var(--mono);color:var(--muted);text-align:right}
+.opt input:checked+span{border-color:var(--acc);background:var(--soft)}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font:600 15px/1.3 var(--sans)}
+.field .hint{font-size:13px;color:var(--muted)}
+input[type=text],select,textarea{width:100%;font:400 16px/1.4 var(--sans);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:13px 14px}
+textarea{resize:vertical;min-height:96px}
+.err{color:var(--err);font-size:14px;font-weight:600}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);font:800 20px/1 var(--sans);cursor:pointer}
+.qty output{font:800 20px/1 var(--sans);min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.sum{display:grid;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:15px}
+.sum div:last-child{border-bottom:0}
+.sum dt{color:var(--muted)}
+.sum dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px;flex-wrap:wrap}
+.total b{font:900 34px/1 var(--sans);font-variant-numeric:tabular-nums}
+.total span{color:var(--muted);font-size:15px}
+.msg{margin-top:16px}
+.msg textarea{font:500 14px/1.5 var(--mono);min-height:210px;background:var(--bg)}
+.howto{margin-top:14px;padding:14px;border-radius:12px;background:var(--soft);font-size:15px}
+.howto ol{margin:6px 0 0;padding-left:20px}
+.toast{margin-top:10px;font-weight:600;color:var(--ok);min-height:1.4em}
+/* atendimento */
+.search{margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:9px 13px;font:500 14px/1 var(--sans);cursor:pointer}
+.faq{margin-top:14px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font:700 17px/1.35 var(--sans);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--acc);font-weight:900;font-size:24px;line-height:1}
+summary::after{content:"+";color:var(--acc);font-weight:900;font-size:22px;line-height:1}
 details[open] summary::after{content:"–"}
-details p{margin-top:10px;color:var(--muted)}
-.faq{margin-top:20px}
-.final{text-align:left;padding-block:56px 72px}
-footer{border-top:1px solid var(--line);padding-block:26px 40px;color:var(--muted);font:500 13px/1.6 var(--mono)}
-@media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}
+details p{margin-top:8px;color:var(--muted)}
+.none{margin-top:14px;color:var(--muted)}
+.final{padding-block:52px 64px}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;color:var(--muted);font:500 13px/1.6 var(--mono)}
+@media (prefers-reduced-motion:no-preference){.btn,.opt span{transition:filter .15s,background .15s,border-color .15s}html{scroll-behavior:smooth}}
 </style>
 
 <div class="wrap">
-  <header class="hero">
-    <p class="eyebrow">Vídeo animado para negócio local</p>
-    <h1>Seu Instagram está <em>parado?</em></h1>
-    <p class="lead">Eu faço um <b>vídeo animado de 30 segundos</b> para a sua loja, clínica ou serviço. Sem gravar, sem aparecer, <b>pronto em 48 horas</b>.</p>
-    <a class="btn" href="https://ig.me/m/fora_do_roteiroai" target="_blank" rel="noopener">Pedir o teste grátis →</a>
-    <p class="note">Mande “QUERO” no direct do Instagram: @fora_do_roteiroai</p>
+  <header class="top">
+    <div class="brand">Fora do <span>Roteiro</span></div>
+    <a href="https://ig.me/m/fora_do_roteiroai" target="_blank" rel="noopener">Direct ↗</a>
   </header>
+
+  <div class="hero">
+    <p class="eyebrow">Vídeo animado para negócio local</p>
+    <h1>Seu negócio em <em>movimento</em>, sem você gravar nada.</h1>
+    <p class="lead">Vídeos animados de 15 a 30 segundos para Reels, Stories e TikTok. <b>Pronto em 48 horas.</b> Monte seu pedido aqui em 1 minuto e envie direto no meu Instagram.</p>
+    <div class="row">
+      <a class="btn pri" href="#pedido">Montar meu pedido</a>
+      <a class="btn sec" href="#duvidas">Tirar uma dúvida</a>
+    </div>
+    <p class="trust"><span>Teste de 15 s grátis</span><span>50% só na aprovação</span><span>Pix</span></p>
+  </div>
 
   <section aria-labelledby="como">
     <p class="eyebrow">Como funciona</p>
-    <h2 id="como">Você manda a oferta. Eu entrego o vídeo.</h2>
+    <h2 id="como">Do pedido ao vídeo em três passos.</h2>
     <ol class="steps">
-      <li><span class="t">AGORA</span><b>Você me chama no direct</b><p>Diga o nome do negócio e a oferta do mês.</p></li>
-      <li><span class="t">24 H</span><b>Eu mando o roteiro</b><p>Você lê, aprova ou pede ajuste antes de eu animar.</p></li>
-      <li><span class="t">48 H</span><b>Vídeo pronto para postar</b><p>Formato vertical para Reels, Stories e TikTok, com legenda do post incluída.</p></li>
+      <li><span class="t">1 MIN</span><b>Você monta o pedido aqui</b><p>Escolhe o pacote, conta do negócio e vê o preço na hora.</p></li>
+      <li><span class="t">24 H</span><b>Eu mando o roteiro no direct</b><p>Você aprova ou pede ajuste antes da animação.</p></li>
+      <li><span class="t">48 H</span><b>O vídeo chega pronto para postar</b><p>Vertical 9:16, com a legenda do post junto.</p></li>
     </ol>
   </section>
 
   <section aria-labelledby="pacotes">
     <p class="eyebrow">Pacotes</p>
-    <h2 id="pacotes">Comece com um teste. Fique no mensal.</h2>
-    <div class="pk">
-      <article class="card">
-        <h3>Teste</h3>
-        <p class="price">R$ 150</p>
-        <ul><li>1 vídeo de 15 a 30 s</li><li>Formato vertical 9:16</li><li>1 revisão</li></ul>
-      </article>
-      <article class="card main">
-        <span class="tag">Mais pedido</span>
-        <h3>Mensal</h3>
-        <p class="price">R$ 450 <small>/ mês</small></p>
-        <ul><li>4 vídeos de 30 s por mês</li><li>Legenda do post pronta</li><li>1 revisão por vídeo</li><li>Perfil sempre ativo, uma postagem por semana</li></ul>
-      </article>
-      <article class="card">
-        <h3>Série</h3>
-        <p class="price">R$ 800 <small>/ mês</small></p>
-        <ul><li>8 vídeos por mês</li><li>Formatos 9:16 e 1:1</li><li>Roteiro com chamada para ação</li></ul>
-      </article>
-    </div>
-    <p class="extras">Extras: narração com voz de IA, R$ 50 por vídeo. Vídeo avulso a mais, R$ 120. Entrega em 24 h, 30% a mais. Pagamento: 50% para começar e 50% na entrega.</p>
+    <h2 id="pacotes">Comece pelo teste. Cresça no mensal.</h2>
+    <div class="pk" id="pkcards"></div>
+    <p class="extras">Extras: narração com voz de IA, R$ 50 por vídeo. Vídeo a mais, R$ 120. Entrega em 24 h, +30%.</p>
   </section>
 
-  <section aria-labelledby="quem">
-    <p class="eyebrow">Para quem</p>
-    <h2 id="quem">Negócio que vende pelo Instagram.</h2>
-    <ul class="chips">
-      <li>Lojas de roupa</li><li>Barbearias</li><li>Confeitarias</li><li>Clínicas de estética</li><li>Academias</li><li>Pet shops</li><li>Corretores</li><li>Cursos e mentorias</li>
-    </ul>
+  <section id="pedido" aria-labelledby="pedido-t">
+    <p class="eyebrow">Pedido guiado</p>
+    <h2 id="pedido-t">Monte seu pedido em 1 minuto.</h2>
+    <p class="sub">No fim, você copia a mensagem pronta e cola no meu direct. Eu respondo com o roteiro.</p>
+    <form class="wiz" id="wiz" novalidate>
+      <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <div class="step" data-step="0">
+        <p class="stepname">Passo 1 de 4</p>
+        <h3>Qual pacote você quer?</h3>
+        <fieldset><legend class="sr">Pacote</legend><div class="opts" id="opt-pacote"></div></fieldset>
+      </div>
+
+      <div class="step" data-step="1" hidden>
+        <p class="stepname">Passo 2 de 4</p>
+        <h3>Conte sobre o seu negócio.</h3>
+        <div class="field"><label for="f-nome">Nome do negócio</label><input type="text" id="f-nome" autocomplete="organization" placeholder="Ex.: Barbearia do Zé"><span class="err" id="e-nome" hidden>Escreva o nome do negócio.</span></div>
+        <div class="field"><label for="f-seg">Segmento</label>
+          <select id="f-seg"><option>Loja de roupas</option><option>Barbearia ou salão</option><option>Confeitaria ou restaurante</option><option>Clínica ou estética</option><option>Academia</option><option>Pet shop</option><option>Imobiliária ou corretor</option><option>Curso ou mentoria</option><option>Outro</option></select></div>
+        <div class="field"><label for="f-ig">Instagram do negócio <span class="hint">(opcional)</span></label><input type="text" id="f-ig" autocomplete="off" placeholder="@seunegocio"></div>
+      </div>
+
+      <div class="step" data-step="2" hidden>
+        <p class="stepname">Passo 3 de 4</p>
+        <h3>Como vai ser o vídeo?</h3>
+        <div class="field"><label for="f-oferta">O que o vídeo precisa mostrar?</label><textarea id="f-oferta" placeholder="Ex.: Corte + barba por R$ 40 nesta semana. Atendemos com hora marcada."></textarea><span class="hint">A oferta do mês, um produto novo ou a história do negócio.</span><span class="err" id="e-oferta" hidden>Conte em uma frase o que o vídeo precisa mostrar.</span></div>
+        <fieldset class="field"><legend>Tom do vídeo</legend><div class="opts two" id="opt-tom"></div></fieldset>
+        <fieldset class="field"><legend>Prazo</legend><div class="opts two" id="opt-prazo"></div></fieldset>
+        <fieldset class="field"><legend>Extras</legend>
+          <div class="opts"><label class="opt"><input type="checkbox" id="f-narr"><span>Narração com voz de IA<small>+R$ 50 por vídeo</small></span></label></div>
+          <div class="field" style="margin-top:12px;margin-bottom:0"><label id="l-extra">Vídeos a mais <span class="hint">(R$ 120 cada)</span></label>
+            <div class="qty" role="group" aria-labelledby="l-extra"><button type="button" id="q-menos" aria-label="Menos um vídeo">−</button><output id="q-n" aria-live="polite">0</output><button type="button" id="q-mais" aria-label="Mais um vídeo">+</button></div></div>
+        </fieldset>
+      </div>
+
+      <div class="step" data-step="3" hidden>
+        <p class="stepname">Passo 4 de 4</p>
+        <h3>Confira e envie no direct.</h3>
+        <dl class="sum" id="resumo"></dl>
+        <div class="total"><b id="tot">R$ 0</b><span id="sinal"></span></div>
+        <div class="msg field"><label for="f-msg">Sua mensagem pronta</label><textarea id="f-msg" readonly></textarea></div>
+        <div class="row" style="margin-top:6px"><button type="button" class="btn gold" id="copiar">Copiar mensagem</button><a class="btn pri" id="abrir" href="https://ig.me/m/fora_do_roteiroai" target="_blank" rel="noopener">Abrir meu direct ↗</a></div>
+        <p class="toast" id="toast" role="status" aria-live="polite"></p>
+        <div class="howto"><b>Como enviar</b><ol><li>Toque em <b>Copiar mensagem</b>.</li><li>Toque em <b>Abrir meu direct</b>.</li><li>Cole a mensagem na conversa e envie.</li></ol></div>
+      </div>
+
+      <div class="nav"><button type="button" class="btn sec" id="voltar" hidden>← Voltar</button><button type="button" class="btn pri" id="seguir">Continuar →</button></div>
+    </form>
   </section>
 
-  <section aria-labelledby="faq">
-    <p class="eyebrow">Dúvidas</p>
-    <h2 id="faq">O que as pessoas perguntam.</h2>
-    <div class="faq">
-      <details><summary>O teste grátis tem pegadinha?</summary><p>Não. É um vídeo de 15 segundos feito para você ver como fica. Se não gostar, não paga nada.</p></details>
-      <details><summary>Eu preciso aparecer ou gravar?</summary><p>Não. O vídeo é todo animado. Você só manda o nome, a oferta e, se tiver, o logotipo.</p></details>
-      <details><summary>Vocês prometem vender ou ganhar seguidores?</summary><p>Não. Eu prometo o vídeo pronto no prazo e bem feito. Resultado depende também da oferta, do preço e da constância de postagem.</p></details>
-      <details><summary>Posso pedir alteração?</summary><p>Sim. Cada vídeo inclui uma revisão. Alterações extras entram como vídeo avulso.</p></details>
-      <details><summary>Como pago?</summary><p>Pix. Metade para começar e metade quando você aprovar o vídeo.</p></details>
-    </div>
+  <section id="duvidas" aria-labelledby="duv-t">
+    <p class="eyebrow">Atendimento</p>
+    <h2 id="duv-t">Respostas na hora.</h2>
+    <div class="field search"><label for="busca">Digite sua dúvida</label><input type="text" id="busca" placeholder="Ex.: pagamento, prazo, logotipo" autocomplete="off"></div>
+    <div class="chips" id="chips"></div>
+    <div class="faq" id="faq"></div>
+    <p class="none" id="nada" hidden>Não achei uma resposta pronta para isso. Manda a pergunta no <a href="https://ig.me/m/fora_do_roteiroai" target="_blank" rel="noopener">meu direct</a> que eu respondo.</p>
   </section>
 
   <section class="final">
-    <h2>Vamos pôr o seu negócio <em>em movimento.</em></h2>
-    <a class="btn" href="https://ig.me/m/fora_do_roteiroai" target="_blank" rel="noopener">Pedir o teste grátis →</a>
-    <p class="note">Direct do Instagram · @fora_do_roteiroai</p>
+    <h2>Pronto para colocar seu negócio <em>em movimento?</em></h2>
+    <div class="row"><a class="btn pri" href="#pedido">Montar meu pedido</a><a class="btn sec" href="https://ig.me/m/fora_do_roteiroai" target="_blank" rel="noopener">Falar no direct ↗</a></div>
+    <p class="trust"><span>Instagram: @fora_do_roteiroai</span></p>
   </section>
 
   <footer>Fora do Roteiro · vídeos animados feitos em código</footer>
 </div>
+
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}</style>
+<script>
+(function(){
+const DM='https://ig.me/m/fora_do_roteiroai';
+const PACOTES=[
+  {id:'teste',nome:'Teste grátis',preco:0,videos:1,dur:'15 s',desc:'1 vídeo de 15 s para você ver como fica. Um por negócio.',badge:'Comece aqui'},
+  {id:'avulso',nome:'Vídeo avulso',preco:150,videos:1,dur:'15 a 30 s',desc:'1 vídeo, 1 revisão.'},
+  {id:'mensal',nome:'Mensal',preco:450,videos:4,dur:'30 s',desc:'4 vídeos por mês, legenda do post e 1 revisão por vídeo.',badge:'Mais pedido',mes:true},
+  {id:'serie',nome:'Série',preco:800,videos:8,dur:'30 s',desc:'8 vídeos por mês em 9:16 e 1:1, com chamada para ação.',mes:true}
+];
+const TONS=['Divertido','Profissional','Emocionante','Direto ao ponto'];
+const PRAZOS=[{id:'normal',nome:'Normal',sub:'48 h'},{id:'urgente',nome:'Urgente',sub:'24 h · +30%'}];
+const FAQ=[
+  {k:'teste gratis graca pegadinha',q:'O teste grátis tem pegadinha?',a:'Não. É um vídeo de 15 segundos para você ver como fica. Se não gostar, não paga nada. Vale um teste por negócio.'},
+  {k:'gravar aparecer rosto camera',q:'Preciso gravar ou aparecer?',a:'Não. O vídeo é todo animado. Você só manda o nome do negócio, a oferta e, se tiver, o logotipo.'},
+  {k:'pagamento pagar pix sinal metade',q:'Como funciona o pagamento?',a:'Por Pix. Metade para começar e metade quando você aprovar o vídeo. No teste grátis não há pagamento.'},
+  {k:'prazo tempo demora entrega 48 24 urgente',q:'Quanto tempo demora?',a:'O roteiro chega em até 24 h e o vídeo em até 48 h depois da aprovação. Com entrega urgente, em 24 h (+30%).'},
+  {k:'alterar mudar revisao ajuste',q:'Posso pedir alteração?',a:'Sim. Cada vídeo tem uma revisão incluída. Mudanças além disso contam como vídeo a mais.'},
+  {k:'logo logotipo marca cores',q:'Vocês usam o meu logotipo e as cores da marca?',a:'Sim. Mande o logotipo no direct e me diga as cores. Se não tiver, eu monto um visual que combine com o negócio.'},
+  {k:'formato tamanho reels stories tiktok feed',q:'Em que formato vem o vídeo?',a:'Vertical 9:16, pronto para Reels, Stories e TikTok. No pacote Série também vem em 1:1 para o feed.'},
+  {k:'vender seguidores resultado garantia',q:'Vocês garantem vendas ou seguidores?',a:'Não. Eu garanto o vídeo bem feito e no prazo. O resultado também depende da oferta, do preço e da frequência de postagem.'},
+  {k:'cancelar mensal contrato fidelidade',q:'O mensal tem fidelidade?',a:'Não. Você pode parar quando quiser, avisando antes do início do mês seguinte.'},
+  {k:'musica som voz narracao',q:'O vídeo tem música e voz?',a:'Tem trilha e efeitos sonoros. A narração com voz de IA é um extra de R$ 50 por vídeo.'}
+];
+const $=id=>document.getElementById(id);
+const brl=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:2});
+const st={pacote:'teste',nome:'',seg:'Loja de roupas',ig:'',oferta:'',tom:'Divertido',prazo:'normal',narr:false,extra:0};
+try{const s=JSON.parse(localStorage.getItem('fdr-pedido')||'null');if(s&&typeof s==='object')Object.assign(st,s)}catch(e){}
+const salvar=()=>{try{localStorage.setItem('fdr-pedido',JSON.stringify(st))}catch(e){}};
+
+// cartões de pacote
+$('pkcards').innerHTML=PACOTES.map(p=>`<article class="card${p.id==='mensal'?' main':''}">${p.badge?`<span class="badge">${p.badge}</span>`:''}<h3>${p.nome}</h3><p class="price">${p.preco?brl(p.preco):'Grátis'}${p.mes?' <small>/ mês</small>':''}</p><p class="d">${p.desc}</p><button type="button" class="btn sec" data-pk="${p.id}">Escolher ${p.nome.toLowerCase()}</button></article>`).join('');
+$('pkcards').addEventListener('click',e=>{const b=e.target.closest('[data-pk]');if(!b)return;st.pacote=b.dataset.pk;salvar();render();ir(0);$('pedido').scrollIntoView();});
+
+// opções
+function radios(el,name,items,cur){$(el).innerHTML=items.map(i=>`<label class="opt"><input type="radio" name="${name}" value="${i.v}"${i.v===cur?' checked':''}><span>${i.t}${i.s?`<small>${i.s}</small>`:''}</span></label>`).join('')}
+function render(){
+  radios('opt-pacote','pacote',PACOTES.map(p=>({v:p.id,t:p.nome,s:(p.preco?brl(p.preco)+(p.mes?'/mês':''):'R$ 0')+' · '+p.videos+(p.videos>1?' vídeos':' vídeo')})),st.pacote);
+  radios('opt-tom','tom',TONS.map(t=>({v:t,t})),st.tom);
+  radios('opt-prazo','prazo',PRAZOS.map(p=>({v:p.id,t:p.nome,s:p.sub})),st.prazo);
+  $('f-nome').value=st.nome;$('f-seg').value=st.seg;$('f-ig').value=st.ig;$('f-oferta').value=st.oferta;$('f-narr').checked=st.narr;$('q-n').value=st.extra;$('q-n').textContent=st.extra;
+}
+document.addEventListener('change',e=>{const t=e.target;if(t.name==='pacote')st.pacote=t.value;if(t.name==='tom')st.tom=t.value;if(t.name==='prazo')st.prazo=t.value;if(t.id==='f-narr')st.narr=t.checked;if(t.id==='f-seg')st.seg=t.value;salvar()});
+['f-nome','f-ig','f-oferta'].forEach(id=>$(id).addEventListener('input',e=>{st[{'f-nome':'nome','f-ig':'ig','f-oferta':'oferta'}[id]]=e.target.value;salvar();$('e-nome').hidden=true;$('e-oferta').hidden=true}));
+$('q-menos').onclick=()=>{st.extra=Math.max(0,st.extra-1);$('q-n').textContent=st.extra;salvar()};
+$('q-mais').onclick=()=>{st.extra=Math.min(20,st.extra+1);$('q-n').textContent=st.extra;salvar()};
+
+// preço
+function conta(){
+  const p=PACOTES.find(x=>x.id===st.pacote)||PACOTES[0];
+  const nv=p.videos+st.extra;
+  let base=p.preco+st.extra*120+(st.narr?50*nv:0);
+  const urg=st.prazo==='urgente'?Math.round(base*.3):0;
+  return {p,nv,total:base+urg,urg};
+}
+function codigo(){const d=new Date();const s=(d.getMonth()+1).toString().padStart(2,'0')+d.getDate().toString().padStart(2,'0');return 'FR-'+s+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+let COD=codigo();
+function dataEntrega(){const d=new Date();d.setDate(d.getDate()+(st.prazo==='urgente'?2:3));return d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}
+function resumo(){
+  const c=conta(),p=c.p,ig=st.ig.trim()?(st.ig.trim().startsWith('@')?st.ig.trim():'@'+st.ig.trim()):'';
+  const extras=[st.narr?'narração':'',st.extra?st.extra+(st.extra>1?' vídeos a mais':' vídeo a mais'):''].filter(Boolean).join(', ')||'nenhum';
+  const linhas=[['Pacote',p.nome+(p.mes?' (por mês)':'')],['Vídeos',c.nv+' de '+p.dur],['Negócio',st.nome.trim()+' · '+st.seg+(ig?' · '+ig:'')],['Tom',st.tom],['Prazo',st.prazo==='urgente'?'Urgente (24 h)':'Normal (48 h)'],['Extras',extras],['Previsão do 1º vídeo',dataEntrega()],['Código do pedido',COD]];
+  $('resumo').innerHTML=linhas.map(([a,b])=>`<div><dt>${a}</dt><dd></dd></div>`).join('');
+  [...$('resumo').querySelectorAll('dd')].forEach((dd,i)=>dd.textContent=linhas[i][1]);
+  $('tot').textContent=c.total?brl(c.total)+(p.mes?' /mês':''):'Grátis';
+  $('sinal').textContent=c.total?'Sinal de 50%: '+brl(c.total/2):'Sem pagamento';
+  const msg=['Olá! Quero fazer um pedido de vídeo animado.','','Código: '+COD,'Pacote: '+p.nome+' ('+c.nv+(c.nv>1?' vídeos':' vídeo')+' de '+p.dur+')','Negócio: '+st.nome.trim()+' ('+st.seg+')'+(ig?' · '+ig:''),'O vídeo deve mostrar: '+st.oferta.trim(),'Tom: '+st.tom,'Prazo: '+(st.prazo==='urgente'?'urgente (24 h)':'normal (48 h)'),'Extras: '+extras,'Total: '+(c.total?brl(c.total)+(p.mes?' por mês':'')+' · sinal de 50%: '+brl(c.total/2):'grátis (teste)'),'','Pode me mandar o roteiro?'].join('\n');
+  $('f-msg').value=msg;
+}
+
+// passos
+let passo=0;const passos=[...document.querySelectorAll('.step')];
+function ir(n){passo=n;passos.forEach((s,i)=>s.hidden=i!==n);[...document.querySelectorAll('.prog i')].forEach((b,i)=>b.classList.toggle('on',i<=n));$('voltar').hidden=n===0;$('seguir').hidden=n===3;if(n===3)resumo();$('toast').textContent=''}
+function valida(n){
+  if(n===1&&!st.nome.trim()){$('e-nome').hidden=false;$('f-nome').focus();return false}
+  if(n===2&&!st.oferta.trim()){$('e-oferta').hidden=false;$('f-oferta').focus();return false}
+  return true;
+}
+$('seguir').onclick=()=>{if(!valida(passo))return;ir(Math.min(3,passo+1));const h=passos[passo].querySelector('h3');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}$('wiz').scrollIntoView({block:'start'})};
+$('voltar').onclick=()=>ir(Math.max(0,passo-1));
+$('wiz').addEventListener('submit',e=>e.preventDefault());
+
+// copiar
+$('copiar').onclick=()=>{const t=$('f-msg').value;
+  const ok=()=>{$('toast').textContent='Mensagem copiada. Agora abra o direct e cole.'};
+  const falha=()=>{$('f-msg').focus();$('f-msg').select();$('toast').textContent='Selecionei a mensagem: copie com o menu do seu celular.'};
+  try{navigator.clipboard.writeText(t).then(ok,falha)}catch(e){falha()}};
+
+// atendimento
+const fq=$('faq');
+fq.innerHTML=FAQ.map((f,i)=>`<details id="q${i}"><summary></summary><p></p></details>`).join('');
+FAQ.forEach((f,i)=>{const d=$('q'+i);d.querySelector('summary').textContent=f.q;d.querySelector('p').textContent=f.a});
+$('chips').innerHTML=['Pagamento','Prazo','Logotipo','Teste grátis'].map(c=>`<button type="button">${c}</button>`).join('');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function busca(v){const q=norm(v).split(/\s+/).filter(w=>w.length>2);let n=0;
+  FAQ.forEach((f,i)=>{const d=$('q'+i),txt=norm(f.k+' '+f.q+' '+f.a),hit=!q.length||q.some(w=>txt.includes(w));d.hidden=!hit;d.open=!!q.length&&hit;if(hit)n++});
+  $('nada').hidden=n>0}
+$('busca').addEventListener('input',e=>busca(e.target.value));
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('busca').value=b.textContent;busca(b.textContent)});
+
+render();ir(0);
+})();
+</script>

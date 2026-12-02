@@ -1,0 +1,135 @@
+<title>Vídeos Fora do Roteiro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Fraunces:ital,wght@1,700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: coluna única estreita, feita para abrir pelo link da bio no celular. Cores do Story S1. */
+:root{
+  --bg:#121115; --card:#1c1b21; --line:#34323c; --fg:#F3EDE2; --muted:#A9A396;
+  --acc:#FF5A1F; --acc-fg:#121115; --hi:#FFD23F;
+  --sans:Inter,"Helvetica Neue",Arial,sans-serif; --serif:Fraunces,Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#F3EDE2;--card:#FBF8F2;--line:#D9D1C2;--fg:#121115;--muted:#6B665B;--acc-fg:#FBF8F2;--hi:#FF5A1F;color-scheme:light}}
+:root[data-theme="light"]{--bg:#F3EDE2;--card:#FBF8F2;--line:#D9D1C2;--fg:#121115;--muted:#6B665B;--acc-fg:#FBF8F2;--hi:#FF5A1F;color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--sans);padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px));padding-block:0}
+.wrap{max-width:640px;margin:0 auto}
+.eyebrow{font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font:900 clamp(40px,11vw,64px)/.98 var(--sans);letter-spacing:-.03em;margin-top:18px}
+h1 em,h2 em{font:italic 700 1em/1 var(--serif);color:var(--acc);letter-spacing:-.01em}
+h2{font:900 clamp(28px,7.5vw,40px)/1.05 var(--sans);letter-spacing:-.02em}
+p{margin:0}
+.hero{padding-block:56px 40px}
+.lead{margin-top:20px;font-size:19px;color:var(--muted);max-width:34em}
+.lead b{color:var(--fg);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:var(--acc-fg);text-decoration:none;font:900 18px/1 var(--sans);padding:20px 26px;border-radius:999px;margin-top:28px;min-height:56px}
+.btn:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.btn:hover{filter:brightness(1.08)}
+.note{font:500 13px/1.4 var(--mono);color:var(--muted);margin-top:14px}
+section{padding-block:44px;border-top:1px solid var(--line)}
+section>h2{margin-top:12px}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.steps b{font:900 22px/1.2 var(--sans)}
+.steps .t{font:500 13px/1 var(--mono);color:var(--acc);grid-row:span 2;padding-top:6px;min-width:56px}
+.steps p{color:var(--muted);grid-column:2}
+.pk{display:grid;gap:14px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px}
+.card.main{border:2px solid var(--acc)}
+.card h3{font:900 24px/1.1 var(--sans)}
+.price{font:900 44px/1 var(--sans);letter-spacing:-.03em;margin:14px 0 4px}
+.price small{font:500 15px/1 var(--mono);color:var(--muted);letter-spacing:0}
+.tag{display:inline-block;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--hi);color:#121115;padding:6px 10px;border-radius:999px;margin-bottom:14px}
+.card ul{padding:0;margin:16px 0 0;list-style:none;display:grid;gap:8px}
+.card li{padding-left:24px;position:relative;color:var(--muted)}
+.card li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:6px;border-left:3px solid var(--acc);border-bottom:3px solid var(--acc);transform:rotate(-45deg)}
+.extras{margin-top:18px;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-size:15px;background:var(--card)}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font:700 18px/1.3 var(--sans);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-weight:900;font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted)}
+.faq{margin-top:20px}
+.final{text-align:left;padding-block:56px 72px}
+footer{border-top:1px solid var(--line);padding-block:26px 40px;color:var(--muted);font:500 13px/1.6 var(--mono)}
+@media (prefers-reduced-motion:no-preference){.btn{transition:filter .15s}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Vídeo animado para negócio local</p>
+    <h1>Seu Instagram está <em>parado?</em></h1>
+    <p class="lead">Eu faço um <b>vídeo animado de 30 segundos</b> para a sua loja, clínica ou serviço. Sem gravar, sem aparecer, <b>pronto em 48 horas</b>.</p>
+    <a class="btn" href="https://ig.me/m/fora_do_roteiroai" target="_blank" rel="noopener">Pedir o teste grátis →</a>
+    <p class="note">Mande “QUERO” no direct do Instagram: @fora_do_roteiroai</p>
+  </header>
+
+  <section aria-labelledby="como">
+    <p class="eyebrow">Como funciona</p>
+    <h2 id="como">Você manda a oferta. Eu entrego o vídeo.</h2>
+    <ol class="steps">
+      <li><span class="t">AGORA</span><b>Você me chama no direct</b><p>Diga o nome do negócio e a oferta do mês.</p></li>
+      <li><span class="t">24 H</span><b>Eu mando o roteiro</b><p>Você lê, aprova ou pede ajuste antes de eu animar.</p></li>
+      <li><span class="t">48 H</span><b>Vídeo pronto para postar</b><p>Formato vertical para Reels, Stories e TikTok, com legenda do post incluída.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="pacotes">
+    <p class="eyebrow">Pacotes</p>
+    <h2 id="pacotes">Comece com um teste. Fique no mensal.</h2>
+    <div class="pk">
+      <article class="card">
+        <h3>Teste</h3>
+        <p class="price">R$ 150</p>
+        <ul><li>1 vídeo de 15 a 30 s</li><li>Formato vertical 9:16</li><li>1 revisão</li></ul>
+      </article>
+      <article class="card main">
+        <span class="tag">Mais pedido</span>
+        <h3>Mensal</h3>
+        <p class="price">R$ 450 <small>/ mês</small></p>
+        <ul><li>4 vídeos de 30 s por mês</li><li>Legenda do post pronta</li><li>1 revisão por vídeo</li><li>Perfil sempre ativo, uma postagem por semana</li></ul>
+      </article>
+      <article class="card">
+        <h3>Série</h3>
+        <p class="price">R$ 800 <small>/ mês</small></p>
+        <ul><li>8 vídeos por mês</li><li>Formatos 9:16 e 1:1</li><li>Roteiro com chamada para ação</li></ul>
+      </article>
+    </div>
+    <p class="extras">Extras: narração com voz de IA, R$ 50 por vídeo. Vídeo avulso a mais, R$ 120. Entrega em 24 h, 30% a mais. Pagamento: 50% para começar e 50% na entrega.</p>
+  </section>
+
+  <section aria-labelledby="quem">
+    <p class="eyebrow">Para quem</p>
+    <h2 id="quem">Negócio que vende pelo Instagram.</h2>
+    <ul class="chips">
+      <li>Lojas de roupa</li><li>Barbearias</li><li>Confeitarias</li><li>Clínicas de estética</li><li>Academias</li><li>Pet shops</li><li>Corretores</li><li>Cursos e mentorias</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="faq">
+    <p class="eyebrow">Dúvidas</p>
+    <h2 id="faq">O que as pessoas perguntam.</h2>
+    <div class="faq">
+      <details><summary>O teste grátis tem pegadinha?</summary><p>Não. É um vídeo de 15 segundos feito para você ver como fica. Se não gostar, não paga nada.</p></details>
+      <details><summary>Eu preciso aparecer ou gravar?</summary><p>Não. O vídeo é todo animado. Você só manda o nome, a oferta e, se tiver, o logotipo.</p></details>
+      <details><summary>Vocês prometem vender ou ganhar seguidores?</summary><p>Não. Eu prometo o vídeo pronto no prazo e bem feito. Resultado depende também da oferta, do preço e da constância de postagem.</p></details>
+      <details><summary>Posso pedir alteração?</summary><p>Sim. Cada vídeo inclui uma revisão. Alterações extras entram como vídeo avulso.</p></details>
+      <details><summary>Como pago?</summary><p>Pix. Metade para começar e metade quando você aprovar o vídeo.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>Vamos pôr o seu negócio <em>em movimento.</em></h2>
+    <a class="btn" href="https://ig.me/m/fora_do_roteiroai" target="_blank" rel="noopener">Pedir o teste grátis →</a>
+    <p class="note">Direct do Instagram · @fora_do_roteiroai</p>
+  </section>
+
+  <footer>Fora do Roteiro · vídeos animados feitos em código</footer>
+</div>

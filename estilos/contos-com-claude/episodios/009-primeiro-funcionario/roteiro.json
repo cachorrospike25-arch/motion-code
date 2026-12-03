@@ -1,0 +1,130 @@
+{
+  "titulo": "O primeiro funcionário",
+  "estilo": "contos-com-claude",
+  "formato": "9:16",
+  "modo_claude": "mentor",
+  "dor": "empreendedor sobrecarregado decidindo contratar a primeira funcionária",
+  "cenario": "quarto-noite",
+  "falas": [
+    {
+      "quem": "usuario",
+      "texto": "Claude, eu durmo quatro horas por noite.",
+      "direcao": "exausto",
+      "plano": "aberto",
+      "acoes": {
+        "usuario": "desanima"
+      }
+    },
+    {
+      "quem": "usuario",
+      "texto": "Apareceu uma candidata ótima, mas pede dois mil e duzentos.",
+      "direcao": "hesitante",
+      "plano": "close_usuario",
+      "acoes": {
+        "usuario": "digita"
+      }
+    },
+    {
+      "quem": "claude",
+      "texto": "Quanto você lucra por mês?",
+      "direcao": "calma",
+      "plano": "close_claude",
+      "acoes": {
+        "claude": "pisca_lento"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "usuario",
+      "texto": "Três mil e quinhentos.",
+      "direcao": "seco",
+      "plano": "close_usuario"
+    },
+    {
+      "quem": "claude",
+      "texto": "Sobrariam mil e trezentos.",
+      "direcao": "precisa, devagar",
+      "plano": "claude_camera",
+      "acoes": {
+        "claude": "desconfia"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "usuario",
+      "texto": "Viu? Eu fico sozinho!",
+      "direcao": "teimoso, orgulhoso",
+      "plano": "extremo_usuario",
+      "acoes": {
+        "usuario": "orgulhoso"
+      }
+    },
+    {
+      "quem": "claude",
+      "texto": "Quantos pedidos você recusou este mês por falta de tempo?",
+      "direcao": "serena, cortante",
+      "plano": "close_claude",
+      "acoes": {
+        "claude": "inclina"
+      },
+      "pausa_antes": 0.6
+    },
+    {
+      "quem": "usuario",
+      "texto": "...Uns vinte.",
+      "direcao": "baixinho, constrangido",
+      "plano": "close_usuario",
+      "acoes": {
+        "usuario": "mao_no_rosto"
+      },
+      "pausa_antes": 0.6
+    },
+    {
+      "quem": "claude",
+      "texto": "Cada um com lucro de cinquenta reais.",
+      "direcao": "seca, matemática",
+      "plano": "claude_baixo",
+      "acoes": {
+        "claude": "pulinho"
+      },
+      "sons": [
+        {
+          "som": "resposta",
+          "em": 0
+        }
+      ],
+      "balao": {
+        "texto": "20 pedidos x R$ 50 = R$ 1.000 por mês parados.",
+        "de": "claude",
+        "em": 0.2,
+        "dura": 2.6
+      }
+    },
+    {
+      "quem": "usuario",
+      "texto": "Ela quase se paga sozinha.",
+      "direcao": "percebendo, voz sobe",
+      "plano": "extremo_usuario",
+      "acoes": {
+        "usuario": "pensa"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "claude",
+      "texto": "E você pode dormir.",
+      "direcao": "seca, final",
+      "plano": "claude_camera",
+      "acoes": {
+        "claude": "pisca_lento"
+      },
+      "pausa_antes": 1.6,
+      "movimento": "parado",
+      "luz": "quente"
+    }
+  ],
+  "final": {
+    "segura": 1.2,
+    "corte_preto": true
+  }
+}

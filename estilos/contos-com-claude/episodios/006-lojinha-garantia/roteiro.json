@@ -1,0 +1,128 @@
+{
+  "titulo": "A lojinha: o chaveiro quebrou",
+  "estilo": "contos-com-claude",
+  "formato": "9:16",
+  "modo_claude": "mentor",
+  "dor": "dilema de devolver o dinheiro de um chaveiro que quebrou em dois dias",
+  "cenario": "quarto-noite",
+  "falas": [
+    {
+      "quem": "usuario",
+      "texto": "Claude, o chaveiro quebrou em dois dias.",
+      "direcao": "cansado, aflito",
+      "plano": "aberto",
+      "acoes": {
+        "usuario": "digita"
+      }
+    },
+    {
+      "quem": "usuario",
+      "texto": "O cliente quer os dezenove reais de volta.",
+      "direcao": "indignado, voz sobe",
+      "plano": "close_usuario",
+      "acoes": {
+        "usuario": "agita_bracos"
+      }
+    },
+    {
+      "quem": "claude",
+      "texto": "Quantos você vendeu esta semana?",
+      "direcao": "calma, curiosa",
+      "plano": "close_claude",
+      "acoes": {
+        "claude": "pisca_lento"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "usuario",
+      "texto": "Dezoito.",
+      "direcao": "seco",
+      "plano": "close_usuario",
+      "pausa_antes": 0.4
+    },
+    {
+      "quem": "claude",
+      "texto": "Então um cliente bravo é um dezoito avos do seu negócio.",
+      "direcao": "seca, matemática, termina caindo",
+      "plano": "claude_camera",
+      "acoes": {
+        "claude": "desconfia"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "usuario",
+      "texto": "Mas são dezenove reais!",
+      "direcao": "irritado, choramingando",
+      "plano": "extremo_usuario",
+      "acoes": {
+        "usuario": "mao_no_rosto"
+      }
+    },
+    {
+      "quem": "claude",
+      "texto": "E quanto custa uma avaliação ruim?",
+      "direcao": "serena, devagar",
+      "plano": "close_claude",
+      "acoes": {
+        "claude": "inclina"
+      },
+      "pausa_antes": 0.6
+    },
+    {
+      "quem": "usuario",
+      "texto": "...Mais do que dezenove.",
+      "direcao": "derrotado, baixinho",
+      "plano": "close_usuario",
+      "acoes": {
+        "usuario": "desanima"
+      },
+      "pausa_antes": 0.6
+    },
+    {
+      "quem": "claude",
+      "texto": "Devolve. E manda um chaveiro novo.",
+      "direcao": "rápida, eficiente",
+      "plano": "claude_baixo",
+      "acoes": {
+        "claude": "pulinho"
+      },
+      "sons": [
+        {
+          "som": "resposta",
+          "em": 0
+        }
+      ],
+      "balao": {
+        "texto": "Reembolso: R$ 19. Cliente fiel: não tem preço.",
+        "de": "claude",
+        "em": 0.2,
+        "dura": 2.6
+      }
+    },
+    {
+      "quem": "usuario",
+      "texto": "De graça?",
+      "direcao": "incrédulo",
+      "plano": "extremo_usuario",
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "claude",
+      "texto": "Lucro de quem vende chaveiro: o próximo pedido.",
+      "direcao": "seca, final",
+      "plano": "claude_camera",
+      "acoes": {
+        "claude": "pisca_lento"
+      },
+      "pausa_antes": 1.6,
+      "movimento": "parado",
+      "luz": "quente"
+    }
+  ],
+  "final": {
+    "segura": 1.2,
+    "corte_preto": true
+  }
+}

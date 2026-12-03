@@ -1,0 +1,127 @@
+{
+  "titulo": "Padaria: o pão a trinta centavos a menos",
+  "estilo": "contos-com-claude",
+  "formato": "9:16",
+  "modo_claude": "mentor",
+  "dor": "dono de padaria que perdeu a fila com um concorrente mais barato",
+  "cenario": "quarto-noite",
+  "falas": [
+    {
+      "quem": "usuario",
+      "texto": "Claude, abriu uma padaria na frente da minha.",
+      "direcao": "assustado, de madrugada",
+      "plano": "aberto",
+      "acoes": {
+        "usuario": "digita"
+      }
+    },
+    {
+      "quem": "usuario",
+      "texto": "O pão deles é trinta centavos mais barato.",
+      "direcao": "desesperado",
+      "plano": "close_usuario",
+      "acoes": {
+        "usuario": "agita_bracos"
+      }
+    },
+    {
+      "quem": "claude",
+      "texto": "Quantos pães você vende por dia?",
+      "direcao": "calma",
+      "plano": "close_claude",
+      "acoes": {
+        "claude": "pisca_lento"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "usuario",
+      "texto": "Trezentos.",
+      "direcao": "seco",
+      "plano": "close_usuario"
+    },
+    {
+      "quem": "claude",
+      "texto": "Trinta centavos vezes trezentos são noventa reais por dia.",
+      "direcao": "precisa, devagar",
+      "plano": "claude_camera",
+      "acoes": {
+        "claude": "desconfia"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "usuario",
+      "texto": "Então eu baixo o preço!",
+      "direcao": "empolgado, aliviado",
+      "plano": "extremo_usuario",
+      "acoes": {
+        "usuario": "empolgado"
+      }
+    },
+    {
+      "quem": "claude",
+      "texto": "E o concorrente baixa de novo.",
+      "direcao": "seca, previsível",
+      "plano": "close_claude",
+      "acoes": {
+        "claude": "suspira"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "usuario",
+      "texto": "...E aí?",
+      "direcao": "encolhido",
+      "plano": "close_usuario",
+      "acoes": {
+        "usuario": "desanima"
+      },
+      "pausa_antes": 0.6
+    },
+    {
+      "quem": "claude",
+      "texto": "Pão quentinho de hora em hora. Ninguém faz guerra de preço com cheiro.",
+      "direcao": "serena, conclusiva",
+      "plano": "claude_baixo",
+      "acoes": {
+        "claude": "pulinho"
+      },
+      "sons": [
+        {
+          "som": "resposta",
+          "em": 0
+        }
+      ],
+      "balao": {
+        "texto": "Cheiro de pão: R$ 0,00 de custo. Fila: garantida.",
+        "de": "claude",
+        "em": 0.2,
+        "dura": 2.6
+      }
+    },
+    {
+      "quem": "usuario",
+      "texto": "Isso é trapaça.",
+      "direcao": "incrédulo, rindo",
+      "plano": "extremo_usuario",
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "claude",
+      "texto": "Isso é padaria.",
+      "direcao": "seca, final",
+      "plano": "claude_camera",
+      "acoes": {
+        "claude": "pisca_lento"
+      },
+      "pausa_antes": 1.6,
+      "movimento": "parado",
+      "luz": "quente"
+    }
+  ],
+  "final": {
+    "segura": 1.2,
+    "corte_preto": true
+  }
+}

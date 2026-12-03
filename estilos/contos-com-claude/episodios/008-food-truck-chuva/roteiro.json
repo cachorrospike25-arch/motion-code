@@ -1,0 +1,130 @@
+{
+  "titulo": "Food truck: a chuva do festival",
+  "estilo": "contos-com-claude",
+  "formato": "9:16",
+  "modo_claude": "mentor",
+  "dor": "dono de food truck com vaga paga e previsão de chuva forte",
+  "cenario": "quarto-noite",
+  "falas": [
+    {
+      "quem": "usuario",
+      "texto": "Claude, a vaga do festival custou oitocentos reais.",
+      "direcao": "tenso",
+      "plano": "aberto",
+      "acoes": {
+        "usuario": "digita"
+      }
+    },
+    {
+      "quem": "usuario",
+      "texto": "E a previsão diz chuva forte à tarde.",
+      "direcao": "aflito",
+      "plano": "close_usuario",
+      "acoes": {
+        "usuario": "olha_camera"
+      }
+    },
+    {
+      "quem": "claude",
+      "texto": "A chuva vem a que horas?",
+      "direcao": "calma",
+      "plano": "close_claude",
+      "acoes": {
+        "claude": "pisca_lento"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "usuario",
+      "texto": "Três da tarde.",
+      "direcao": "seco",
+      "plano": "close_usuario"
+    },
+    {
+      "quem": "claude",
+      "texto": "E o almoço do festival começa a que horas?",
+      "direcao": "serena, quase sorrindo",
+      "plano": "claude_camera",
+      "acoes": {
+        "claude": "inclina"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "usuario",
+      "texto": "Meio-dia.",
+      "direcao": "percebendo, voz sobe",
+      "plano": "extremo_usuario",
+      "acoes": {
+        "usuario": "pensa"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "claude",
+      "texto": "Três horas de venda, antes da chuva.",
+      "direcao": "seca, eficiente",
+      "plano": "close_claude",
+      "acoes": {
+        "claude": "pulinho"
+      },
+      "sons": [
+        {
+          "som": "resposta",
+          "em": 0
+        }
+      ],
+      "balao": {
+        "texto": "12h às 15h: pico de fome. Capa de chuva: R$ 25.",
+        "de": "claude",
+        "em": 0.2,
+        "dura": 2.6
+      }
+    },
+    {
+      "quem": "usuario",
+      "texto": "E o estoque que sobrar?",
+      "direcao": "preocupado",
+      "plano": "close_usuario",
+      "acoes": {
+        "usuario": "duvida"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "claude",
+      "texto": "Hot dog congela. Prejuízo de vaga não.",
+      "direcao": "rápida, final",
+      "plano": "claude_baixo",
+      "acoes": {
+        "claude": "pisca_lento"
+      },
+      "pausa_antes": 0.5
+    },
+    {
+      "quem": "usuario",
+      "texto": "Então eu vou!",
+      "direcao": "empolgado",
+      "plano": "extremo_usuario",
+      "acoes": {
+        "usuario": "empolgado"
+      }
+    },
+    {
+      "quem": "claude",
+      "texto": "Leva guarda-chuva.",
+      "direcao": "seca, termina caindo",
+      "plano": "claude_camera",
+      "acoes": {
+        "claude": "suspira"
+      },
+      "pausa_antes": 1.6,
+      "movimento": "parado",
+      "luz": "quente"
+    }
+  ],
+  "final": {
+    "segura": 1.2,
+    "corte_preto": true
+  }
+}

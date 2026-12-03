@@ -23,7 +23,7 @@ Quadro solto para conferir: `node render.mjs episodios/<slug> <pasta> --still 1,
 
 ## roteiro.json
 
-`cena`: `tipo` (`loja` | `rua`), `placa`, `itens` (`paes` | `vazio`), `janela` (`concorrente`), `hud` (4x `{icone: nota|caixa|etiqueta|estrela|grafico, rotulo, valor}`), `personagens` (`dono` atrás do balcão; outros com `x`, `v` = pele/cor/cabelo `bone|espetado|afro|coque`, `de: esq` para entrar de lado).
+`cena`: `tipo` (`loja` | `rua` | `calcada` | `cozinha`; troca no meio do vídeo com o evento `cenario` `{valor}`; personagem com `cenas: [...]` só aparece nesses cenários; personagem comum, em corpo inteiro, usa `x`, `y`, `s`), `placa`, `itens` (`paes` | `vazio`), `janela` (`concorrente`), `hud` (4x `{icone: nota|caixa|etiqueta|estrela|grafico, rotulo, valor}`), `personagens` (`dono` atrás do balcão; outros com `x`, `v` = pele/cor/cabelo `bone|espetado|afro|coque`, `de: esq` para entrar de lado).
 `falas[]`: `texto` (legenda), `voz` (grafia para o TTS: números por extenso), `destaque` (palavras em amarelo), `pausa`, `eventos[]` com `em` (segundos desde o início da fala): `banner`, `balao`, `hud` (`i`, `valor`), `entra`, `sai`, `expr` (`neutro|feliz|bravo|choque|cansado`), `acena`, `chuva`, `painel` (`titulo`, `opcoes`), `meta` (barra de progresso: `rotulo`, `total`, `atual`), `comentario` (`usuario`, `texto`), `fim`.
 
 ## Pendências

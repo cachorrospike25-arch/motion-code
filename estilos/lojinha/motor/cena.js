@@ -194,6 +194,65 @@ function cenaRua(c, t, meio) {
   [300, 790].forEach(x => { circ(x, 1176, 72, "#2b2b30", 7); circ(x, 1176, 32, "#c9c9d3", 5); circ(x, 1176, 9, INK, 0); });
 }
 
+
+function predio(x, y, w, h, cor, nome, toldo) {
+  caixa(x, y, w, h, 8, cor, 6);
+  for (let k = 0; k < 4; k++) { g.fillStyle = k % 2 ? "#fff" : toldo; g.beginPath(); g.moveTo(x + 10 + k * (w - 20) / 4, y + 120); g.lineTo(x + 10 + (k + 1) * (w - 20) / 4, y + 120); g.lineTo(x + 10 + (k + 1) * (w - 20) / 4, y + 160); g.arc(x + 10 + (k + 0.5) * (w - 20) / 4, y + 160, (w - 20) / 8, 0, Math.PI); g.closePath(); forma(k % 2 ? "#fff" : toldo, 4); }
+  caixa(x + 20, y + 24, w - 40, 70, 10, "#fff8ee", 5); texto(nome, x + w / 2, y + 60, 40, toldo, {});
+  caixa(x + 30, y + 220, w - 60, h - 250, 10, grad(y + 220, y + h, "#bfe6fb", "#8cc9ea"), 5);
+  g.fillStyle = "rgba(255,255,255,.35)"; g.beginPath(); g.moveTo(x + 60, y + h - 40); g.lineTo(x + 100, y + 230); g.lineTo(x + 130, y + 230); g.lineTo(x + 90, y + h - 40); g.fill();
+}
+function cenaCalcada(c, t, meio) {
+  g.fillStyle = grad(0, 1100, "#69c4ff", "#dff4ff"); g.fillRect(0, 0, W, 1180); circ(900, 360, 70, "#ffe27a", 0);
+  [[140, 300, 1], [600, 240, 1.2]].forEach(([x, y, k], i) => { const xx = ((x + t * 12 * (i + 1)) % (W + 360)) - 180; g.fillStyle = "#fff"; [[0, 0, 70], [60, 16, 54], [-60, 18, 52]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(xx + dx * k, y + dy * k, r * k, 0, 7); g.fill(); }); });
+  predio(-30, 520, 360, 620, "#e3b58a", "FARMÁCIA", "#2fae5c"); predio(330, 470, 380, 670, "#a9c0d6", "PADARIA", "#e3343f"); predio(700, 560, 400, 580, "#e8a9a9", "MERCADO", "#3b8be0");
+  g.fillStyle = "#cfc8bb"; g.fillRect(0, 1136, W, H - 1136); g.fillStyle = "#8f887a"; g.fillRect(0, 1136, W, 12); g.fillStyle = INK; g.fillRect(0, 1130, W, 6);
+  g.strokeStyle = "rgba(90,80,65,.35)"; g.lineWidth = 3; let yy = 1160, hh = 40; while (yy < H) { g.beginPath(); g.moveTo(0, yy); g.lineTo(W, yy); g.stroke(); yy += hh; hh *= 1.18; }
+  for (let j = -6; j <= 6; j++) { g.beginPath(); g.moveTo(W / 2 + j * 70, 1148); g.lineTo(W / 2 + j * 330, H); g.stroke(); }
+  g.fillStyle = grad(1136, 1500, "rgba(60,40,20,.25)", "rgba(60,40,20,0)"); g.fillRect(0, 1136, W, 360);
+  // poste
+  caixa(1030, 560, 22, 580, 6, "#4b5160", 5); caixa(960, 530, 120, 36, 16, "#4b5160", 5); circ(980, 570, 14, "#ffe27a", 4);
+  // mesa dobrável com toalha e guarda-sol
+  const mx = 40, mw = 440; sombraChao(mx + mw / 2, 1480, 250, 28, 0.28);
+  [mx + 30, mx + mw - 30].forEach(x => { g.lineWidth = 12; g.strokeStyle = INK; g.beginPath(); g.moveTo(x, 1300); g.lineTo(x + (x < mx + mw / 2 ? -26 : 26), 1480); g.stroke(); g.lineWidth = 6; g.strokeStyle = "#9aa1ad"; g.beginPath(); g.moveTo(x, 1300); g.lineTo(x + (x < mx + mw / 2 ? -26 : 26), 1480); g.stroke(); });
+  g.lineWidth = 12; g.strokeStyle = INK; g.beginPath(); g.moveTo(mx + mw / 2, 1300); g.lineTo(mx + mw / 2, 760); g.stroke(); g.lineWidth = 6; g.strokeStyle = "#cfd5df"; g.beginPath(); g.moveTo(mx + mw / 2, 1300); g.lineTo(mx + mw / 2, 760); g.stroke();
+  for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(mx + mw / 2, 760); g.arc(mx + mw / 2, 900, 260, Math.PI + k * Math.PI / 6, Math.PI + (k + 1) * Math.PI / 6); g.closePath(); forma(k % 2 ? "#fff" : "#ff5fa0", 5); }
+  caixa(mx, 1290, mw, 150, 14, "#fff", 6); for (let k = 0; k < 11; k++) if (k % 2 === 0) { g.fillStyle = "#ff8cbd"; g.fillRect(mx + 8 + k * 38, 1330, 38, 100); }
+  caixa(mx, 1290, mw, 50, 14, "#ffe3ef", 6); caixa(mx, 1290, mw, 150, 14, null, 6);
+  caixa(mx + 40, 1245, 360, 46, 12, "#d9d9e2", 5);
+  for (let k = 0; k < 9; k++) { const bx = mx + 76 + k * 36; circ(bx, 1235, 17, grad(1218, 1252, "#7a4326", "#4a2713"), 4); for (let q = 0; q < 4; q++) { g.fillStyle = ["#ff5fa0", "#ffd43b", "#fff", "#3b8be0"][q]; g.fillRect(bx - 8 + q * 4, 1225 + (q % 2) * 6, 3, 3); } }
+  caixa(mx + 100, 1340, 240, 80, 8, "#f6e3b4", 5); texto("BRIGADEIRO R$ 4", mx + 220, 1380, 34, "#7a2232", {});
+  meio();
+}
+function cenaCozinha(c, t, meio) {
+  g.fillStyle = "#f6f0e6"; g.fillRect(0, 0, W, 1180); g.strokeStyle = "rgba(120,100,80,.28)"; g.lineWidth = 3;
+  for (let y = 0; y < 1180; y += 80) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); for (let x = (y / 80 % 2) * 60; x < W; x += 120) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 80); g.stroke(); } }
+  g.fillStyle = grad(700, 1180, "rgba(120,60,20,0)", "rgba(120,60,20,.22)"); g.fillRect(0, 700, W, 480); g.fillStyle = INK; g.fillRect(0, 1176, W, 6);
+  g.fillStyle = "#ff8cbd"; g.fillRect(0, 380, W, 60); g.fillStyle = INK; g.fillRect(0, 376, W, 6); g.fillRect(0, 438, W, 6);
+  // janela
+  caixa(70, 470, 250, 330, 14, "#b56c32", 7); caixa(90, 490, 210, 290, 6, grad(490, 780, "#1f2b66", "#46509a"), 5);
+  for (let k = 0; k < 12; k++) { const a = k * 97.3; g.fillStyle = "#fff"; g.globalAlpha = 0.5 + 0.5 * Math.abs(Math.sin(t * 2 + k)); g.beginPath(); g.arc(100 + (a * 7) % 190, 500 + (a * 3) % 120, 3.5, 0, 7); g.fill(); } g.globalAlpha = 1; circ(240, 560, 34, "#fff3b0", 0); circ(252, 552, 30, "#27327a", 0);
+  g.strokeStyle = "#b56c32"; g.lineWidth = 8; g.beginPath(); g.moveTo(195, 490); g.lineTo(195, 780); g.moveTo(90, 635); g.lineTo(300, 635); g.stroke();
+  // relógio
+  relogio(500, 560, 46, t + 20);
+  // trilho com panelas
+  g.strokeStyle = INK; g.lineWidth = 8; g.beginPath(); g.moveTo(560, 500); g.lineTo(1050, 500); g.stroke();
+  [[610, "#c9c9d3"], [720, "#e8a54e"], [830, "#c9c9d3"]].forEach(([x, cor], i) => { g.lineWidth = 4; g.strokeStyle = INK; g.beginPath(); g.moveTo(x, 500); g.lineTo(x, 540); g.stroke(); caixa(x - 40, 540, 80, 64, 12, cor, 5); caixa(x - 18, 530, 36, 14, 6, "#555", 4); });
+  g.lineWidth = 8; g.beginPath(); g.moveTo(940, 500); g.lineTo(940, 590); g.stroke(); g.beginPath(); g.ellipse(940, 620, 26, 34, 0, 0, 7); forma("#c9c9d3", 5);
+  // prateleira de potes
+  caixa(560, 700, 480, 20, 6, "#c67b3d", 5); ["#ff5fa0", "#ffd43b", "#7a4326", "#3b8be0", "#fff"].forEach((cor, i) => { caixa(580 + i * 92, 630, 70, 70, 12, cor, 4); caixa(588 + i * 92, 616, 54, 16, 6, "#e8e8ee", 4); });
+  // balcão do fogão
+  sombraChao(760, 1186, 330, 22, 0.25); caixa(540, 960, 520, 226, 12, grad(960, 1186, "#c97d3d", "#a7612b"), 7); caixa(520, 925, 560, 44, 12, grad(925, 969, "#e3a565", "#c27a3a"), 7);
+  caixa(580, 840, 440, 88, 12, "#2b2b34", 6); [680, 920].forEach(x => { circ(x, 884, 28, "#4b5160", 4); circ(x, 884, 12, "#ff7a1a", 0); });
+  caixa(640, 780, 160, 70, 12, "#c9c9d3", 6); caixa(620, 772, 200, 18, 8, "#e8e8f0", 5); g.lineWidth = 7; g.strokeStyle = INK; g.beginPath(); g.moveTo(810, 800); g.lineTo(870, 780); g.stroke();
+  for (let k = 0; k < 5; k++) { const a = (t * 0.7 + k * 0.2) % 1; g.globalAlpha = (1 - a) * 0.6; circ(700 + Math.sin(a * 6 + k) * 22, 760 - a * 150, 22 + a * 26, "#fff", 0); } g.globalAlpha = 1;
+  [0, 1].forEach(i => { caixa(560 + i * 250, 990, 210, 170, 10, "#b2692f", 5); circ(665 + i * 250, 1075, 8, "#f6c22d", 3); });
+  // piso de tábuas
+  g.fillStyle = "#c98f5a"; g.fillRect(0, 1182, W, H - 1182); for (let k = 0; k < 14; k++) { g.fillStyle = k % 2 ? "rgba(255,255,255,.08)" : "rgba(60,30,10,.12)"; g.fillRect(0, 1182 + k * k * 4 + k * 20, W, 22 + k * 3); }
+  g.fillStyle = grad(1182, 1500, "rgba(60,30,10,.35)", "rgba(60,30,10,0)"); g.fillRect(0, 1182, W, 320);
+  meio();
+}
+
 // ---------- personagens ----------
 function personagem(p, t, vis = 1) {
   const { x, v = {}, y = 1560, s = 1.2 } = p, bob = Math.sin(t * 3 + x * 0.01) * 4, pulo = p._pulo || 0;
@@ -405,13 +464,14 @@ function quadro(t) {
   g.save(); const z = 1 + 0.04 * clamp(t / L.dur); g.translate(W / 2, 1000); g.scale(z, z); g.translate(-W / 2, -1000);
   const ev = L.eventos || [];
   const chuva = ev.some(e => e.tipo === "chuva" && e.t <= t), cc = { ...c, chuva };
+  const trocas = ev.filter(e => e.tipo === "cenario" && e.t <= t), tipoAtual = trocas.length ? trocas[trocas.length - 1].valor : c.tipo;
   const chars = (c.personagens || []).map(p => {
     const e = ev.find(x => x.tipo === "entra" && x.quem === p.id), s = ev.find(x => x.tipo === "sai" && x.quem === p.id);
     return { ...p, t0: e ? e.t : (p.desde ?? 0), t1: s ? s.t : 1e9 };
   });
   chars.forEach(p => pos[p.id] = { x: p.x, dono: p.id === "dono" });
   const desenha = so => chars.filter(p => (p.id === "dono") === so).forEach(p => {
-    if (t < p.t0 || t > p.t1 + 0.45) return;
+    if (t < p.t0 || t > p.t1 + 0.45 || (p.cenas && !p.cenas.includes(tipoAtual))) return;
     const a = clamp((t - p.t0) / 0.55), sai = t > p.t1 ? clamp((t - p.t1) / 0.45) : 0, q = { ...p };
     if (p.t0 > 0.1) q.x = p.x + (1 - easeOut(a)) * (p.de === "esq" ? -700 : 700);
     if (p.t0 > 0.1 && a < 1) q._pulo = Math.abs(Math.sin(a * 14)) * 34 * (1 - a);
@@ -421,11 +481,12 @@ function quadro(t) {
     q.acena = ev.some(x => x.tipo === "acena" && x.quem === p.id && t >= x.t && t < x.t + (x.dura || 1.5));
     (so ? dono : personagem)(q, t, 1);
   });
-  (c.tipo === "rua" ? cenaRua : cenaLoja)(cc, t, () => desenha(true));
+  (({ rua: cenaRua, calcada: cenaCalcada, cozinha: cenaCozinha })[tipoAtual] || cenaLoja)(cc, t, () => desenha(true));
   desenha(false);
   if (chuva) { g.strokeStyle = "rgba(200,222,255,.55)"; g.lineWidth = 4; g.lineCap = "round"; g.beginPath(); for (let i = 0; i < 90; i++) { const x = (i * 97 + t * 420) % (W + 200) - 100, y = ((i * 211) + t * 1500) % (H + 100) - 50; g.moveTo(x, y); g.lineTo(x - 22, y + 70); } g.stroke(); }
   g.restore();
   luz();
+  const tr = trocas[trocas.length - 1]; if (tr && t - tr.t < 0.3) { g.fillStyle = `rgba(255,255,255,${0.9 * (1 - (t - tr.t) / 0.3)})`; g.fillRect(0, 0, W, H); }
   hud(t); meta(t);
   ev.filter(e => e.tipo === "comentario").forEach(e => comentario(e, t));
   ev.filter(e => e.tipo === "balao").forEach(e => balao(e, t, pos));

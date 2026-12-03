@@ -1,9 +1,7 @@
 {
  "titulo": "A Rita precisa de R$ 2.000",
  "cena": {
-  "tipo": "loja",
-  "placa": "DOCES DA RITA",
-  "itens": "vazio",
+  "tipo": "cozinha",
   "selo": "VOCÊ DECIDE",
   "hud": [
    {
@@ -29,23 +27,60 @@
   ],
   "personagens": [
    {
-    "id": "dono",
-    "x": 945,
+    "id": "rita",
+    "x": 640,
+    "y": 1590,
+    "s": 1.4,
     "v": {
      "pele": "#c98a5a",
      "cor": "#ff5fa0",
-     "cabelo": "coque",
-     "cordao": false
-    }
+     "cabelo": "coque"
+    },
+    "cenas": [
+     "cozinha",
+     "calcada"
+    ]
+   },
+   {
+    "id": "c1",
+    "x": 850,
+    "y": 1620,
+    "s": 1.15,
+    "v": {
+     "cor": "#3b8be0",
+     "cabelo": "bone",
+     "bone": "#f6c22d",
+     "pele": "#f1b98a"
+    },
+    "de": "dir",
+    "cenas": [
+     "calcada"
+    ]
+   },
+   {
+    "id": "c2",
+    "x": 990,
+    "y": 1640,
+    "s": 1.05,
+    "v": {
+     "cor": "#9b6be0",
+     "cabelo": "espetado",
+     "pele": "#8d5524"
+    },
+    "de": "dir",
+    "cenas": [
+     "calcada"
+    ]
    }
   ]
  },
  "falas": [
   {
-   "texto": "Essa é a Rita. Ela vende brigadeiro na calçada.",
+   "texto": "Essa é a Rita. Ela faz brigadeiro de madrugada.",
    "destaque": [
     "Rita.",
-    "brigadeiro"
+    "brigadeiro",
+    "madrugada."
    ],
    "eventos": [
     {
@@ -57,10 +92,42 @@
      "cor": "#d9365c"
     },
     {
-     "em": 1.5,
+     "em": 1.2,
      "tipo": "expr",
-     "quem": "dono",
+     "quem": "rita",
      "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "E de manhã vende tudo na calçada.",
+   "destaque": [
+    "manhã",
+    "calçada."
+   ],
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "cenario",
+     "valor": "calcada"
+    },
+    {
+     "em": 0.8,
+     "tipo": "entra",
+     "quem": "c1"
+    },
+    {
+     "em": 1.4,
+     "tipo": "entra",
+     "quem": "c2"
+    },
+    {
+     "em": 1.4,
+     "tipo": "balao",
+     "quem": "c1",
+     "texto": "Quero dois!",
+     "dura": 1.8,
+     "y": 1180
     }
    ]
   },
@@ -151,18 +218,12 @@
    ],
    "eventos": [
     {
-     "em": 0.4,
-     "tipo": "expr",
-     "quem": "dono",
-     "expr": "neutro"
-    },
-    {
      "em": 2.8,
      "tipo": "balao",
-     "quem": "dono",
+     "quem": "rita",
      "texto": "Me ajuda, gente!",
      "dura": 2.0,
-     "y": 760
+     "y": 1150
     }
    ]
   },

@@ -1,0 +1,249 @@
+{
+ "_notas": "RASCUNHO. Antes de gravar: (1) trocar o bloco A ou B conforme o voto do ep. 9; (2) preencher {{NOME}}, {{USUARIO}} (melhor comentário), {{META}} = 140 + 20 x seguidores novos + 5 x comentários + lucro do dia; (3) construir o cenário 'feira' no motor (barracas de feira, toldos, caixotes de fruta, chão de paralelepípedo).",
+ "titulo": "A Rita na feira",
+ "cena": {
+  "tipo": "feira",
+  "selo": "VOCÊ DECIDE",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "CAIXA",
+    "valor": "R$ 140"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "BRIGADEIROS",
+    "valor": "30"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "PREÇO",
+    "valor": "R$ 4"
+   },
+   {
+    "icone": "estrela",
+    "rotulo": "SEGUIDORES",
+    "valor": "+{{N}}"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "rita",
+    "x": 640,
+    "y": 1590,
+    "s": 1.4,
+    "v": {
+     "pele": "#c98a5a",
+     "cor": "#ff5fa0",
+     "cabelo": "coque"
+    }
+   },
+   {
+    "id": "antonio",
+    "x": 900,
+    "y": 1620,
+    "s": 1.2,
+    "v": {
+     "cor": "#e0a032",
+     "cabelo": "bone",
+     "bone": "#8d5524",
+     "pele": "#e0b08a",
+     "barba": true
+    },
+    "de": "dir"
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Sábado, seis da manhã. A Rita chegou na feira.",
+   "destaque": [
+    "Sábado,",
+    "feira."
+   ],
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "banner",
+     "texto": "A RITA NA FEIRA",
+     "dura": 2.2,
+     "y": 760,
+     "cor": "#2fae5c"
+    }
+   ]
+  },
+  {
+   "_variante": "A",
+   "texto": "Vocês votaram: baixar o preço do brigadeiro para R$ 3.",
+   "voz": "Vocês votaram: baixar o preço do brigadeiro para três reais.",
+   "destaque": [
+    "votaram:",
+    "baixar",
+    "R$",
+    "3."
+   ],
+   "eventos": [
+    {
+     "em": 1.6,
+     "tipo": "hud",
+     "i": 2,
+     "valor": "R$ 3"
+    }
+   ]
+  },
+  {
+   "_variante": "B",
+   "texto": "Vocês votaram: sabor novo! E o nome veio de vocês: {{NOME}}!",
+   "destaque": [
+    "votaram:",
+    "sabor",
+    "novo!",
+    "nome",
+    "{{NOME}}!"
+   ],
+   "eventos": [
+    {
+     "em": 1.8,
+     "tipo": "comentario",
+     "usuario": "@{{USUARIO}}",
+     "texto": "Brigadeiro de {{NOME}}",
+     "dura": 3.0,
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "texto": "Resultado: vendeu {{A: 30 | B: 24}} brigadeiros e lucrou R$ {{A: 45 | B: 72}}.",
+   "voz": "Resultado: vendeu {{A: trinta | B: vinte e quatro}} brigadeiros e lucrou {{A: quarenta e cinco | B: setenta e dois}} reais.",
+   "destaque": [
+    "Resultado:",
+    "vendeu",
+    "lucrou"
+   ],
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "{{A: 0 | B: 6}}"
+    },
+    {
+     "em": 2.4,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ {{A: 185 | B: 212}}"
+    }
+   ]
+  },
+  {
+   "texto": "Com a ajuda de vocês, a meta está em R$ {{META}} de R$ 2.000.",
+   "destaque": [
+    "ajuda",
+    "vocês,",
+    "meta",
+    "R$"
+   ],
+   "eventos": [
+    {
+     "em": 1.0,
+     "tipo": "meta",
+     "rotulo": "META DA RITA",
+     "total": 2000,
+     "atual": "{{META}}"
+    }
+   ]
+  },
+  {
+   "texto": "Aí chega o Seu Antônio, que vende pão na barraca do lado.",
+   "destaque": [
+    "Seu",
+    "Antônio,",
+    "barraca"
+   ],
+   "eventos": [
+    {
+     "em": 0.5,
+     "tipo": "entra",
+     "quem": "antonio"
+    },
+    {
+     "em": 0.5,
+     "tipo": "expr",
+     "quem": "antonio",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "Ele propõe: dividir a barraca. O aluguel cai de R$ 100 para R$ 50, mas sobra menos espaço.",
+   "voz": "Ele propõe: dividir a barraca. O aluguel cai de cem reais para cinquenta, mas sobra menos espaço.",
+   "destaque": [
+    "dividir",
+    "barraca.",
+    "R$",
+    "50,",
+    "menos",
+    "espaço."
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.6,
+     "tipo": "balao",
+     "quem": "antonio",
+     "texto": "Dividimos?",
+     "dura": 2.0,
+     "y": 1180
+    },
+    {
+     "em": 3.6,
+     "tipo": "banner",
+     "texto": "ALUGUEL: R$ 100 → R$ 50",
+     "dura": 2.6,
+     "y": 760,
+     "cor": "#e8363a"
+    }
+   ]
+  },
+  {
+   "texto": "Dividir a barraca, ou ficar sozinha?",
+   "destaque": [
+    "Dividir",
+    "sozinha?"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "painel",
+     "titulo": "O QUE A RITA FAZ?",
+     "opcoes": [
+      "DIVIDIR",
+      "FICAR SOZINHA"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, sugere um nome pro próximo sabor, e segue o perfil!",
+   "voz": "Comenta um ou dois, sugere um nome pro próximo sabor, e segue o perfil!",
+   "destaque": [
+    "1",
+    "2",
+    "nome",
+    "sabor,",
+    "perfil!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "META: R$ 2.000",
+     "linha": "VOTA, SUGERE E SEGUE"
+    }
+   ]
+  }
+ ]
+}

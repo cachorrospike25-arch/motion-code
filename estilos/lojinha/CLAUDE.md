@@ -15,6 +15,7 @@ Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; vo
 | `007-food-truck` | renderizado, aguardando ver |
 | `008-primeiro-funcionario` | renderizado, aguardando ver |
 | `009-meta-da-rita` (série interativa: meta, +seguidor = R$ 20, comentário vira roteiro) | renderizado, aguardando ver |
+| `010-rita-na-feira` | roteiro em rascunho (falta o voto do ep. 9, o nome do sabor e o cenário `feira`) |
 
 ## Como roda (de dentro desta pasta)
 

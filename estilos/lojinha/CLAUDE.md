@@ -2,6 +2,8 @@
 
 Reels de dilema de negócio no visual do perfil @fora_do_roteiroai: cartum 2D vertical (1080x1920, 30 fps) de uma loja, HUD de jogo no topo (4 contadores), personagens simples, legenda grande palavra a palavra com destaque amarelo, banner vermelho, painel de enquete e cartão final "SEGUE O PERFIL". Referência: `004-quem-levou` do perfil (vídeo enviado pelo Macks em 03/12/2026).
 
+Visual: fontes Lilita One (títulos, legenda, HUD) e Fredoka (balões, rótulos), ambas OFL, em `motor/fontes/`; luz quente em soft-light e vinheta; piso em perspectiva; relógio, sino, rua viva na janela.
+
 Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; voz `pf_dora`, pt-BR). O `fazer.sh` usa o venv de `../../../tts-video-pipeline/.venv` (ou `TTSVP_PY`). Voz Fish (nucleo/voz.py) pode substituir depois.
 
 ## Estado dos episódios

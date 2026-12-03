@@ -32,6 +32,41 @@
     "s": 0.85,
     "y": 1060,
     "corte": 975
+   },
+   {
+    "id": "f1",
+    "x": 240,
+    "y": 1560,
+    "v": {
+     "cor": "#3b8be0",
+     "cabelo": "bone",
+     "bone": "#f6c22d",
+     "pele": "#f1b98a"
+    },
+    "de": "esq"
+   },
+   {
+    "id": "f2",
+    "x": 540,
+    "y": 1580,
+    "v": {
+     "cor": "#9b6be0",
+     "cabelo": "espetado",
+     "pele": "#8d5524"
+    },
+    "de": "dir"
+   },
+   {
+    "id": "f3",
+    "x": 840,
+    "y": 1560,
+    "v": {
+     "cor": "#3fb560",
+     "cabelo": "coque",
+     "pele": "#e0a878",
+     "oculos": true
+    },
+    "de": "dir"
    }
   ]
  },
@@ -69,6 +104,27 @@
      "em": 0.4,
      "tipo": "expr",
      "quem": "dono",
+     "expr": "feliz"
+    },
+    {
+     "em": 0.8,
+     "tipo": "entra",
+     "quem": "f1"
+    },
+    {
+     "em": 1.1,
+     "tipo": "entra",
+     "quem": "f2"
+    },
+    {
+     "em": 1.4,
+     "tipo": "entra",
+     "quem": "f3"
+    },
+    {
+     "em": 1.6,
+     "tipo": "expr",
+     "quem": "f2",
      "expr": "feliz"
     }
    ]
@@ -112,6 +168,33 @@
      "tipo": "expr",
      "quem": "dono",
      "expr": "choque"
+    },
+    {
+     "em": 1.7,
+     "tipo": "expr",
+     "quem": "f1",
+     "expr": "choque"
+    },
+    {
+     "em": 1.7,
+     "tipo": "expr",
+     "quem": "f3",
+     "expr": "choque"
+    },
+    {
+     "em": 2.1,
+     "tipo": "sai",
+     "quem": "f1"
+    },
+    {
+     "em": 2.3,
+     "tipo": "sai",
+     "quem": "f2"
+    },
+    {
+     "em": 2.5,
+     "tipo": "sai",
+     "quem": "f3"
     }
    ]
   },

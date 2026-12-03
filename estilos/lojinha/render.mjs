@@ -12,7 +12,7 @@ const linha = JSON.parse(readFileSync(path.join(pasta, "audio", "linha.json"), "
 const FPS = 30, N = Math.ceil(linha.dur * FPS);
 const b = await chromium.launch({ args: ["--no-sandbox", "--font-render-hinting=none"] });
 const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-await pg.goto("file://" + path.join(aqui, "motor", "pagina.html")); await pg.evaluate(async () => { await document.fonts.load("80px Lilita"); await document.fonts.load("700 40px Fredoka"); await document.fonts.load("600 40px Fredoka"); await document.fonts.ready; });
+await pg.goto("file://" + path.join(aqui, "motor", "pagina.html")); await pg.evaluate(async () => { await document.fonts.load("80px Titan"); await document.fonts.load("700 40px Fredoka"); await document.fonts.load("600 40px Fredoka"); await document.fonts.ready; });
 await pg.evaluate(l => iniciar(l), linha);
 const frame = async t => { await pg.evaluate(t => quadro(t), t); return pg.screenshot({ type: "jpeg", quality: 93 }); };
 if (stills) { for (const t of stills) (await import("node:fs")).writeFileSync(`${saida}/q_${t}.jpg`, await frame(t)); await b.close(); process.exit(0); }

@@ -1,0 +1,229 @@
+{
+ "titulo": "A padaria do Seu Zé",
+ "cena": {
+  "tipo": "loja",
+  "placa": "PADARIA DO ZÉ",
+  "itens": "paes",
+  "janela": "concorrente",
+  "caixaTxt": "1,20",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "DINHEIRO",
+    "valor": "R$ 1.800"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "PÃES/DIA",
+    "valor": "300"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "PREÇO",
+    "valor": "R$ 1,20"
+   },
+   {
+    "icone": "grafico",
+    "rotulo": "FILA",
+    "valor": "GRANDE"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "dono",
+    "x": 965,
+    "v": {}
+   },
+   {
+    "id": "c1",
+    "x": 250,
+    "v": {
+     "cor": "#8a5bd6",
+     "cabelo": "coque",
+     "pele": "#c98a5a"
+    },
+    "desde": 0
+   },
+   {
+    "id": "c2",
+    "x": 450,
+    "v": {
+     "cor": "#35a89a",
+     "cabelo": "espetado",
+     "pele": "#a9633a"
+    },
+    "desde": 0
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Seu Zé tem a única padaria do bairro há vinte anos.",
+   "destaque": [
+    "única",
+    "padaria",
+    "vinte",
+    "anos."
+   ],
+   "eventos": [
+    {
+     "em": 0.5,
+     "tipo": "banner",
+     "texto": "20 ANOS DE PADARIA",
+     "dura": 2.4,
+     "y": 700,
+     "cor": "#d9792b"
+    }
+   ]
+  },
+  {
+   "texto": "Numa segunda-feira, abre outra padaria bem na frente.",
+   "destaque": [
+    "outra",
+    "padaria",
+    "frente."
+   ],
+   "eventos": [
+    {
+     "em": 2.0,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "choque"
+    }
+   ]
+  },
+  {
+   "texto": "O pão deles custa 30 centavos a menos!",
+   "voz": "O pão deles custa trinta centavos a menos!",
+   "destaque": [
+    "30",
+    "centavos",
+    "menos!"
+   ],
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "30 CENTAVOS A MENOS!",
+     "dura": 2.4,
+     "y": 700
+    },
+    {
+     "em": 1.2,
+     "tipo": "balao",
+     "quem": "c1",
+     "texto": "Vou lá comprar!",
+     "dura": 1.8
+    }
+   ]
+  },
+  {
+   "texto": "Na primeira semana, a fila da manhã some pela metade.",
+   "destaque": [
+    "metade."
+   ],
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "sai",
+     "quem": "c1"
+    },
+    {
+     "em": 0.9,
+     "tipo": "sai",
+     "quem": "c2"
+    },
+    {
+     "em": 0.9,
+     "tipo": "hud",
+     "i": 3,
+     "valor": "METADE"
+    },
+    {
+     "em": 0.9,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "150"
+    }
+   ]
+  },
+  {
+   "texto": "Dá para baixar o preço e lucrar menos. Ou melhorar o pão, quentinho de hora em hora.",
+   "destaque": [
+    "baixar",
+    "melhorar",
+    "quentinho"
+   ],
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "neutro"
+    },
+    {
+     "em": 3.6,
+     "tipo": "hud",
+     "i": 2,
+     "valor": "R$ 0,90"
+    }
+   ]
+  },
+  {
+   "texto": "Baixar resolve hoje. Mas e se o concorrente baixar de novo?",
+   "destaque": [
+    "hoje.",
+    "concorrente"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 2.2,
+     "tipo": "balao",
+     "quem": "dono",
+     "texto": "E se baixarem de novo?",
+     "dura": 2.2,
+     "y": 760
+    }
+   ]
+  },
+  {
+   "texto": "Baixar o preço, ou melhorar o produto?",
+   "destaque": [
+    "Baixar",
+    "melhorar"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "painel",
+     "titulo": "O QUE FAZER?",
+     "opcoes": [
+      "BAIXAR",
+      "MELHORAR"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, e segue o perfil!",
+   "destaque": [
+    "1",
+    "2",
+    "perfil!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "RESPOSTA AMANHÃ!",
+     "linha": "COMENTA: 1 OU 2"
+    }
+   ],
+   "voz": "Comenta um ou dois, e segue o perfil!"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+# Lojinha
+
+Reels de dilema de negócio no visual do perfil @fora_do_roteiroai: cartum 2D vertical (1080x1920, 30 fps) de uma loja, HUD de jogo no topo (4 contadores), personagens simples, legenda grande palavra a palavra com destaque amarelo, banner vermelho, painel de enquete e cartão final "SEGUE O PERFIL". Referência: `004-quem-levou` do perfil (vídeo enviado pelo Macks em 03/12/2026).
+
+Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; voz `pf_dora`, pt-BR). O `fazer.sh` usa o venv de `../../../tts-video-pipeline/.venv` (ou `TTSVP_PY`). Voz Fish (nucleo/voz.py) pode substituir depois.
+
+## Estado dos episódios
+
+| Episódio | Etapa |
+|---|---|
+| `005-garantia` (lojinha: o chaveiro quebrou) | renderizado, aguardando ver |
+| `006-padaria` | renderizado, aguardando ver |
+| `007-food-truck` | renderizado, aguardando ver |
+| `008-primeiro-funcionario` | renderizado, aguardando ver |
+
+## Como roda (de dentro desta pasta)
+
+`./fazer.sh episodios/<slug>`: `narrar.py` (uma fala por vez no Kokoro, cache por fala, mede, monta `audio/linha.json` com legendas e eventos em tempo absoluto) -> `render.mjs` (Playwright/Chromium, quadro a quadro, ffmpeg) -> `../../prontos/lojinha/<slug>/`.
+Quadro solto para conferir: `node render.mjs episodios/<slug> <pasta> --still 1,8,20`.
+
+## roteiro.json
+
+`cena`: `tipo` (`loja` | `rua`), `placa`, `itens` (`paes` | `vazio`), `janela` (`concorrente`), `hud` (4x `{icone: nota|caixa|etiqueta|estrela|grafico, rotulo, valor}`), `personagens` (`dono` atrás do balcão; outros com `x`, `v` = pele/cor/cabelo `bone|espetado|afro|coque`, `de: esq` para entrar de lado).
+`falas[]`: `texto` (legenda), `voz` (grafia para o TTS: números por extenso), `destaque` (palavras em amarelo), `pausa`, `eventos[]` com `em` (segundos desde o início da fala): `banner`, `balao`, `hud` (`i`, `valor`), `entra`, `sai`, `expr` (`neutro|feliz|bravo|choque|cansado`), `acena`, `chuva`, `painel` (`titulo`, `opcoes`), `fim`.
+
+## Pendências
+
+- Voz Fish no lugar do Kokoro (a chave do Fish no ambiente deu 401 em 03/12/2026).
+- Boca e gesto sincronizados com a fala, trilha e efeitos sonoros (o vídeo de referência é mudo).

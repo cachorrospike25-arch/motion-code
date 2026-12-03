@@ -1,0 +1,192 @@
+{
+ "titulo": "O food truck e a chuva",
+ "cena": {
+  "tipo": "rua",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "DINHEIRO",
+    "valor": "R$ 3.000"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "ESTOQUE",
+    "valor": "200"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "PÚBLICO",
+    "valor": "5.000"
+   },
+   {
+    "icone": "grafico",
+    "rotulo": "CHUVA",
+    "valor": "15 H"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "dono",
+    "x": 455,
+    "v": {},
+    "s": 0.85,
+    "y": 1060,
+    "corte": 975
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Você juntou R$ 3.000 e montou um food truck de hot dog.",
+   "voz": "Você juntou três mil reais e montou um food truck de hot dog.",
+   "destaque": [
+    "R$",
+    "3.000",
+    "food",
+    "truck"
+   ],
+   "eventos": [
+    {
+     "em": 0.5,
+     "tipo": "banner",
+     "texto": "FOOD TRUCK!",
+     "dura": 2.2,
+     "y": 520
+    }
+   ]
+  },
+  {
+   "texto": "Seu grande dia chegou: um festival com 5 mil pessoas.",
+   "voz": "Seu grande dia chegou: um festival com cinco mil pessoas.",
+   "destaque": [
+    "festival",
+    "5",
+    "mil",
+    "pessoas."
+   ],
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "A vaga custou R$ 800.",
+   "voz": "A vaga custou oitocentos reais.",
+   "destaque": [
+    "R$",
+    "800."
+   ],
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 2.200"
+    },
+    {
+     "em": 0.2,
+     "tipo": "banner",
+     "texto": "-R$ 800",
+     "dura": 1.8,
+     "y": 520
+    }
+   ]
+  },
+  {
+   "texto": "Mas a previsão avisa: chuva forte à tarde.",
+   "destaque": [
+    "chuva",
+    "forte"
+   ],
+   "eventos": [
+    {
+     "em": 1.4,
+     "tipo": "chuva"
+    },
+    {
+     "em": 1.4,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "choque"
+    }
+   ]
+  },
+  {
+   "texto": "Dá para vender tudo no almoço, antes da chuva. Ou perder o estoque.",
+   "destaque": [
+    "almoço,",
+    "chuva.",
+    "perder"
+   ],
+   "eventos": [
+    {
+     "em": 3.2,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "200?"
+    }
+   ]
+  },
+  {
+   "texto": "E se desistir, perde os R$ 800 da vaga.",
+   "voz": "E se desistir, perde os oitocentos reais da vaga.",
+   "destaque": [
+    "desistir,",
+    "R$",
+    "800"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "balao",
+     "quem": "dono",
+     "texto": "E agora?",
+     "dura": 2.0,
+     "y": 600
+    }
+   ]
+  },
+  {
+   "texto": "Ir ou cancelar?",
+   "destaque": [
+    "Ir",
+    "cancelar?"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "painel",
+     "titulo": "O QUE FAZER?",
+     "opcoes": [
+      "IR",
+      "CANCELAR"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, e segue o perfil!",
+   "destaque": [
+    "1",
+    "2",
+    "perfil!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "RESPOSTA AMANHÃ!",
+     "linha": "COMENTA: 1 OU 2"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "titulo": "O primeiro funcionário",
+ "cena": {
+  "tipo": "loja",
+  "placa": "MINHA LOJINHA",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "LUCRO",
+    "valor": "R$ 3.500"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "SALÁRIO",
+    "valor": "R$ 2.200"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "SONO",
+    "valor": "4 H"
+   },
+   {
+    "icone": "grafico",
+    "rotulo": "RECUSADOS",
+    "valor": "20"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "dono",
+    "x": 965,
+    "v": {},
+    "expr": "cansado"
+   },
+   {
+    "id": "candidata",
+    "x": 330,
+    "v": {
+     "pele": "#d9a074",
+     "cor": "#35a89a",
+     "cabelo": "coque"
+    },
+    "de": "esq"
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Seu negócio cresceu, e você está sozinha fazendo tudo.",
+   "destaque": [
+    "sozinha",
+    "tudo."
+   ],
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "cansado"
+    }
+   ]
+  },
+  {
+   "texto": "Vendas, entregas, atendimento, contas. Você dorme 4 horas por noite.",
+   "voz": "Vendas, entregas, atendimento, contas. Você dorme quatro horas por noite.",
+   "destaque": [
+    "4",
+    "horas"
+   ],
+   "eventos": [
+    {
+     "em": 2.6,
+     "tipo": "balao",
+     "quem": "dono",
+     "texto": "Zzz...",
+     "dura": 1.8,
+     "y": 760
+    },
+    {
+     "em": 2.6,
+     "tipo": "banner",
+     "texto": "4 H DE SONO",
+     "dura": 2.0,
+     "y": 520
+    }
+   ]
+  },
+  {
+   "texto": "Aparece uma candidata ótima, que pede R$ 2.200 por mês.",
+   "voz": "Aparece uma candidata ótima, que pede dois mil e duzentos reais por mês.",
+   "destaque": [
+    "candidata",
+    "ótima,",
+    "R$",
+    "2.200"
+   ],
+   "eventos": [
+    {
+     "em": 0.5,
+     "tipo": "entra",
+     "quem": "candidata"
+    },
+    {
+     "em": 0.5,
+     "tipo": "acena",
+     "quem": "candidata",
+     "dura": 1.6
+    },
+    {
+     "em": 2.4,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "R$ 2.200"
+    }
+   ]
+  },
+  {
+   "texto": "Contratar deixa só R$ 1.300 de lucro no começo.",
+   "voz": "Contratar deixa só mil e trezentos reais de lucro no começo.",
+   "destaque": [
+    "R$",
+    "1.300",
+    "lucro"
+   ],
+   "eventos": [
+    {
+     "em": 1.6,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 1.300"
+    }
+   ]
+  },
+  {
+   "texto": "Mas sobra tempo para vender mais.",
+   "destaque": [
+    "tempo",
+    "vender",
+    "mais."
+   ],
+   "eventos": [
+    {
+     "em": 0.5,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "feliz"
+    },
+    {
+     "em": 0.5,
+     "tipo": "hud",
+     "i": 2,
+     "valor": "8 H"
+    }
+   ]
+  },
+  {
+   "texto": "Sozinha, você guarda o dinheiro, mas trava o crescimento.",
+   "destaque": [
+    "Sozinha,",
+    "trava"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "cansado"
+    },
+    {
+     "em": 0.3,
+     "tipo": "hud",
+     "i": 2,
+     "valor": "4 H"
+    },
+    {
+     "em": 0.3,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 3.500"
+    }
+   ]
+  },
+  {
+   "texto": "Contratar ou continuar sozinha?",
+   "destaque": [
+    "Contratar",
+    "sozinha?"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "painel",
+     "titulo": "O QUE FAZER?",
+     "opcoes": [
+      "CONTRATAR",
+      "SOZINHA"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, e segue o perfil!",
+   "destaque": [
+    "1",
+    "2",
+    "perfil!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "RESPOSTA AMANHÃ!",
+     "linha": "COMENTA: 1 OU 2"
+    }
+   ],
+   "voz": "Comenta um ou dois, e segue o perfil!"
+  }
+ ]
+}

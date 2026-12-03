@@ -1,0 +1,216 @@
+{
+ "titulo": "O chaveiro quebrou",
+ "cena": {
+  "tipo": "loja",
+  "placa": "MINHA LOJINHA",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "DINHEIRO",
+    "valor": "R$ 526"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "ESTOQUE",
+    "valor": "60"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "PEDIDOS",
+    "valor": "0"
+   },
+   {
+    "icone": "estrela",
+    "rotulo": "NOTA",
+    "valor": "5,0"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "dono",
+    "x": 965,
+    "v": {}
+   },
+   {
+    "id": "cliente",
+    "x": 330,
+    "v": {
+     "pele": "#e9a878",
+     "cor": "#e0503a",
+     "cabelo": "espetado"
+    },
+    "de": "esq",
+    "expr": "neutro"
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Você tem R$ 526 no caixa e abriu a loja online.",
+   "voz": "Você tem quinhentos e vinte e seis reais no caixa e abriu a loja online.",
+   "destaque": [
+    "R$",
+    "526",
+    "online"
+   ],
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "banner",
+     "texto": "LOJA ONLINE!",
+     "dura": 2.2,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "texto": "Gastou R$ 180 no site e nos anúncios.",
+   "voz": "Gastou cento e oitenta reais no site e nos anúncios.",
+   "destaque": [
+    "R$",
+    "180"
+   ],
+   "eventos": [
+    {
+     "em": 1.4,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 346"
+    }
+   ]
+  },
+  {
+   "texto": "Em uma semana, chegaram 18 pedidos!",
+   "voz": "Em uma semana, chegaram dezoito pedidos!",
+   "destaque": [
+    "18",
+    "pedidos!"
+   ],
+   "eventos": [
+    {
+     "em": 1.6,
+     "tipo": "hud",
+     "i": 2,
+     "valor": "18"
+    },
+    {
+     "em": 1.6,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "42"
+    },
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "18 PEDIDOS!",
+     "dura": 2.0,
+     "cor": "#2fae5c",
+     "y": 700
+    }
+   ]
+  },
+  {
+   "texto": "Descontando o custo, o caixa fechou em R$ 580.",
+   "voz": "Descontando o custo, o caixa fechou em quinhentos e oitenta reais.",
+   "destaque": [
+    "R$",
+    "580"
+   ],
+   "eventos": [
+    {
+     "em": 2.4,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 580"
+    }
+   ]
+  },
+  {
+   "texto": "Mas chega um cliente furioso!",
+   "destaque": [
+    "furioso!"
+   ],
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "entra",
+     "quem": "cliente"
+    },
+    {
+     "em": 0.4,
+     "tipo": "expr",
+     "quem": "cliente",
+     "expr": "bravo"
+    },
+    {
+     "em": 1.4,
+     "tipo": "balao",
+     "quem": "cliente",
+     "texto": "Quebrou em 2 dias!",
+     "dura": 2.2
+    }
+   ]
+  },
+  {
+   "texto": "Ele quer os R$ 19 de volta.",
+   "voz": "Ele quer os dezenove reais de volta.",
+   "destaque": [
+    "R$",
+    "19"
+   ],
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "QUER R$ 19 DE VOLTA",
+     "dura": 2.2,
+     "y": 700
+    },
+    {
+     "em": 1.6,
+     "tipo": "hud",
+     "i": 3,
+     "valor": "3,8"
+    }
+   ]
+  },
+  {
+   "texto": "Devolver e ganhar um cliente fiel? Ou recusar e perder a avaliação?",
+   "destaque": [
+    "Devolver",
+    "recusar"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.6,
+     "tipo": "painel",
+     "titulo": "O QUE FAZER?",
+     "opcoes": [
+      "DEVOLVER",
+      "RECUSAR"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, e segue o perfil!",
+   "destaque": [
+    "1",
+    "2",
+    "perfil!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "RESPOSTA AMANHÃ!",
+     "linha": "COMENTA: 1 OU 2"
+    }
+   ],
+   "voz": "Comenta um ou dois, e segue o perfil!"
+  }
+ ]
+}

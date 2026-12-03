@@ -293,8 +293,33 @@ function hud(t) {
     if (a >= 0 && a < 0.6) { g.globalAlpha = 1 - a / 0.6; caixa(-w / 2, -62, w, 122, 22, null, 6, "#ffd43b"); }
     g.restore();
   });
-  const selo = L.cena.selo ?? "DILEMA";
+  const selo = L.cena.selo ?? "DILEMA"; if ((L.eventos || []).some(e => e.tipo === "meta")) return;
   if (selo) { const sw = largura(selo, 38) + 44; g.save(); g.translate(28, 300); g.rotate(-0.03); caixa(0, -28, sw, 56, 28, grad(-28, 28, "#ff6f8c", "#d9365c"), 5); brilho(0, -28, sw, 56, 24, 0.25); texto(selo, sw / 2, 2, 38, "#fff", { stroke: "#7a1830", lw: 7 }); g.restore(); }
+}
+
+function meta(t) {
+  const ms = (L.eventos || []).filter(e => e.tipo === "meta" && e.t <= t); if (!ms.length) return;
+  const m = ms[ms.length - 1], ant = ms[ms.length - 2] || { atual: 0 }, k = easeOut((t - m.t) / 0.9), atual = mix(ant.atual, m.atual, k);
+  const a = back((t - ms[0].t) / 0.45), pct = clamp(atual / m.total), x = 90, w = 900, y = 340;
+  g.save(); g.translate(W / 2, y); g.scale(a, a); g.translate(-W / 2, -y);
+  caixa(x + 5, y - 38, w, 104, 30, "rgba(10,5,20,.4)", 0);
+  caixa(x, y - 44, w, 104, 30, grad(y - 44, y + 60, "#33479a", "#1c2760"), 6, "#0c112c");
+  texto(m.rotulo || "META", x + 26, y - 18, 30, "#b9c4ff", { fam: "Fredoka", peso: 600, align: "left" });
+  texto("R$ " + Math.round(atual).toLocaleString("pt-BR") + " / " + m.total.toLocaleString("pt-BR"), x + w - 26, y - 18, 34, "#fff", { align: "right", stroke: "#0c112c", lw: 7 });
+  caixa(x + 24, y + 6, w - 48, 36, 18, "#0c112c", 0);
+  if (pct > 0.01) { caixa(x + 24, y + 6, Math.max(36, (w - 48) * pct), 36, 18, grad(y + 6, y + 42, "#7dffb6", "#22b866"), 4); brilho(x + 24, y + 6, Math.max(36, (w - 48) * pct), 36, 14, 0.4); }
+  if ((t - m.t) < 1.2 && m.atual !== ant.atual) { g.globalAlpha = 1 - (t - m.t) / 1.2; caixa(x, y - 44, w, 104, 30, null, 6, "#ffd43b"); }
+  g.restore();
+}
+function comentario(e, t) {
+  const a = t - e.t, dura = e.dura || 3; if (a < 0 || a > dura) return;
+  const k = a < 0.35 ? back(a / 0.35) : (a > dura - 0.25 ? clamp((dura - a) / 0.25) : 1), y = e.y || 1260;
+  g.save(); g.translate(W / 2, y); g.scale(k, k); g.rotate(-0.02);
+  const w = 880; caixa(-w / 2 + 8, -70 + 10, w, 170, 36, "rgba(10,5,20,.4)", 0); caixa(-w / 2, -80, w, 170, 36, "#fff", 6);
+  circ(-w / 2 + 90, 5, 52, grad(-47, 57, "#ff9ac1", "#d92b6c"), 5); texto("?", -w / 2 + 90, 10, 64, "#fff");
+  texto(e.usuario || "@seuperfil", -w / 2 + 170, -34, 36, "#7a7a8c", { fam: "Fredoka", peso: 700, align: "left" });
+  const f = Math.min(1, 640 / largura(e.texto, 52, "Fredoka", 700)); g.save(); g.translate(-w / 2 + 170, 28); g.scale(f, f); texto(e.texto, 0, 0, 52, INK, { fam: "Fredoka", peso: 700, align: "left" }); g.restore();
+  g.restore();
 }
 function legenda(t) {
   const ch = (L.legendas || []).find(c => t >= c.t0 && t < c.t1 + 0.05); if (!ch) return;
@@ -401,7 +426,8 @@ function quadro(t) {
   if (chuva) { g.strokeStyle = "rgba(200,222,255,.55)"; g.lineWidth = 4; g.lineCap = "round"; g.beginPath(); for (let i = 0; i < 90; i++) { const x = (i * 97 + t * 420) % (W + 200) - 100, y = ((i * 211) + t * 1500) % (H + 100) - 50; g.moveTo(x, y); g.lineTo(x - 22, y + 70); } g.stroke(); }
   g.restore();
   luz();
-  hud(t);
+  hud(t); meta(t);
+  ev.filter(e => e.tipo === "comentario").forEach(e => comentario(e, t));
   ev.filter(e => e.tipo === "balao").forEach(e => balao(e, t, pos));
   ev.filter(e => e.tipo === "banner").forEach(e => banner(e, t));
   const pn = ev.filter(e => e.tipo === "painel").pop(), fe = ev.find(e => e.tipo === "fim");

@@ -93,6 +93,8 @@ def mixar(voz, eventos, dur):
         elif k == "painel":
             poe(whoosh(0.4), t, 0.5)
             for j in range(len(e["opcoes"])): poe(pop(0.12), t + 0.5 + 0.25 * j, 0.55)
+        elif k == "meta": poe(cash(), t, 0.5)
+        elif k == "comentario": poe(pop(0.14), t, 0.6)
         elif k == "fim": poe(jingle(), t, 0.7)
         elif k == "chuva":
             r = np.convolve(np.random.default_rng(3).normal(0, 1, n), np.ones(6) / 6, mode="same"); env = np.zeros(n); env[int(t * SR):] = 1

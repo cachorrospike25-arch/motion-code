@@ -1,0 +1,230 @@
+{
+ "titulo": "A Rita precisa de R$ 2.000",
+ "cena": {
+  "tipo": "loja",
+  "placa": "DOCES DA RITA",
+  "itens": "vazio",
+  "selo": "VOCÊ DECIDE",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "CAIXA",
+    "valor": "R$ 140"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "BRIGADEIROS",
+    "valor": "30"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "PREÇO",
+    "valor": "R$ 4"
+   },
+   {
+    "icone": "estrela",
+    "rotulo": "SEGUIDORES",
+    "valor": "+0"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "dono",
+    "x": 945,
+    "v": {
+     "pele": "#c98a5a",
+     "cor": "#ff5fa0",
+     "cabelo": "coque",
+     "cordao": false
+    }
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Essa é a Rita. Ela vende brigadeiro na calçada.",
+   "destaque": [
+    "Rita.",
+    "brigadeiro"
+   ],
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "banner",
+     "texto": "CONHEÇA A RITA",
+     "dura": 2.2,
+     "y": 760,
+     "cor": "#d9365c"
+    },
+    {
+     "em": 1.5,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "Ela precisa de R$ 2.000 para abrir a barraquinha, e hoje tem só R$ 140.",
+   "voz": "Ela precisa de dois mil reais para abrir a barraquinha, e hoje tem só cento e quarenta reais.",
+   "destaque": [
+    "R$",
+    "2.000",
+    "140."
+   ],
+   "eventos": [
+    {
+     "em": 1.0,
+     "tipo": "meta",
+     "rotulo": "META DA RITA",
+     "total": 2000,
+     "atual": 140
+    }
+   ]
+  },
+  {
+   "texto": "Aqui quem manda é você. Cada seguidor novo vale R$ 20 no caixa dela.",
+   "voz": "Aqui quem manda é você. Cada seguidor novo vale vinte reais no caixa dela.",
+   "destaque": [
+    "você.",
+    "seguidor",
+    "novo",
+    "R$",
+    "20"
+   ],
+   "eventos": [
+    {
+     "em": 1.8,
+     "tipo": "banner",
+     "texto": "+1 SEGUIDOR = R$ 20",
+     "dura": 2.4,
+     "y": 760,
+     "cor": "#2fae5c"
+    },
+    {
+     "em": 3.0,
+     "tipo": "hud",
+     "i": 3,
+     "valor": "+10"
+    },
+    {
+     "em": 3.0,
+     "tipo": "meta",
+     "rotulo": "META DA RITA",
+     "total": 2000,
+     "atual": 340
+    }
+   ]
+  },
+  {
+   "texto": "Cada comentário vale R$ 5.",
+   "voz": "Cada comentário vale cinco reais.",
+   "destaque": [
+    "comentário",
+    "R$",
+    "5."
+   ],
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "comentario",
+     "usuario": "@voce",
+     "texto": "Bora ajudar a Rita!",
+     "dura": 2.2
+    },
+    {
+     "em": 1.4,
+     "tipo": "meta",
+     "rotulo": "META DA RITA",
+     "total": 2000,
+     "atual": 390
+    }
+   ]
+  },
+  {
+   "texto": "Hoje ela tem duas ideias: baixar o preço do brigadeiro, ou lançar um sabor novo.",
+   "destaque": [
+    "baixar",
+    "preço",
+    "sabor",
+    "novo."
+   ],
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "neutro"
+    },
+    {
+     "em": 2.8,
+     "tipo": "balao",
+     "quem": "dono",
+     "texto": "Me ajuda, gente!",
+     "dura": 2.0,
+     "y": 760
+    }
+   ]
+  },
+  {
+   "texto": "E o melhor comentário vira o nome do sabor novo!",
+   "destaque": [
+    "melhor",
+    "comentário",
+    "nome",
+    "sabor"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.6,
+     "tipo": "comentario",
+     "usuario": "@seuperfil",
+     "texto": "Brigadeiro de... ?",
+     "dura": 2.6,
+     "y": 1250
+    }
+   ]
+  },
+  {
+   "texto": "Baixar o preço, ou sabor novo?",
+   "destaque": [
+    "Baixar",
+    "sabor",
+    "novo?"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "painel",
+     "titulo": "O QUE A RITA FAZ?",
+     "opcoes": [
+      "BAIXAR PREÇO",
+      "SABOR NOVO"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, sugere o nome, e segue o perfil!",
+   "voz": "Comenta um ou dois, sugere o nome, e segue o perfil!",
+   "destaque": [
+    "1",
+    "2",
+    "nome,",
+    "perfil!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "META: R$ 2.000",
+     "linha": "VOTA, SUGERE E SEGUE"
+    }
+   ]
+  }
+ ]
+}

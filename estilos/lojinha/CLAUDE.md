@@ -14,6 +14,7 @@ Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; vo
 | `006-padaria` | renderizado, aguardando ver |
 | `007-food-truck` | renderizado, aguardando ver |
 | `008-primeiro-funcionario` | renderizado, aguardando ver |
+| `009-meta-da-rita` (série interativa: meta, +seguidor = R$ 20, comentário vira roteiro) | renderizado, aguardando ver |
 
 ## Como roda (de dentro desta pasta)
 
@@ -23,7 +24,7 @@ Quadro solto para conferir: `node render.mjs episodios/<slug> <pasta> --still 1,
 ## roteiro.json
 
 `cena`: `tipo` (`loja` | `rua`), `placa`, `itens` (`paes` | `vazio`), `janela` (`concorrente`), `hud` (4x `{icone: nota|caixa|etiqueta|estrela|grafico, rotulo, valor}`), `personagens` (`dono` atrás do balcão; outros com `x`, `v` = pele/cor/cabelo `bone|espetado|afro|coque`, `de: esq` para entrar de lado).
-`falas[]`: `texto` (legenda), `voz` (grafia para o TTS: números por extenso), `destaque` (palavras em amarelo), `pausa`, `eventos[]` com `em` (segundos desde o início da fala): `banner`, `balao`, `hud` (`i`, `valor`), `entra`, `sai`, `expr` (`neutro|feliz|bravo|choque|cansado`), `acena`, `chuva`, `painel` (`titulo`, `opcoes`), `fim`.
+`falas[]`: `texto` (legenda), `voz` (grafia para o TTS: números por extenso), `destaque` (palavras em amarelo), `pausa`, `eventos[]` com `em` (segundos desde o início da fala): `banner`, `balao`, `hud` (`i`, `valor`), `entra`, `sai`, `expr` (`neutro|feliz|bravo|choque|cansado`), `acena`, `chuva`, `painel` (`titulo`, `opcoes`), `meta` (barra de progresso: `rotulo`, `total`, `atual`), `comentario` (`usuario`, `texto`), `fim`.
 
 ## Pendências
 

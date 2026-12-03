@@ -26,4 +26,4 @@ Quadro solto para conferir: `node render.mjs episodios/<slug> <pasta> --still 1,
 ## Pendências
 
 - Voz Fish no lugar do Kokoro (a chave do Fish no ambiente deu 401 em 03/12/2026).
-- Boca e gesto sincronizados com a fala, trilha e efeitos sonoros (o vídeo de referência é mudo).
+- Gesto sincronizado com a fala (a boca mexe só nos balões). Trilha marimba e efeitos são sintetizados em `narrar.py` (`mixar`).

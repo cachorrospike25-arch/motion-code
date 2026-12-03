@@ -28,9 +28,10 @@
   "personagens": [
    {
     "id": "dono",
-    "x": 965,
+    "x": 945,
     "v": {},
-    "expr": "cansado"
+    "expr": "cansado",
+    "s": 1.25
    },
    {
     "id": "candidata",

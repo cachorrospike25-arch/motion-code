@@ -70,7 +70,7 @@ function cenaLoja(c, t, meio) {
   // balcão e caixa registradora
   caixa(690, 960, 440, 340, 10, "#b5703a", 6); caixa(670, 935, 460, 40, 8, "#d79a5e", 6);
   [0, 1, 2].forEach(i => caixa(715 + i * 130, 1010, 115, 260, 8, "#a3602c", 4));
-  caixa(740, 840, 190, 100, 10, "#3fae9f", 5); caixa(760, 800, 100, 50, 6, "#1c2b2b", 4); texto(c.caixaTxt || "0,00", 810, 826, 28, "#7cffb2");
+  caixa(690, 840, 170, 100, 10, "#3fae9f", 5); caixa(705, 800, 100, 50, 6, "#1c2b2b", 4); texto(c.caixaTxt || "0,00", 755, 826, 26, "#7cffb2");
   planta(120, 1250 - 40);
 }
 function cenaRua(c, t, meio) {
@@ -125,6 +125,7 @@ function personagem(p, t, vis = 1) {
   else if (exp === "choque") { g.ellipse(0, 38, 12, 16, 0, 0, 7); }
   else if (exp === "cansado") { g.moveTo(-16, 38); g.lineTo(16, 38); g.moveTo(-38, 18); g.lineTo(-12, 18); g.moveTo(12, 18); g.lineTo(38, 18); }
   else { g.moveTo(-14, 38); g.lineTo(14, 38); }
+  if (p.fala) { g.stroke(); g.beginPath(); g.ellipse(0, 36, 14, 4 + 11 * Math.abs(Math.sin(t * 14)), 0, 0, 7); g.fillStyle = "#6a1f2a"; g.fill(); g.lineWidth = 5; }
   g.stroke(); g.restore(); g.restore();
 }
 function dono(p, t, vis = 1) { // o dono(a): atrás do balcão; só o tronco aparece (recorte na linha do balcão)
@@ -229,6 +230,7 @@ function quadro(t) {
     if (p.t0 > 0.1 && a < 1) q._pulo = Math.abs(Math.sin(a * 14)) * 30 * (1 - a);
     if (sai) q.x += sai * 700 * (p.de === "esq" ? -1 : 1);
     const mud = ev.filter(x => x.tipo === "expr" && x.quem === p.id && x.t <= t).pop(); if (mud) q.expr = mud.expr;
+    q.fala = ev.some(x => x.tipo === "balao" && x.quem === p.id && t >= x.t && t < x.t + (x.dura || 2.2));
     const ac = ev.find(x => x.tipo === "acena" && x.quem === p.id && t >= x.t && t < x.t + (x.dura || 1.5)); q.acena = !!ac;
     (so ? dono : personagem)(q, t, 1 - sai);
   });

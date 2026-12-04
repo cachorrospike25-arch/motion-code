@@ -1,0 +1,292 @@
+{
+ "titulo": "O Seu Zé melhorou o pão",
+ "cena": {
+  "tipo": "loja",
+  "placa": "PADARIA DO ZÉ",
+  "itens": "paes",
+  "janela": "concorrente",
+  "caixaTxt": "1,20",
+  "selo": "VOCÊ DECIDIU",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "DINHEIRO",
+    "valor": "R$ 1.800"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "PÃES/DIA",
+    "valor": "150"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "PREÇO",
+    "valor": "R$ 1,20"
+   },
+   {
+    "icone": "grafico",
+    "rotulo": "FILA",
+    "valor": "METADE"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "dono",
+    "x": 945,
+    "v": {},
+    "s": 1.25
+   },
+   {
+    "id": "c1",
+    "x": 250,
+    "v": {
+     "cor": "#8a5bd6",
+     "cabelo": "coque",
+     "pele": "#c98a5a"
+    },
+    "de": "esq"
+   },
+   {
+    "id": "c2",
+    "x": 450,
+    "v": {
+     "cor": "#35a89a",
+     "cabelo": "espetado",
+     "pele": "#a9633a"
+    },
+    "de": "esq"
+   },
+   {
+    "id": "cafe",
+    "x": 360,
+    "v": {
+     "cor": "#7a4326",
+     "cabelo": "afro",
+     "pele": "#8d5524",
+     "oculos": true
+    },
+    "de": "esq"
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Vocês decidiram: o Seu Zé não baixou o preço. Ele melhorou o pão!",
+   "destaque": [
+    "decidiram:",
+    "não",
+    "baixou",
+    "melhorou"
+   ],
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "banner",
+     "texto": "VOCÊS ESCOLHERAM: MELHORAR",
+     "dura": 2.6,
+     "y": 700,
+     "cor": "#2fae5c"
+    },
+    {
+     "em": 2.8,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "Pão quentinho de hora em hora, pelo mesmo preço.",
+   "destaque": [
+    "quentinho",
+    "hora",
+    "mesmo",
+    "preço."
+   ],
+   "eventos": [
+    {
+     "em": 1.2,
+     "tipo": "balao",
+     "quem": "dono",
+     "texto": "Saiu fornada!",
+     "dura": 2.0,
+     "y": 760
+    }
+   ]
+  },
+  {
+   "texto": "Na segunda semana, o cheiro chegou na esquina, e a fila voltou.",
+   "destaque": [
+    "cheiro",
+    "fila",
+    "voltou."
+   ],
+   "eventos": [
+    {
+     "em": 2.2,
+     "tipo": "entra",
+     "quem": "c1"
+    },
+    {
+     "em": 2.7,
+     "tipo": "entra",
+     "quem": "c2"
+    },
+    {
+     "em": 2.7,
+     "tipo": "hud",
+     "i": 3,
+     "valor": "VOLTOU"
+    },
+    {
+     "em": 3.0,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "280"
+    }
+   ]
+  },
+  {
+   "texto": "Mas o forno ligado o dia todo subiu a conta de luz: mais R$ 600 por mês.",
+   "voz": "Mas o forno ligado o dia todo subiu a conta de luz: mais seiscentos reais por mês.",
+   "destaque": [
+    "conta",
+    "luz:",
+    "R$",
+    "600"
+   ],
+   "eventos": [
+    {
+     "em": 1.6,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "choque"
+    },
+    {
+     "em": 2.6,
+     "tipo": "banner",
+     "texto": "LUZ: + R$ 600",
+     "dura": 2.4,
+     "y": 700
+    },
+    {
+     "em": 3.0,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 1.200"
+    }
+   ]
+  },
+  {
+   "texto": "Aí entra a dona do café da esquina.",
+   "destaque": [
+    "café",
+    "esquina."
+   ],
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "sai",
+     "quem": "c1"
+    },
+    {
+     "em": 0.4,
+     "tipo": "sai",
+     "quem": "c2"
+    },
+    {
+     "em": 0.9,
+     "tipo": "entra",
+     "quem": "cafe"
+    },
+    {
+     "em": 0.9,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "neutro"
+    }
+   ]
+  },
+  {
+   "texto": "Ela quer 100 pães por dia, todo dia, com 20% de desconto.",
+   "voz": "Ela quer cem pães por dia, todo dia, com vinte por cento de desconto.",
+   "destaque": [
+    "100",
+    "pães",
+    "20%",
+    "desconto."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "balao",
+     "quem": "cafe",
+     "texto": "Fecha 100 por dia?",
+     "dura": 2.2
+    },
+    {
+     "em": 2.6,
+     "tipo": "banner",
+     "texto": "PÃO A R$ 0,96",
+     "dura": 2.4,
+     "y": 700,
+     "cor": "#e8363a"
+    }
+   ]
+  },
+  {
+   "texto": "É dinheiro certo todo mês, mas cada pão rende menos.",
+   "destaque": [
+    "certo",
+    "menos."
+   ],
+   "eventos": [
+    {
+     "em": 0.6,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "+R$ 2.880"
+    }
+   ]
+  },
+  {
+   "texto": "Aceitar o pedido, ou recusar e manter o preço?",
+   "destaque": [
+    "Aceitar",
+    "recusar"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "painel",
+     "titulo": "O QUE O ZÉ FAZ?",
+     "opcoes": [
+      "ACEITAR",
+      "RECUSAR"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, e segue o perfil!",
+   "voz": "Comenta um ou dois, e segue o perfil!",
+   "destaque": [
+    "1",
+    "2",
+    "perfil!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "VOCÊ DECIDE O FINAL",
+     "linha": "COMENTA: 1 OU 2"
+    }
+   ]
+  }
+ ]
+}

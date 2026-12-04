@@ -1,0 +1,225 @@
+{
+ "titulo": "300 panetones até o Natal",
+ "cena": {
+  "tipo": "cozinha",
+  "selo": "VOCÊ DECIDE",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "CAIXA",
+    "valor": "R$ 1.500"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "PANETONES",
+    "valor": "40/SEM"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "PEDIDO",
+    "valor": "R$ 9.000"
+   },
+   {
+    "icone": "grafico",
+    "rotulo": "PRAZO",
+    "valor": "10 DIAS"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "voce",
+    "x": 620,
+    "y": 1590,
+    "s": 1.4,
+    "v": {
+     "pele": "#e0b08a",
+     "cor": "#f6c22d",
+     "cabelo": "espetado"
+    }
+   },
+   {
+    "id": "empresa",
+    "x": 880,
+    "y": 1620,
+    "s": 1.2,
+    "v": {
+     "cor": "#2d3d72",
+     "cabelo": "bone",
+     "bone": "#2d3d72",
+     "pele": "#c98a5a",
+     "oculos": true
+    },
+    "de": "dir"
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Você faz panetone caseiro e vende uns 40 por semana.",
+   "voz": "Você faz panetone caseiro e vende uns quarenta por semana.",
+   "destaque": [
+    "panetone",
+    "caseiro",
+    "40"
+   ],
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "banner",
+     "texto": "PANETONE CASEIRO",
+     "dura": 2.2,
+     "y": 760,
+     "cor": "#d9792b"
+    }
+   ]
+  },
+  {
+   "texto": "Aí uma empresa liga: quer 300 panetones para dar de presente aos funcionários.",
+   "voz": "Aí uma empresa liga: quer trezentos panetones para dar de presente aos funcionários.",
+   "destaque": [
+    "empresa",
+    "300",
+    "panetones"
+   ],
+   "eventos": [
+    {
+     "em": 0.8,
+     "tipo": "entra",
+     "quem": "empresa"
+    },
+    {
+     "em": 1.6,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "choque"
+    },
+    {
+     "em": 2.0,
+     "tipo": "balao",
+     "quem": "empresa",
+     "texto": "300 até dia 20?",
+     "dura": 2.2,
+     "y": 1060
+    }
+   ]
+  },
+  {
+   "texto": "São R$ 9.000! Mais do que você vendeu no ano inteiro.",
+   "voz": "São nove mil reais! Mais do que você vendeu no ano inteiro.",
+   "destaque": [
+    "R$",
+    "9.000!",
+    "ano",
+    "inteiro."
+   ],
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "PEDIDO: R$ 9.000",
+     "dura": 2.4,
+     "y": 760,
+     "cor": "#2fae5c"
+    },
+    {
+     "em": 1.0,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "Mas a empresa só paga em 30 dias, e os ingredientes custam R$ 4.000 agora.",
+   "voz": "Mas a empresa só paga em trinta dias, e os ingredientes custam quatro mil reais agora.",
+   "destaque": [
+    "30",
+    "dias,",
+    "R$",
+    "4.000"
+   ],
+   "eventos": [
+    {
+     "em": 1.0,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "cansado"
+    },
+    {
+     "em": 3.0,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "- R$ 2.500"
+    }
+   ]
+  },
+  {
+   "texto": "E 300 em 10 dias é trabalhar de madrugada, todo dia.",
+   "voz": "E trezentos em dez dias é trabalhar de madrugada, todo dia.",
+   "destaque": [
+    "300",
+    "10",
+    "dias",
+    "madrugada,"
+   ],
+   "eventos": [
+    {
+     "em": 0.8,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "30/DIA"
+    },
+    {
+     "em": 2.0,
+     "tipo": "balao",
+     "quem": "voce",
+     "texto": "Vou dar conta?",
+     "dura": 2.0,
+     "y": 1040
+    }
+   ]
+  },
+  {
+   "texto": "Pegar emprestado e aceitar, ou recusar o maior pedido da sua vida?",
+   "destaque": [
+    "emprestado",
+    "aceitar,",
+    "recusar",
+    "maior",
+    "pedido"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "painel",
+     "titulo": "O QUE VOCÊ FAZ?",
+     "opcoes": [
+      "ACEITAR",
+      "RECUSAR"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, e segue o perfil para ver o final!",
+   "voz": "Comenta um ou dois, e segue o perfil para ver o final!",
+   "destaque": [
+    "1",
+    "2",
+    "perfil",
+    "final!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "A MAIORIA DECIDE",
+     "linha": "COMENTA: 1 OU 2"
+    }
+   ]
+  }
+ ]
+}

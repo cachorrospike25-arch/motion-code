@@ -100,7 +100,7 @@ def mixar(voz, eventos, dur):
         elif k == "chuva":
             r = np.convolve(np.random.default_rng(3).normal(0, 1, n), np.ones(6) / 6, mode="same"); env = np.zeros(n); env[int(t * SR):] = 1
             bus += r * env * 0.05
-    mus = musica(n / SR) * 0.07 * np.minimum(1, np.arange(n) / (SR * 0.6)) * np.clip((n / SR - np.arange(n) / SR) / 1.5, 0, 1)
+    mus = musica(n / SR + 0.01)[:n] * 0.07 * np.minimum(1, np.arange(n) / (SR * 0.6)) * np.clip((n / SR - np.arange(n) / SR) / 1.5, 0, 1)
     return voz + bus * 0.25 + mus
 
 

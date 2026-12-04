@@ -10,12 +10,15 @@ Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; vo
 
 | Episódio | Etapa |
 |---|---|
-| `005-garantia` (lojinha: o chaveiro quebrou) | renderizado, aguardando ver |
-| `006-padaria` | renderizado, aguardando ver |
-| `007-food-truck` | renderizado, aguardando ver |
-| `008-primeiro-funcionario` | renderizado, aguardando ver |
-| `009-meta-da-rita` (série interativa: meta, +seguidor = R$ 20, comentário vira roteiro) | renderizado, aguardando ver |
-| `010-rita-na-feira` | roteiro em rascunho (falta o voto do ep. 9, o nome do sabor e o cenário `feira`) |
+| `005-garantia` (lojinha: o chaveiro quebrou) | postado 03/12 (sem votos) |
+| `006-padaria` | postado 03/12; venceu 2 (MELHORAR), 3 votos a 0 |
+| `007-food-truck` | postado 03/12 20:30 |
+| `008-primeiro-funcionario` | postado 03/12 21:30 |
+| `009-meta-da-rita` (série interativa: meta, +seguidor = R$ 20, comentário vira roteiro) | postado 03/12 19:30; venceu 2 (SABOR NOVO), 14 comentários; sabor da @eloahluanesp |
+| `010-rita-na-feira` | renderizado (04/12), aguardando confirmação para postar; meta R$ 282 = 140 + 14 x 5 + 72 (seguidores novos não contados) |
+| `011-seu-ze-melhorou` (continuação do 006) | renderizado (04/12), aguardando confirmação |
+| `012-decimo-terceiro` (gancho de dezembro) | renderizado (04/12), aguardando confirmação |
+| `013-panetones` (gancho de Natal) | renderizado (04/12), aguardando confirmação |
 
 ## Como roda (de dentro desta pasta)
 
@@ -24,7 +27,7 @@ Quadro solto para conferir: `node render.mjs episodios/<slug> <pasta> --still 1,
 
 ## roteiro.json
 
-`cena`: `tipo` (`loja` | `rua` | `calcada` | `cozinha`; troca no meio do vídeo com o evento `cenario` `{valor}`; personagem com `cenas: [...]` só aparece nesses cenários; personagem comum, em corpo inteiro, usa `x`, `y`, `s`), `placa`, `itens` (`paes` | `vazio`), `janela` (`concorrente`), `hud` (4x `{icone: nota|caixa|etiqueta|estrela|grafico, rotulo, valor}`), `personagens` (`dono` atrás do balcão; outros com `x`, `v` = pele/cor/cabelo `bone|espetado|afro|coque`, `de: esq` para entrar de lado).
+`cena`: `tipo` (`loja` | `rua` | `calcada` | `cozinha` | `feira` (barraca da Rita + barracas ao fundo; `sabor` muda a placa e metade dos brigadeiros); troca no meio do vídeo com o evento `cenario` `{valor}`; personagem com `cenas: [...]` só aparece nesses cenários; personagem comum, em corpo inteiro, usa `x`, `y`, `s`), `placa`, `itens` (`paes` | `vazio`), `janela` (`concorrente`), `hud` (4x `{icone: nota|caixa|etiqueta|estrela|grafico, rotulo, valor}`), `personagens` (`dono` atrás do balcão; outros com `x`, `v` = pele/cor/cabelo `bone|espetado|afro|coque`, `de: esq` para entrar de lado).
 `falas[]`: `texto` (legenda), `voz` (grafia para o TTS: números por extenso), `destaque` (palavras em amarelo), `pausa`, `eventos[]` com `em` (segundos desde o início da fala): `banner`, `balao`, `hud` (`i`, `valor`), `entra`, `sai`, `expr` (`neutro|feliz|bravo|choque|cansado`), `acena`, `chuva`, `painel` (`titulo`, `opcoes`), `meta` (barra de progresso: `rotulo`, `total`, `atual`), `comentario` (`usuario`, `texto`), `fim`.
 
 ## Pendências

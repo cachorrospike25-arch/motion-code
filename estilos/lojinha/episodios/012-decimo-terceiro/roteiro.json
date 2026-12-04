@@ -1,0 +1,231 @@
+{
+ "titulo": "O 13º caiu na conta",
+ "cena": {
+  "tipo": "loja",
+  "placa": "MINHA LOJINHA",
+  "selo": "VOCÊ DECIDE",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "13º SALÁRIO",
+    "valor": "R$ 3.000"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "CARTÃO",
+    "valor": "R$ 2.400"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "ESTOQUE",
+    "valor": "BAIXO"
+   },
+   {
+    "icone": "grafico",
+    "rotulo": "NATAL",
+    "valor": "21 DIAS"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "dono",
+    "x": 945,
+    "v": {},
+    "s": 1.25
+   },
+   {
+    "id": "c1",
+    "x": 300,
+    "v": {
+     "cor": "#e8506e",
+     "cabelo": "coque",
+     "pele": "#f1b98a"
+    },
+    "de": "esq"
+   },
+   {
+    "id": "c2",
+    "x": 480,
+    "v": {
+     "cor": "#3b8be0",
+     "cabelo": "bone",
+     "bone": "#e3343f",
+     "pele": "#a9633a"
+    },
+    "de": "esq"
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Dezembro. O seu 13º caiu na conta: R$ 3.000!",
+   "voz": "Dezembro. O seu décimo terceiro caiu na conta: três mil reais!",
+   "destaque": [
+    "13º",
+    "R$",
+    "3.000!"
+   ],
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "CAIU O 13º!",
+     "dura": 2.4,
+     "y": 700,
+     "cor": "#2fae5c"
+    },
+    {
+     "em": 1.4,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "Mas a fatura do cartão chegou junto: R$ 2.400, com juros de 14% ao mês.",
+   "voz": "Mas a fatura do cartão chegou junto: dois mil e quatrocentos reais, com juros de catorze por cento ao mês.",
+   "destaque": [
+    "fatura",
+    "R$",
+    "2.400,",
+    "14%"
+   ],
+   "eventos": [
+    {
+     "em": 1.0,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "choque"
+    },
+    {
+     "em": 3.2,
+     "tipo": "banner",
+     "texto": "JUROS: 14% AO MÊS",
+     "dura": 2.4,
+     "y": 700
+    }
+   ]
+  },
+  {
+   "texto": "E a sua loja está com o estoque quase vazio, bem antes do Natal.",
+   "destaque": [
+    "estoque",
+    "vazio,",
+    "Natal."
+   ],
+   "eventos": [
+    {
+     "em": 1.4,
+     "tipo": "hud",
+     "i": 2,
+     "valor": "QUASE ZERO"
+    },
+    {
+     "em": 2.4,
+     "tipo": "entra",
+     "quem": "c1"
+    },
+    {
+     "em": 2.4,
+     "tipo": "balao",
+     "quem": "c1",
+     "texto": "Não tem mais?",
+     "dura": 2.0
+    }
+   ]
+  },
+  {
+   "texto": "Com R$ 3.000 de estoque, dá para faturar até R$ 7.000 em dezembro.",
+   "voz": "Com três mil reais de estoque, dá para faturar até sete mil reais em dezembro.",
+   "destaque": [
+    "R$",
+    "7.000",
+    "dezembro."
+   ],
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "sai",
+     "quem": "c1"
+    },
+    {
+     "em": 2.4,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "→ R$ 7.000?"
+    },
+    {
+     "em": 2.0,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "Mas se não vender, você entra em janeiro com a dívida maior.",
+   "destaque": [
+    "não",
+    "vender,",
+    "janeiro",
+    "dívida"
+   ],
+   "eventos": [
+    {
+     "em": 1.2,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "cansado"
+    },
+    {
+     "em": 1.6,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "R$ 2.736"
+    }
+   ]
+  },
+  {
+   "texto": "Pagar o cartão, ou apostar no estoque de Natal?",
+   "destaque": [
+    "Pagar",
+    "cartão,",
+    "estoque",
+    "Natal?"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "painel",
+     "titulo": "O QUE VOCÊ FAZ?",
+     "opcoes": [
+      "PAGAR O CARTÃO",
+      "ESTOQUE DE NATAL"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, marca quem já gastou o 13º, e segue o perfil!",
+   "voz": "Comenta um ou dois, marca quem já gastou o décimo terceiro, e segue o perfil!",
+   "destaque": [
+    "1",
+    "2",
+    "13º,",
+    "perfil!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "E VOCÊ, FARIA O QUÊ?",
+     "linha": "COMENTA: 1 OU 2"
+    }
+   ]
+  }
+ ]
+}

@@ -1,9 +1,9 @@
 {
- "_notas": "RASCUNHO. Antes de gravar: (1) trocar o bloco A ou B conforme o voto do ep. 9; (2) preencher {{NOME}}, {{USUARIO}} (melhor comentário), {{META}} = 140 + 20 x seguidores novos + 5 x comentários + lucro do dia; (3) construir o cenário 'feira' no motor (barracas de feira, toldos, caixotes de fruta, chão de paralelepípedo).",
  "titulo": "A Rita na feira",
  "cena": {
   "tipo": "feira",
   "selo": "VOCÊ DECIDE",
+  "sabor": "NINHO COM UVA",
   "hud": [
    {
     "icone": "nota",
@@ -22,14 +22,14 @@
    },
    {
     "icone": "estrela",
-    "rotulo": "SEGUIDORES",
-    "valor": "+{{N}}"
+    "rotulo": "COMENTÁRIOS",
+    "valor": "+14"
    }
   ],
   "personagens": [
    {
     "id": "rita",
-    "x": 640,
+    "x": 650,
     "y": 1590,
     "s": 1.4,
     "v": {
@@ -40,7 +40,7 @@
    },
    {
     "id": "antonio",
-    "x": 900,
+    "x": 905,
     "y": 1620,
     "s": 1.2,
     "v": {
@@ -73,83 +73,126 @@
    ]
   },
   {
-   "_variante": "A",
-   "texto": "Vocês votaram: baixar o preço do brigadeiro para R$ 3.",
-   "voz": "Vocês votaram: baixar o preço do brigadeiro para três reais.",
-   "destaque": [
-    "votaram:",
-    "baixar",
-    "R$",
-    "3."
-   ],
-   "eventos": [
-    {
-     "em": 1.6,
-     "tipo": "hud",
-     "i": 2,
-     "valor": "R$ 3"
-    }
-   ]
-  },
-  {
-   "_variante": "B",
-   "texto": "Vocês votaram: sabor novo! E o nome veio de vocês: {{NOME}}!",
+   "texto": "Vocês votaram: sabor novo! E a ideia veio de uma seguidora.",
    "destaque": [
     "votaram:",
     "sabor",
     "novo!",
-    "nome",
-    "{{NOME}}!"
+    "seguidora."
    ],
    "eventos": [
     {
-     "em": 1.8,
+     "em": 0.3,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "feliz"
+    },
+    {
+     "em": 0.3,
+     "tipo": "acena",
+     "quem": "rita",
+     "dura": 1.4
+    },
+    {
+     "em": 2.0,
      "tipo": "comentario",
-     "usuario": "@{{USUARIO}}",
-     "texto": "Brigadeiro de {{NOME}}",
-     "dura": 3.0,
-     "y": 1250
+     "usuario": "@eloahluanesp",
+     "texto": "Leite em pó com surpresinha de uva!",
+     "dura": 3.4,
+     "y": 1000
     }
    ]
   },
   {
-   "texto": "Resultado: vendeu {{A: 30 | B: 24}} brigadeiros e lucrou R$ {{A: 45 | B: 72}}.",
-   "voz": "Resultado: vendeu {{A: trinta | B: vinte e quatro}} brigadeiros e lucrou {{A: quarenta e cinco | B: setenta e dois}} reais.",
+   "texto": "Brigadeiro de Ninho com uva, a R$ 5.",
+   "voz": "Brigadeiro de ninho com uva, a cinco reais.",
+   "destaque": [
+    "Ninho",
+    "uva,",
+    "R$",
+    "5."
+   ],
+   "eventos": [
+    {
+     "em": 0.8,
+     "tipo": "hud",
+     "i": 2,
+     "valor": "R$ 5"
+    },
+    {
+     "em": 0.6,
+     "tipo": "balao",
+     "quem": "rita",
+     "texto": "Fresquinho!",
+     "dura": 1.8,
+     "y": 1060
+    }
+   ]
+  },
+  {
+   "texto": "Resultado: vendeu 24 brigadeiros e lucrou R$ 72.",
+   "voz": "Resultado: vendeu vinte e quatro brigadeiros e lucrou setenta e dois reais.",
    "destaque": [
     "Resultado:",
-    "vendeu",
-    "lucrou"
+    "24",
+    "R$",
+    "72."
    ],
    "eventos": [
     {
      "em": 0.4,
      "tipo": "hud",
      "i": 1,
-     "valor": "{{A: 0 | B: 6}}"
+     "valor": "6"
     },
     {
      "em": 2.4,
      "tipo": "hud",
      "i": 0,
-     "valor": "R$ {{A: 185 | B: 212}}"
+     "valor": "R$ 212"
     }
    ]
   },
   {
-   "texto": "Com a ajuda de vocês, a meta está em R$ {{META}} de R$ 2.000.",
+   "texto": "E cada comentário de vocês valeu R$ 5. Foram 14!",
+   "voz": "E cada comentário de vocês valeu cinco reais. Foram catorze!",
    "destaque": [
-    "ajuda",
-    "vocês,",
-    "meta",
-    "R$"
+    "comentário",
+    "R$",
+    "5.",
+    "14!"
    ],
    "eventos": [
+    {
+     "em": 1.6,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 282"
+    }
+   ]
+  },
+  {
+   "texto": "A meta está em R$ 282 de R$ 2.000.",
+   "voz": "A meta está em duzentos e oitenta e dois reais, de dois mil.",
+   "destaque": [
+    "meta",
+    "R$",
+    "282"
+   ],
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "meta",
+     "rotulo": "META DA RITA",
+     "total": 2000,
+     "atual": 140
+    },
     {
      "em": 1.0,
      "tipo": "meta",
      "rotulo": "META DA RITA",
      "total": 2000,
-     "atual": "{{META}}"
+     "atual": 282
     }
    ]
   },
@@ -175,8 +218,8 @@
    ]
   },
   {
-   "texto": "Ele propõe: dividir a barraca. O aluguel cai de R$ 100 para R$ 50, mas sobra menos espaço.",
-   "voz": "Ele propõe: dividir a barraca. O aluguel cai de cem reais para cinquenta, mas sobra menos espaço.",
+   "texto": "Ele propõe dividir a barraca. O aluguel cai de R$ 100 para R$ 50, mas sobra menos espaço.",
+   "voz": "Ele propõe dividir a barraca. O aluguel cai de cem reais para cinquenta, mas sobra menos espaço.",
    "destaque": [
     "dividir",
     "barraca.",
@@ -193,7 +236,7 @@
      "quem": "antonio",
      "texto": "Dividimos?",
      "dura": 2.0,
-     "y": 1180
+     "y": 1100
     },
     {
      "em": 3.6,
@@ -202,6 +245,12 @@
      "dura": 2.6,
      "y": 760,
      "cor": "#e8363a"
+    },
+    {
+     "em": 4.4,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "neutro"
     }
    ]
   },
@@ -226,12 +275,11 @@
    ]
   },
   {
-   "texto": "Comenta 1 ou 2, sugere um nome pro próximo sabor, e segue o perfil!",
-   "voz": "Comenta um ou dois, sugere um nome pro próximo sabor, e segue o perfil!",
+   "texto": "Comenta 1 ou 2, sugere o próximo sabor, e segue o perfil!",
+   "voz": "Comenta um ou dois, sugere o próximo sabor, e segue o perfil!",
    "destaque": [
     "1",
     "2",
-    "nome",
     "sabor,",
     "perfil!"
    ],

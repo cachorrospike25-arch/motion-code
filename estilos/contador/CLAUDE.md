@@ -15,7 +15,7 @@ Origem: um reel que o Macks mandou em 05/12/2026 (link do Instagram, inacessíve
 
 | Episódio | Etapa |
 |---|---|
-| `001-o-zero` (Tito tem 0, o Apagador, sobe para 1; 47 s) | renderizado (05/12/2026), aguardando o Macks ver |
+| `001-o-zero` (Tito tem 0, o Apagador, sobe para 1; 47 s) | postado (05/12/2026, instagram.com/reel/Dgka-c8RdOO) |
 | `002-o-beto-volta` (dia seguinte: o Beto é só um contorno de giz, a Lia segue e ele se redesenha; o Tito chega; gancho: o Apagador volta à noite; 37 s) | renderizado (05/12/2026), aguardando o Macks ver |
 
 ## Como roda (de dentro desta pasta)

@@ -19,7 +19,7 @@ Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; vo
 | `011-seu-ze-melhorou` (continuação do 006) | postado 04/12 |
 | `012-decimo-terceiro` (gancho de dezembro) | postado 04/12 |
 | `013-panetones` (gancho de Natal) | postado 04/12; venceu 1 (ACEITAR), 4 a 0 |
-| `014-panetones-dia-7` (continuação do 013: faltam 30; Seu Zé aluga o forno por R$ 700 ou entrega 270 e arrisca o contrato) | renderizado (05/12), aguardando o Macks ver |
+| `014-panetones-dia-7` (continuação do 013: faltam 30; Seu Zé aluga o forno por R$ 700 ou entrega 270 e arrisca o contrato) | postado (05/12/2026, instagram.com/reel/DgkbaNVCd08) |
 
 ## Como roda (de dentro desta pasta)
 

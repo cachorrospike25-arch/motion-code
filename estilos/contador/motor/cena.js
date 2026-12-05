@@ -392,6 +392,24 @@ function fim(e, t) {
   const seta = Math.sin(t * 8) * 8; g.save(); g.translate(lw / 2 - 20, 4 - seta); g.beginPath(); g.moveTo(-24, 10); g.lineTo(0, -24); g.lineTo(24, 10); g.closePath(); forma("#3cd27d", 5); g.fillStyle = "#3cd27d"; g.fillRect(-9, 8, 18, 20); g.restore();
   g.restore();
 }
+function produto(e, t) {
+  const a = t - e.t; if (a < 0) return;
+  g.save(); g.fillStyle = `rgba(12,12,35,${0.78 * clamp(a / 0.3)})`; g.fillRect(0, 0, W, H);
+  const k1 = back(a / 0.45), tit = e.titulo || "", f = Math.min(1, 980 / largura(tit, 104));
+  g.save(); g.translate(W / 2, 520); g.scale(k1 * f, k1 * f); g.rotate(Math.sin(t * 3) * 0.01); texto(tit, 0, 0, 104, "#ffd43b", { stroke: "#14162a", lw: 20, sombra: 9 }); g.restore();
+  const cores = [["#ff5f9e", "#d92b6c"], ["#3cb9ff", "#1b7fd1"], ["#3cd27d", "#1f9c57"]];
+  (e.itens || []).forEach((it, i) => {
+    const k = back((a - 0.45 - i * 0.22) / 0.4); if (k <= 0) return;
+    g.save(); g.translate(W / 2, 700 + i * 150); g.scale(k, k);
+    caixa(-396, -54, 800, 124, 62, "rgba(20,5,15,.45)", 0);
+    caixa(-400, -62, 800, 124, 62, grad(-62, 62, cores[i % 3][0], cores[i % 3][1]), 8); brilho(-400, -62, 800, 124, 56, 0.25);
+    texto(it, 0, 4, 60, "#fff", { stroke: "#14162a", lw: 10, sombra: 3 }); g.restore();
+  });
+  const k4 = back((a - 1.3) / 0.4); g.save(); g.translate(W / 2, 1230); g.scale(k4, k4);
+  const lw = largura(e.linha || "", 74) + 120; caixa(-lw / 2 - 30, -62, lw + 60, 124, 62, "#ffffff", 7); texto(e.linha || "", -30, 2, 74, OUT);
+  const seta = Math.sin(t * 8) * 8; g.save(); g.translate(lw / 2 - 20, 4 - seta); g.beginPath(); g.moveTo(-24, 10); g.lineTo(0, -24); g.lineTo(24, 10); g.closePath(); forma("#3cd27d", 5); g.fillStyle = "#3cd27d"; g.fillRect(-9, 8, 18, 20); g.restore();
+  g.restore(); g.restore();
+}
 function vinheta() {
   const v = g.createRadialGradient(540, 980, 560, 540, 980, 1320); v.addColorStop(0, "rgba(15,10,35,0)"); v.addColorStop(1, "rgba(15,10,35,.42)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
 }
@@ -529,7 +547,8 @@ function quadro(t) {
   vinheta();
   ev("notifica").forEach(e => notifica(e, t)); meta(t);
   legenda(t);
-  if (E.fim && t >= E.fim.t) fim(E.fim, t);
+  if (E.fim && t >= E.fim.t && !(E.produto && t >= E.produto.t)) fim(E.fim, t);
+  if (E.produto && t >= E.produto.t) produto(E.produto, t);
   // flash do 1
   if (t >= ts && t < ts + 0.25) { g.fillStyle = `rgba(255,255,255,${0.6 * (1 - (t - ts) / 0.25)})`; g.fillRect(0, 0, W, H); }
   const fade = clamp((t - (L.dur - 0.3)) / 0.3); if (fade) { g.fillStyle = `rgba(0,0,0,${fade})`; g.fillRect(0, 0, W, H); }

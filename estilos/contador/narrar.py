@@ -120,7 +120,7 @@ def mixar(voz, eventos, dur):
         elif k == "notifica": poe(pop(0.14), t, 0.6); poe(ding(1568), t + 0.1, 0.35)
         elif k == "meta": poe(ding(1046.5), t, 0.4); poe(ding(1568), t + 0.12, 0.3)
         elif k == "acena": poe(pop(0.1), t, 0.3)
-        elif k == "fim": poe(jingle(), t, 0.7)
+        elif k in ("fim", "produto"): poe(jingle(), t, 0.7)
         elif k == "seguir":
             poe(pop(0.14), t, 0.5); poe(pop(0.1), t + 0.95, 0.7); poe(ding(1568), t + 1.0, 0.45)
         elif k == "redesenha":

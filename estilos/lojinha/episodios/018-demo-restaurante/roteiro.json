@@ -1,0 +1,156 @@
+{
+ "titulo": "Demo restaurante",
+ "cena": {
+  "tipo": "loja",
+  "placa": "RESTAURANTE DA VÓ",
+  "selo": "SEU VÍDEO",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "VENDAS",
+    "valor": "R$ 1.480"
+   },
+   {
+    "icone": "estrela",
+    "rotulo": "NOTA",
+    "valor": "4,9"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "PRATO",
+    "valor": "R$ 24,90"
+   },
+   {
+    "icone": "grafico",
+    "rotulo": "MESAS",
+    "valor": "18"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "dono",
+    "x": 945,
+    "v": {},
+    "s": 1.25
+   },
+   {
+    "id": "c1",
+    "x": 420,
+    "v": {
+     "cor": "#e8a030",
+     "cabelo": "afro",
+     "pele": "#f1b98a"
+    },
+    "de": "esq"
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Dono de restaurante? Olha o vídeo que a gente faria pra você.",
+   "destaque": [
+    "restaurante?",
+    "vídeo"
+   ],
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "entra",
+     "quem": "c1"
+    },
+    {
+     "em": 0.8,
+     "tipo": "banner",
+     "texto": "RESTAURANTE DA VÓ",
+     "dura": 2.6,
+     "y": 700,
+     "cor": "#2fae5c"
+    }
+   ]
+  },
+  {
+   "texto": "O cliente chega e já pede: o prato do dia.",
+   "destaque": [
+    "pede:"
+   ],
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "balao",
+     "quem": "c1",
+     "texto": "Quero o prato!",
+     "dura": 2.4
+    },
+    {
+     "em": 0.4,
+     "tipo": "expr",
+     "quem": "dono",
+     "valor": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "O seu preço, a sua promoção e o seu movimento, tudo animado.",
+   "destaque": [
+    "preço,",
+    "promoção",
+    "animado."
+   ],
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "PRATO DO DIA: R$ 24,90",
+     "dura": 2.8,
+     "y": 700,
+     "cor": "#d93a3a"
+    },
+    {
+     "em": 1.2,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 1.480"
+    }
+   ]
+  },
+  {
+   "texto": "Pronto pra postar, sem você gravar nada.",
+   "destaque": [
+    "postar,",
+    "gravar"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "acena",
+     "quem": "c1"
+    }
+   ]
+  },
+  {
+   "texto": "Quer um vídeo assim pro seu negócio? Pronto em 48 horas, sem você gravar. Teste de 15 segundos grátis. Link na bio.",
+   "voz": "Quer um vídeo assim pro seu negócio? Pronto em quarenta e oito horas, sem você gravar. Teste de quinze segundos grátis. Link na bio.",
+   "destaque": [
+    "vídeo",
+    "negócio?",
+    "48",
+    "grátis."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "produto",
+     "titulo": "QUER UM VÍDEO ASSIM?",
+     "itens": [
+      "PRONTO EM 48 H",
+      "SEM VOCÊ GRAVAR",
+      "TESTE DE 15 S GRÁTIS"
+     ],
+     "linha": "LINK NA BIO"
+    }
+   ]
+  }
+ ]
+}

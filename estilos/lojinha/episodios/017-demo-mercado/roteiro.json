@@ -1,0 +1,156 @@
+{
+ "titulo": "Demo mercado",
+ "cena": {
+  "tipo": "loja",
+  "placa": "MERCADINHO DO BAIRRO",
+  "selo": "SEU VÍDEO",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "VENDAS",
+    "valor": "R$ 2.300"
+   },
+   {
+    "icone": "estrela",
+    "rotulo": "NOTA",
+    "valor": "4,8"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "OFERTA",
+    "valor": "-20%"
+   },
+   {
+    "icone": "grafico",
+    "rotulo": "CLIENTES",
+    "valor": "212"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "dono",
+    "x": 945,
+    "v": {},
+    "s": 1.25
+   },
+   {
+    "id": "c1",
+    "x": 420,
+    "v": {
+     "cor": "#2f8fd0",
+     "cabelo": "coque",
+     "pele": "#f1b98a"
+    },
+    "de": "esq"
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Dono de mercado? Olha o vídeo que a gente faria pra você.",
+   "destaque": [
+    "mercado?",
+    "vídeo"
+   ],
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "entra",
+     "quem": "c1"
+    },
+    {
+     "em": 0.8,
+     "tipo": "banner",
+     "texto": "MERCADINHO DO BAIRRO",
+     "dura": 2.6,
+     "y": 700,
+     "cor": "#2fae5c"
+    }
+   ]
+  },
+  {
+   "texto": "O cliente chega e já pede: a cesta da semana.",
+   "destaque": [
+    "pede:"
+   ],
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "balao",
+     "quem": "c1",
+     "texto": "Cadê a oferta?",
+     "dura": 2.4
+    },
+    {
+     "em": 0.4,
+     "tipo": "expr",
+     "quem": "dono",
+     "valor": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "O seu preço, a sua promoção e o seu movimento, tudo animado.",
+   "destaque": [
+    "preço,",
+    "promoção",
+    "animado."
+   ],
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "OFERTA DA SEMANA: -20%",
+     "dura": 2.8,
+     "y": 700,
+     "cor": "#d93a3a"
+    },
+    {
+     "em": 1.2,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 2.300"
+    }
+   ]
+  },
+  {
+   "texto": "Pronto pra postar, sem você gravar nada.",
+   "destaque": [
+    "postar,",
+    "gravar"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "acena",
+     "quem": "c1"
+    }
+   ]
+  },
+  {
+   "texto": "Quer um vídeo assim pro seu negócio? Pronto em 48 horas, sem você gravar. Teste de 15 segundos grátis. Link na bio.",
+   "voz": "Quer um vídeo assim pro seu negócio? Pronto em quarenta e oito horas, sem você gravar. Teste de quinze segundos grátis. Link na bio.",
+   "destaque": [
+    "vídeo",
+    "negócio?",
+    "48",
+    "grátis."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "produto",
+     "titulo": "QUER UM VÍDEO ASSIM?",
+     "itens": [
+      "PRONTO EM 48 H",
+      "SEM VOCÊ GRAVAR",
+      "TESTE DE 15 S GRÁTIS"
+     ],
+     "linha": "LINK NA BIO"
+    }
+   ]
+  }
+ ]
+}

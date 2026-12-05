@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Titan;src:url(../../../nucleo/fontes/TitanOne-Regular.ttf)}
+@font-face{font-family:Fredoka;src:url(../../../nucleo/fontes/Fredoka.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:Fredoka;color:#fff;position:relative;background:var(--bg)}
+.fundo{position:absolute;inset:0;background:radial-gradient(circle at 75% 20%,var(--luz) 0,transparent 55%),radial-gradient(circle at 10% 95%,rgba(0,0,0,.35) 0,transparent 50%)}
+.raios{position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 52%,rgba(255,255,255,.05) 0 6deg,transparent 6deg 18deg)}
+.tag{position:absolute;left:70px;top:64px;background:#ffd23f;color:#1c2033;font-family:Titan;font-size:34px;padding:12px 30px 14px;border-radius:40px;border:5px solid #1c2033;transform:rotate(-2deg);box-shadow:0 6px 0 #1c2033}
+h1{position:absolute;left:70px;right:70px;top:150px;font-family:Titan;font-weight:400;font-size:88px;line-height:1.02;text-shadow:0 7px 0 #1c2033;-webkit-text-stroke:3px #1c2033;paint-order:stroke fill}
+h1 b{color:#ffd23f;font-weight:400}
+.cel{position:absolute;left:70px;top:430px;width:400px;height:690px;background:#1c2033;border-radius:54px;padding:16px;box-shadow:0 14px 0 rgba(0,0,0,.35);transform:rotate(-4deg)}
+.tela{width:100%;height:100%;border-radius:40px;overflow:hidden;position:relative;background:var(--tela)}
+.tela svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.play{position:absolute;left:50%;top:86%;width:96px;height:96px;margin:-48px;border-radius:50%;background:rgba(255,255,255,.9);border:5px solid #1c2033}
+.play:after{content:"";position:absolute;left:33px;top:21px;border-left:36px solid #e8506e;border-top:22px solid transparent;border-bottom:22px solid transparent}
+.barra{position:absolute;left:24px;right:24px;bottom:22px;height:10px;border-radius:5px;background:rgba(255,255,255,.4)}
+.barra:after{content:"";position:absolute;left:0;top:0;bottom:0;width:62%;border-radius:5px;background:#ffd23f}
+.preco{position:absolute;right:-26px;top:96px;background:#e83a3a;font-family:Titan;font-size:40px;padding:12px 22px;border-radius:18px;border:5px solid #1c2033;transform:rotate(8deg);box-shadow:0 6px 0 #1c2033}
+.lista{position:absolute;left:530px;right:60px;top:470px;display:flex;flex-direction:column;gap:26px}
+.item{font-family:Titan;font-size:40px;color:#fff;padding:22px 26px;border-radius:26px;border:5px solid #1c2033;box-shadow:0 7px 0 #1c2033;line-height:1.05}
+.item small{display:block;font-family:Fredoka;font-weight:600;font-size:27px;opacity:.95;margin-top:6px}
+.i1{background:#e8506e}.i2{background:#2f8fd0}.i3{background:#2fae5c}
+.selo{position:absolute;left:600px;top:1000px;width:300px;height:140px;background:#fff;color:#1c2033;border-radius:24px;border:5px solid #1c2033;box-shadow:0 7px 0 #1c2033;font-family:Titan;font-size:34px;text-align:center;padding-top:22px;transform:rotate(3deg);line-height:1.1}
+.selo span{color:#e8506e}
+.rodape{position:absolute;left:0;right:0;bottom:0;height:150px;background:#1c2033;display:flex;align-items:center;justify-content:space-between;padding:0 70px}
+.rodape .cta{font-family:Titan;font-size:44px;color:#ffd23f}
+.rodape .perfil{font-family:Fredoka;font-weight:600;font-size:32px;text-align:right;line-height:1.2}
+</style></head>
+<body>
+<div class="fundo"></div><div class="raios"></div>
+<div class="tag" id="tag"></div>
+<h1 id="titulo"></h1>
+<div class="cel"><div class="tela" id="tela"><div class="play"></div><div class="barra"></div></div><div class="preco" id="preco"></div></div>
+<div class="lista">
+ <div class="item i1">PRONTO EM 48 H<small>vídeo animado do seu negócio</small></div>
+ <div class="item i2">SEM VOCÊ GRAVAR<small>a gente cria tudo do zero</small></div>
+ <div class="item i3">TESTE DE 15 S GRÁTIS<small>você vê antes de pagar</small></div>
+</div>
+<div class="selo" id="selo"></div>
+<div class="rodape"><div class="cta">CHAMA NO DIRECT</div><div class="perfil">@fora_do_roteiroai<br>ou link na bio</div></div>
+<script>
+const S = "#1c2033";
+const ARTE = {
+acai: `<svg viewBox="0 0 368 658">
+ <rect width="368" height="658" fill="#f6e7ff"/>
+ <circle cx="300" cy="90" r="120" fill="#e9d2ff"/>
+ <path d="M84 300 L284 300 L258 560 Q184 590 110 560 Z" fill="#fff" stroke="${S}" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M96 380 L272 380 L263 470 L105 470 Z" fill="#8a4fd0"/>
+ <text x="184" y="440" text-anchor="middle" font-family="Titan" font-size="34" fill="#fff">AÇAÍ</text>
+ <ellipse cx="184" cy="300" rx="112" ry="26" fill="#5b1f80" stroke="${S}" stroke-width="8"/>
+ <path d="M80 300 Q90 205 184 200 Q278 205 288 300 Z" fill="#6d2a9a" stroke="${S}" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M120 250 Q150 225 175 240" stroke="#9c5bd0" stroke-width="10" fill="none" stroke-linecap="round"/>
+ <g fill="#e9b864" stroke="${S}" stroke-width="3">${Array.from({length:14},(_,i)=>`<circle cx="${110+((i*53)%150)}" cy="${262+((i*31)%34)}" r="7"/>`).join("")}</g>
+ <g stroke="${S}" stroke-width="5"><circle cx="150" cy="226" r="22" fill="#fff6c8"/><circle cx="150" cy="226" r="7" fill="#e9d79b"/><circle cx="196" cy="216" r="22" fill="#fff6c8"/><circle cx="196" cy="216" r="7" fill="#e9d79b"/></g>
+ <path d="M232 238 Q232 196 256 196 Q280 196 276 236 Q262 262 232 238 Z" fill="#e83a3a" stroke="${S}" stroke-width="6"/>
+ <path d="M246 198 L256 184 L268 198" fill="#2fae5c" stroke="${S}" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M120 200 Q150 188 140 160" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" opacity=".9"/>
+ <rect x="232" y="120" width="22" height="140" rx="10" fill="#ffd23f" stroke="${S}" stroke-width="6" transform="rotate(22 243 190)"/>
+</svg>`,
+mercado: `<svg viewBox="0 0 368 658">
+ <rect width="368" height="658" fill="#e3f6e9"/>
+ <rect x="0" y="140" width="368" height="16" fill="#c9a06a"/><rect x="0" y="236" width="368" height="16" fill="#c9a06a"/>
+ <g stroke="${S}" stroke-width="5">
+  <rect x="20" y="84" width="40" height="56" rx="6" fill="#e8506e"/><rect x="66" y="84" width="40" height="56" rx="6" fill="#ffd23f"/><rect x="112" y="84" width="40" height="56" rx="6" fill="#2f8fd0"/>
+  <rect x="200" y="96" width="60" height="44" rx="6" fill="#f08a3c"/><rect x="266" y="96" width="60" height="44" rx="6" fill="#2fae5c"/>
+  <rect x="24" y="186" width="50" height="50" rx="8" fill="#fff"/><rect x="82" y="186" width="50" height="50" rx="8" fill="#fff"/><rect x="214" y="176" width="34" height="60" rx="8" fill="#8a4fd0"/><rect x="256" y="176" width="34" height="60" rx="8" fill="#8a4fd0"/><rect x="298" y="176" width="34" height="60" rx="8" fill="#8a4fd0"/>
+ </g>
+ <path d="M60 360 L308 360 L280 560 L88 560 Z" fill="#f2b84b" stroke="${S}" stroke-width="8" stroke-linejoin="round"/>
+ <path d="M74 420 L294 420 M82 480 L286 480 M120 360 L130 560 M184 360 L184 560 M248 360 L238 560" stroke="#c98a2a" stroke-width="6"/>
+ <path d="M110 360 Q184 250 258 360" stroke="${S}" stroke-width="12" fill="none"/>
+ <g stroke="${S}" stroke-width="6" stroke-linejoin="round">
+  <rect x="96" y="276" width="40" height="96" rx="14" fill="#2f8fd0"/><rect x="104" y="262" width="24" height="20" rx="4" fill="#fff"/>
+  <ellipse cx="190" cy="330" rx="56" ry="34" fill="#e9b864"/>
+  <circle cx="262" cy="330" r="32" fill="#e83a3a"/><path d="M262 300 Q270 284 284 286" stroke="#2fae5c" stroke-width="8" fill="none"/>
+  <path d="M226 300 L244 360 L208 360 Z" fill="#f08a3c"/>
+ </g>
+ <path d="M176 318 Q190 306 204 318 M168 336 Q190 322 212 336" stroke="#c98a2a" stroke-width="5" fill="none"/>
+</svg>`,
+restaurante: `<svg viewBox="0 0 368 658">
+ <rect width="368" height="658" fill="#fff1e2"/>
+ <g opacity=".5"><rect x="0" y="0" width="368" height="658" fill="url(#xad)"/></g>
+ <defs><pattern id="xad" width="46" height="46" patternUnits="userSpaceOnUse"><rect width="23" height="23" fill="#f6c9b6"/><rect x="23" y="23" width="23" height="23" fill="#f6c9b6"/></pattern></defs>
+ <circle cx="184" cy="360" r="150" fill="#fff" stroke="${S}" stroke-width="8"/>
+ <circle cx="184" cy="360" r="118" fill="#f7f3ee" stroke="#e3dbd0" stroke-width="4"/>
+ <path d="M90 320 Q100 260 170 262 Q186 300 160 340 Q120 356 90 320 Z" fill="#fffdf6" stroke="${S}" stroke-width="5"/>
+ <g fill="#ece6d6">${Array.from({length:10},(_,i)=>`<ellipse cx="${108+(i*17)%62}" cy="${290+(i*13)%46}" rx="5" ry="3"/>`).join("")}</g>
+ <path d="M190 266 Q262 262 272 320 Q236 346 194 330 Z" fill="#6b3a24" stroke="${S}" stroke-width="5"/>
+ <g fill="#4a2414">${Array.from({length:9},(_,i)=>`<ellipse cx="${210+(i*19)%54}" cy="${292+(i*11)%30}" rx="7" ry="5"/>`).join("")}</g>
+ <path d="M110 380 Q140 350 230 362 Q280 376 262 420 Q230 456 150 440 Q100 426 110 380 Z" fill="#a8552b" stroke="${S}" stroke-width="6"/>
+ <path d="M140 392 L220 400 M146 414 L232 420" stroke="#7a3518" stroke-width="7" stroke-linecap="round"/>
+ <g stroke="${S}" stroke-width="4"><circle cx="240" cy="440" r="20" fill="#e83a3a"/><circle cx="270" cy="410" r="16" fill="#2fae5c"/><circle cx="214" cy="460" r="14" fill="#2fae5c"/></g>
+ <rect x="22" y="230" width="16" height="250" rx="8" fill="#c9cfd8" stroke="${S}" stroke-width="5"/>
+ <path d="M330 230 Q350 300 338 350 L338 480" stroke="${S}" stroke-width="5" fill="#c9cfd8"/>
+ <rect x="330" y="340" width="16" height="140" rx="8" fill="#c9cfd8" stroke="${S}" stroke-width="5"/>
+ <path d="M150 230 Q140 200 156 180 M184 226 Q174 196 190 176 M218 230 Q208 200 224 180" stroke="#bbb" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>
+</svg>`};
+const P = {
+ acai: {bg:"#5b1f80", luz:"rgba(232,80,180,.55)", tela:"#f6e7ff", tag:"PRA DONO DE AÇAÍ", titulo:"Seu açaí num <b>vídeo</b> que dá vontade de pedir.", preco:"R$ 19,90", selo:"<span>AÇAÍ,</span> COMBO,<br>DELIVERY"},
+ mercado: {bg:"#17663d", luz:"rgba(255,210,63,.45)", tela:"#e3f6e9", tag:"PRA DONO DE MERCADO", titulo:"Sua <b>oferta</b> da semana virando vídeo.", preco:"-20%", selo:"<span>OFERTAS,</span><br>ENCARTE, FEIRA"},
+ restaurante: {bg:"#a32d1c", luz:"rgba(255,170,60,.55)", tela:"#fff1e2", tag:"PRA DONO DE RESTAURANTE", titulo:"Seu prato do dia num <b>vídeo</b> que enche a mesa.", preco:"R$ 24,90", selo:"<span>PRATO DO DIA,</span><br>MARMITA"},
+};
+const k = location.hash.slice(1) || "acai", p = P[k];
+document.body.style.setProperty("--bg", p.bg); document.body.style.setProperty("--luz", p.luz); document.body.style.setProperty("--tela", p.tela);
+tag.textContent = p.tag; titulo.innerHTML = p.titulo; preco.textContent = p.preco; selo.innerHTML = p.selo;
+tela.insertAdjacentHTML("afterbegin", ARTE[k]);
+</script></body></html>

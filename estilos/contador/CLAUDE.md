@@ -17,6 +17,7 @@ Origem: um reel que o Macks mandou em 05/12/2026 (link do Instagram, inacessíve
 |---|---|
 | `001-o-zero` (Tito tem 0, o Apagador, sobe para 1; 47 s) | postado (05/12/2026, instagram.com/reel/Dgka-c8RdOO) |
 | `002-o-beto-volta` (dia seguinte: o Beto é só um contorno de giz, a Lia segue e ele se redesenha; o Tito chega; gancho: o Apagador volta à noite; 44,5 s, termina com cartão do produto: "Quer um vídeo assim?", 48 h, sem gravar, teste de 15 s grátis, link na bio) | postado (05/12/2026) |
+| `003-os-catorze` (3ª noite: o caminhão trava na rua, 14 novos seguidores entram como uma multidão colorida, o Apagador dá ré; meta 135/150; dados reais de seguidores; 46,7 s, termina com cartão do produto) | renderizado, aguardando aprovação (05/12/2026) |
 
 ## Como roda (de dentro desta pasta)
 
@@ -35,3 +36,6 @@ Do 002 em diante: `cena.beto.modo: "contorno"` (Beto em giz, só a borda de fora
 
 - Série: o número do Tito acompanha o perfil (próximo episódio mostra quanto subiu com os comentários "SUBIU"; os nomes de quem comentou podem aparecer como balões).
 - 003: a noite em que o Apagador volta (o nome mais comentado no 002 vira o próximo personagem com 0).
+
+
+Eventos novos do 003: `trava` (caminhão para em x até `volta`), `volta`, `multidao` (n pessoas entram dos lados), `cena.beto.cor`, `fixo` (personagem parado), `produto` (cartão final do serviço), `notifica` com `nome`/`mais`, `meta` com `marca`.

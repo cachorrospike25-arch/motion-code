@@ -6,6 +6,17 @@ Estúdio de vídeos animados feitos 100% em código, com voz por IA (Fish Audio,
 
 Este arquivo só cuida do estúdio: o que é comum e como tudo se organiza. Cada estilo tem o seu `CLAUDE.md`, com tudo o que é dele.
 
+## ⚠️🔥 REGRA DE OURO: TODO VÍDEO TERMINA FALANDO DO PRODUTO 🔥⚠️
+
+> **TODO FINAL DE VÍDEO, DE QUALQUER ESTILO, FALA DO PRODUTO.**
+> Ordem do Macks (05/12/2026). Vale para Lojinha, Contador e todos os outros.
+
+- **Onde:** nos últimos segundos, no cartão final (`fim`), junto do apelo que já existe (comentar, seguir). Escrito na tela **e** dito na fala final.
+- **Como:** curto, direto, uma frase. O produto entra como a saída da história, nunca como propaganda solta.
+- **Roteiro novo:** o último ato sempre tem a menção ao produto. Roteiro sem ela está incompleto.
+- **Vídeos já postados** não mudam. Vale daqui para a frente (o Contador 002 e o Lojinha 015 já saem com ela).
+- **Qual produto:** a definir com o Macks (nome, frase e link). Até lá, perguntar antes de renderizar o primeiro vídeo com a regra.
+
 ## Começo de cada sessão
 
 Antes de tudo (menos no estilo **Studio**, que não usa voz nem chave), conferir se o `.env` da raiz tem `FISH_API_KEY=` ou `OPENROUTER_API_KEY=` preenchida (sem imprimir o valor: `grep -q '^\(FISH\|OPENROUTER\)_API_KEY=.' .env`). Se não tiver, parar e pedir para a pessoa rodar `./configurar.sh` no terminal (cola a chave, Enter; gerar em https://fish.audio/app/developers ou https://openrouter.ai/keys). Nunca pedir a chave no chat.

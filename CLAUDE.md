@@ -15,7 +15,8 @@ Este arquivo só cuida do estúdio: o que é comum e como tudo se organiza. Cada
 - **Como:** curto, direto, uma frase. O produto entra como a saída da história, nunca como propaganda solta.
 - **Roteiro novo:** o último ato sempre tem a menção ao produto. Roteiro sem ela está incompleto.
 - **Vídeos já postados** não mudam. Vale daqui para a frente (o Contador 002 e o Lojinha 015 já saem com ela).
-- **Qual produto:** a definir com o Macks (nome, frase e link). Até lá, perguntar antes de renderizar o primeiro vídeo com a regra.
+- **O produto (o que está na bio do @fora_do_roteiroai):** o **serviço de vídeos animados para negócios**: "Vídeos animados para o seu negócio ⚡ Prontos em 48 h, sem você gravar 🎁 **Teste de 15 s grátis** 👇 Monte seu pedido no link da bio". Link: https://heartfelt-genie-268b2b.netlify.app/
+- **Fala/cartão final (modelo, variar o texto):** "Quer um vídeo assim pro seu negócio? Pronto em 48 h, sem você gravar. Teste de 15 s grátis: link na bio." Sempre mandar para o **link da bio**, nunca ditar a URL.
 
 ## Começo de cada sessão
 

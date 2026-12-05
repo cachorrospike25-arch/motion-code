@@ -18,7 +18,8 @@ Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; vo
 | `010-rita-na-feira` | postado 04/12; meta R$ 282 = 140 + 14 x 5 + 72 (seguidores novos não contados) |
 | `011-seu-ze-melhorou` (continuação do 006) | postado 04/12 |
 | `012-decimo-terceiro` (gancho de dezembro) | postado 04/12 |
-| `013-panetones` (gancho de Natal) | postado 04/12 |
+| `013-panetones` (gancho de Natal) | postado 04/12; venceu 1 (ACEITAR), 4 a 0 |
+| `014-panetones-dia-7` (continuação do 013: faltam 30; Seu Zé aluga o forno por R$ 700 ou entrega 270 e arrisca o contrato) | renderizado (05/12), aguardando o Macks ver |
 
 ## Como roda (de dentro desta pasta)
 
@@ -28,7 +29,7 @@ Quadro solto para conferir: `node ../../nucleo/reels/render.mjs motor/pagina.htm
 ## roteiro.json
 
 `cena`: `tipo` (`loja` | `rua` | `calcada` | `cozinha` | `feira` (barraca da Rita + barracas ao fundo; `sabor` muda a placa e metade dos brigadeiros); troca no meio do vídeo com o evento `cenario` `{valor}`; personagem com `cenas: [...]` só aparece nesses cenários; personagem comum, em corpo inteiro, usa `x`, `y`, `s`), `placa`, `itens` (`paes` | `vazio`), `janela` (`concorrente`), `hud` (4x `{icone: nota|caixa|etiqueta|estrela|grafico, rotulo, valor}`), `personagens` (`dono` atrás do balcão; outros com `x`, `v` = pele/cor/cabelo `bone|espetado|afro|coque`, `de: esq` para entrar de lado).
-`falas[]`: `texto` (legenda), `voz` (grafia para o TTS: números por extenso), `destaque` (palavras em amarelo), `pausa`, `eventos[]` com `em` (segundos desde o início da fala): `banner`, `balao`, `hud` (`i`, `valor`), `entra`, `sai`, `expr` (`neutro|feliz|bravo|choque|cansado`), `acena`, `chuva`, `painel` (`titulo`, `opcoes`), `meta` (barra de progresso: `rotulo`, `total`, `atual`), `comentario` (`usuario`, `texto`), `fim`.
+`falas[]`: `texto` (legenda), `voz` (grafia para o TTS: números por extenso), `destaque` (palavras em amarelo), `pausa`, `eventos[]` com `em` (segundos desde o início da fala): `banner`, `balao`, `hud` (`i`, `valor`), `entra`, `sai`, `expr` (`neutro|feliz|bravo|choque|cansado`), `acena`, `chuva`, `painel` (`titulo`, `opcoes`), `meta` (barra de progresso: `rotulo`, `total`, `atual`), `comentario` (`usuario`, `texto`), `fim`; na cozinha, `cena.pilha` + `pilhaTotal` (mesa com panetones; o evento `pilha` {valor} faz a pilha crescer) e o evento `fumaca` (fogão sobrecarregado); `meta` aceita `unidade` (ex.: "PANETONES") no lugar de R$.
 
 ## Pendências
 

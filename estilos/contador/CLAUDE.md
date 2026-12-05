@@ -16,6 +16,7 @@ Origem: um reel que o Macks mandou em 05/12/2026 (link do Instagram, inacessíve
 | Episódio | Etapa |
 |---|---|
 | `001-o-zero` (Tito tem 0, o Apagador, sobe para 1; 47 s) | renderizado (05/12/2026), aguardando o Macks ver |
+| `002-o-beto-volta` (dia seguinte: o Beto é só um contorno de giz, a Lia segue e ele se redesenha; o Tito chega; gancho: o Apagador volta à noite; 37 s) | renderizado (05/12/2026), aguardando o Macks ver |
 
 ## Como roda (de dentro desta pasta)
 
@@ -26,9 +27,11 @@ Quadro solto: `node ../../nucleo/reels/render.mjs motor/pagina.html episodios/<s
 
 `cena`: `tito` (protagonista: `x`, `v`), `beto` (o outro 0, que o caminhão apaga: `x`, `v`), `fila` (quem embarca: `x`, `num`, `v`), `passantes` (andam ao fundo e vão embora quando escurece: `x`, `vel` px/s, `num`, `v`). `v` = `pele`, `cor` (moletom), `calca`, `cabelo` (`topete|curto|longo|afro|careca`), `cabCor`, `oculos`.
 `falas[]`: `texto` (legenda), `voz` (grafia para o TTS, números por extenso), `destaque`, `pausa`, `eventos[]` com `em` (segundos desde o início da fala; negativo = antes do fim):
-`numeros` (balões aparecem), `pulsa`, `placa` (`alvo`: `cafe|ponto`), `camera` (`x`, `y`, `z`, `dura`; aberto = 540, 1060, 1.12), `pulsa_tito`, `expr` (`quem: tito`, `neutro|triste|choque|feliz`), `onibus`, `porta`, `entardece`, `caminhao`, `apaga`, `chega`, `sobe`, `passa`, `notifica` (`texto`), `acena`, `meta` (`rotulo`, `atual`, `total`), `fim` (`titulo`, `linha`).
+`numeros` (balões aparecem; sem ele os balões não aparecem), `pulsa`, `placa` (`alvo`: `cafe|ponto`), `camera` (`x`, `y`, `z`, `dura`; aberto = 540, 1060, 1.12), `pulsa_tito`, `expr` (`quem: tito`, `neutro|triste|choque|feliz`), `onibus`, `porta`, `entardece`, `caminhao`, `apaga`, `chega`, `sobe`, `passa`, `notifica` (`texto`), `acena`, `meta` (`rotulo`, `atual`, `total`), `fim` (`titulo`, `linha`).
+
+Do 002 em diante: `cena.beto.modo: "contorno"` (Beto em giz, só a borda de fora, desenhada num canvas à parte por `contorno()`), `cena.restos` (migalhas da borracha no chão), `cena.lia` (`x`, `de`, `num`, `v`; entra com `entra` `quem: lia`), `cena.tito.cor: true` (Tito já colorido com `num`, entra com `entra` `quem: tito`), passantes com `frente: true`, `y`, `s` (passam na frente de todo mundo). Eventos novos: `pulsa_beto`, `seguir` (botão SEGUIR com o dedo que toca, vira SEGUINDO), `redesenha` (0 vira 1, o Beto se preenche de baixo para cima e a cor volta do balão), `farol` (giroflex e farol do Apagador entrando pela esquerda), `acena` e `expr` com `quem` (`tito`, `beto`, `lia`).
 
 ## Ideias para os próximos
 
 - Série: o número do Tito acompanha o perfil (próximo episódio mostra quanto subiu com os comentários "SUBIU"; os nomes de quem comentou podem aparecer como balões).
-- Episódio do Beto voltando (foi apagado, alguém segue e ele se redesenha).
+- 003: a noite em que o Apagador volta (o nome mais comentado no 002 vira o próximo personagem com 0).

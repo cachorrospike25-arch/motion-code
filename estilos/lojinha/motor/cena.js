@@ -286,10 +286,46 @@ function cenaCozinha(c, t, meio) {
   caixa(640, 780, 160, 70, 12, "#c9c9d3", 6); caixa(620, 772, 200, 18, 8, "#e8e8f0", 5); g.lineWidth = 7; g.strokeStyle = INK; g.beginPath(); g.moveTo(810, 800); g.lineTo(870, 780); g.stroke();
   for (let k = 0; k < 5; k++) { const a = (t * 0.7 + k * 0.2) % 1; g.globalAlpha = (1 - a) * 0.6; circ(700 + Math.sin(a * 6 + k) * 22, 760 - a * 150, 22 + a * 26, "#fff", 0); } g.globalAlpha = 1;
   [0, 1].forEach(i => { caixa(560 + i * 250, 990, 210, 170, 10, "#b2692f", 5); circ(665 + i * 250, 1075, 8, "#f6c22d", 3); });
+  if (c.pilha != null) mesaPanetones(c, t);
+  fumacaForno(0, t);
   // piso de tábuas
   g.fillStyle = "#c98f5a"; g.fillRect(0, 1182, W, H - 1182); for (let k = 0; k < 14; k++) { g.fillStyle = k % 2 ? "rgba(255,255,255,.08)" : "rgba(60,30,10,.12)"; g.fillRect(0, 1182 + k * k * 4 + k * 20, W, 22 + k * 3); }
   g.fillStyle = grad(1182, 1500, "rgba(60,30,10,.35)", "rgba(60,30,10,0)"); g.fillRect(0, 1182, W, 320);
   meio();
+}
+
+function panetone(x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.beginPath(); g.ellipse(0, -46, 38, 30, 0, Math.PI, 0); g.closePath(); forma(grad(-76, -46, "#b5652a", "#8a4519"), 5);
+  g.fillStyle = "rgba(255,230,180,.45)"; g.beginPath(); g.ellipse(-12, -62, 12, 6, -0.4, 0, 7); g.fill();
+  [[-18, -58], [6, -66], [20, -54], [-4, -52]].forEach(([dx, dy]) => circ(dx, dy, 3.5, "#5a2a10", 0));
+  caixa(-38, -48, 76, 48, 6, "#f6d36b", 5); g.save(); rr(-38, -48, 76, 48, 6); g.clip(); for (let k = -4; k < 6; k++) { g.fillStyle = "#e8363a"; g.fillRect(-38 + k * 16, -48, 7, 48); } g.restore(); caixa(-38, -48, 76, 48, 6, null, 5);
+  caixa(-42, -30, 84, 12, 5, "#2fae5c", 4); g.restore();
+}
+function mesaPanetones(c, t) {
+  // mesa encostada na parede da esquerda; a pilha cresce com o evento "pilha" {valor} (de um total c.pilhaTotal)
+  sombraChao(270, 1188, 230, 16, 0.22);
+  caixa(50, 1000, 440, 34, 8, grad(1000, 1034, "#d08a4a", "#a8622e"), 6);
+  [[80, 1030], [440, 1030]].forEach(([x, y]) => caixa(x, y, 26, 152, 6, "#8e4f22", 5));
+  const evs = (L.eventos || []).filter(e => e.tipo === "pilha" && e.t <= t), ult = evs[evs.length - 1];
+  const tot = c.pilhaTotal || 300, ant = evs.length > 1 ? evs[evs.length - 2].valor : c.pilha, val = ult ? ult.valor : c.pilha;
+  const vis = n => Math.round(15 * clamp(n / tot)), nA = vis(ant), nB = vis(val), linhas = [5, 4, 3, 2, 1];
+  let k = 0;
+  linhas.forEach((n, row) => { for (let j = 0; j < n; j++, k++) {
+    if (k >= Math.max(nA, nB)) return;
+    const novo = k >= nA, ap = novo && ult ? back((t - ult.t - (k - nA) * 0.12) / 0.35) : 1; if (ap <= 0) continue;
+    const x = 270 + (j - (n - 1) / 2) * 84, y = 1002 - row * 52; panetone(x, y - (1 - ap) * 60, 1.02 * ap);
+  } });
+  // faltando: contornos tracejados até o total
+  g.save(); g.setLineDash([10, 8]); g.lineWidth = 4; g.strokeStyle = "rgba(42,26,20,.35)"; k = 0;
+  linhas.forEach((n, row) => { for (let j = 0; j < n; j++, k++) { if (k < Math.max(nA, nB)) continue; const x = 270 + (j - (n - 1) / 2) * 84, y = 1002 - row * 52; g.beginPath(); g.ellipse(x, y - 46, 38, 30, 0, Math.PI, 0); g.lineTo(x + 38, y); g.lineTo(x - 38, y); g.closePath(); g.stroke(); } });
+  g.restore();
+}
+function fumacaForno(desde, t) {
+  const ev = (L.eventos || []).find(e => e.tipo === "fumaca"); if (!ev || t < ev.t) return; const a = t - ev.t, f = clamp(a / 0.6) * (ev.dura ? clamp((ev.t + ev.dura - t) / 0.8) : 1); if (f <= 0) return;
+  g.save(); g.globalCompositeOperation = "lighter"; const r = g.createRadialGradient(800, 884, 10, 800, 884, 260); r.addColorStop(0, `rgba(255,90,30,${0.55 * f * (0.7 + 0.3 * Math.sin(t * 17))})`); r.addColorStop(1, "rgba(255,90,30,0)"); g.fillStyle = r; g.fillRect(540, 620, 520, 520); g.restore();
+  for (let k = 0; k < 9; k++) { const q = (t * 0.55 + k / 9) % 1; g.globalAlpha = (1 - q) * 0.75 * f; circ(760 + Math.sin(q * 5 + k) * 60 + k * 8, 800 - q * 520, 30 + q * 70, k % 2 ? "#5b5560" : "#7a7480", 0); }
+  g.globalAlpha = 1;
 }
 
 // ---------- personagens ----------
@@ -403,7 +439,7 @@ function meta(t) {
   caixa(x + 5, y - 38, w, 104, 30, "rgba(10,5,20,.4)", 0);
   caixa(x, y - 44, w, 104, 30, grad(y - 44, y + 60, "#33479a", "#1c2760"), 6, "#0c112c");
   texto(m.rotulo || "META", x + 26, y - 18, 30, "#b9c4ff", { fam: "Fredoka", peso: 600, align: "left" });
-  texto("R$ " + Math.round(atual).toLocaleString("pt-BR") + " / " + m.total.toLocaleString("pt-BR"), x + w - 26, y - 18, 34, "#fff", { align: "right", stroke: "#0c112c", lw: 7 });
+  texto(m.unidade ? Math.round(atual) + " / " + m.total + " " + m.unidade : "R$ " + Math.round(atual).toLocaleString("pt-BR") + " / " + m.total.toLocaleString("pt-BR"), x + w - 26, y - 18, 34, "#fff", { align: "right", stroke: "#0c112c", lw: 7 });
   caixa(x + 24, y + 6, w - 48, 36, 18, "#0c112c", 0);
   if (pct > 0.01) { caixa(x + 24, y + 6, Math.max(36, (w - 48) * pct), 36, 18, grad(y + 6, y + 42, "#7dffb6", "#22b866"), 4); brilho(x + 24, y + 6, Math.max(36, (w - 48) * pct), 36, 14, 0.4); }
   if ((t - m.t) < 1.2 && m.atual !== ant.atual) { g.globalAlpha = 1 - (t - m.t) / 1.2; caixa(x, y - 44, w, 104, 30, null, 6, "#ffd43b"); }

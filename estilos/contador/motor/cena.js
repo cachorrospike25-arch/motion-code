@@ -1,7 +1,9 @@
 // Estilo Contador: cidade onde todo mundo tem o número de seguidores em cima da cabeça (1080x1920, Canvas 2D).
 // Quem tem 0 é cinza; no fim do dia o caminhão do Apagador apaga quem ainda tem 0. Tudo é função do tempo: quadro(t).
 const W = 1080, H = 1920, OUT = "#1c2033";
-const cv = document.getElementById("c"), g = cv.getContext("2d");
+const cv = document.getElementById("c"), g0 = cv.getContext("2d");
+let g = g0; // trocado por um canvas fora da tela no contorno de giz
+const oc1 = document.createElement("canvas"), oc2 = document.createElement("canvas"); oc1.width = oc2.width = W; oc1.height = oc2.height = H;
 let L = null, E = {};
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
@@ -286,8 +288,8 @@ function braco(t) {
   g.restore();
 }
 // migalhas de borracha (determinísticas)
-function migalhas(t) {
-  const ta = T("apaga"); if (t < ta + 0.5) return; const bx = L.cena.beto.x;
+function migalhas(t, ta = T("apaga"), bx = L.cena.beto.x) {
+  if (t < ta + 0.5) return;
   for (let i = 0; i < 70; i++) {
     const tb = ta + 0.5 + (i / 70) * 2.0; if (t < tb) break;
     const y0 = mix(1540 - 370 * 1.1 - 40, 1555, (tb - ta - 0.5) / 2.0), vx = (rnd(i) - 0.5) * 420, vy = -150 - rnd(i + 9) * 300, dt = t - tb;
@@ -295,6 +297,54 @@ function migalhas(t) {
     let y = y0 + vy * dt + 700 * dt * dt; if (y > chao) y = chao;
     const cinza = i % 3 === 0; g.fillStyle = cinza ? "#9a9ca6" : "#f48aa9"; g.save(); g.translate(x, y); g.rotate(i); g.fillRect(-6, -4, 12 + rnd(i) * 8, 8); g.restore();
   }
+}
+
+// ---------- contorno de giz (quem foi apagado) ----------
+// desenha fn() num canvas à parte e deixa só a borda de fora, em giz branco; o miolo fica quase transparente
+function contorno(fn, alpha = 1, lw = 7) {
+  const m = g.getTransform(), a = oc1.getContext("2d"), b = oc2.getContext("2d");
+  a.setTransform(1, 0, 0, 1, 0, 0); a.clearRect(0, 0, W, H); a.setTransform(m);
+  const antes = g; g = a; fn(); g = antes;
+  b.setTransform(1, 0, 0, 1, 0, 0); b.clearRect(0, 0, W, H); b.globalCompositeOperation = "source-over";
+  for (let i = 0; i < 16; i++) { const an = i / 16 * Math.PI * 2; b.drawImage(oc1, Math.cos(an) * lw, Math.sin(an) * lw); }
+  b.globalCompositeOperation = "source-in"; b.fillStyle = "#ffffff"; b.fillRect(0, 0, W, H);
+  b.globalCompositeOperation = "destination-out"; b.drawImage(oc1, 0, 0);
+  // falhas do giz: listras finas apagadas
+  for (let y = 0; y < H; y += 9) { b.fillStyle = `rgba(0,0,0,${0.25 + 0.25 * rnd(y)})`; b.fillRect(0, y, W, 2); }
+  b.globalCompositeOperation = "source-over";
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 0.2 * alpha; g.filter = "grayscale(1) brightness(0.75)"; g.drawImage(oc1, 0, 0);
+  // sombra azulada em volta do giz, para ler sobre a calçada clara
+  g.globalAlpha = 0.55 * alpha; g.filter = "brightness(0) blur(3px)"; g.drawImage(oc2, 2, 3); g.filter = "none";
+  g.globalAlpha = alpha; g.drawImage(oc2, 0, 0); g.restore();
+}
+function botaoSeguir(e, t, x, y) {
+  const a = t - e.t, dura = e.dura || 2.4; if (a < 0 || a > dura) return;
+  const k = a < 0.35 ? back(a / 0.35) : (a > dura - 0.3 ? 1 - easeIn((a - dura + 0.3) / 0.3) : 1), apertou = a > 0.95;
+  const press = a > 0.9 && a < 1.05 ? 0.9 : 1;
+  g.save(); g.translate(x, y); g.scale(k * press, k * press);
+  const w = 330, cor = apertou ? "#3cd27d" : "#ff4f8b";
+  caixa(-w / 2 + 5, -42, w, 92, 46, "rgba(20,20,40,.3)", 0); caixa(-w / 2, -50, w, 92, 46, grad(-50, 42, cor, apertou ? "#21a55c" : "#d92b6c"), 6); brilho(-w / 2, -50, w, 92, 40, 0.3);
+  texto(apertou ? "SEGUINDO" : "SEGUIR", 0, -2, 50, "#fff", { stroke: OUT, lw: 8 });
+  g.restore();
+  // dedo vem de baixo à direita e toca
+  const ida = easeIO((a - 0.25) / 0.6), volta = easeIO((a - 1.3) / 0.5), dx = x + mix(380, 185, ida) + volta * 220, dy = y + mix(300, 40, ida) + volta * 260;
+  if (a > 0.25 && a < 1.9) dedo(dx, dy, a > 0.9 && a < 1.05);
+  if (a > 0.95 && a < 1.6) { const r = (a - 0.95) / 0.65; g.save(); g.globalAlpha = 1 - r; g.lineWidth = 8; g.strokeStyle = "#3cd27d"; g.beginPath(); g.arc(x + 160, y + 10, 40 + r * 140, 0, 7); g.stroke(); g.restore(); }
+}
+function dedo(x, y, aperta) {
+  g.save(); g.translate(x, y); g.rotate(-0.5); const s = aperta ? 0.9 : 1; g.scale(s, s);
+  caixa(-14, -70, 28, 80, 14, "#ffe0c7", 5); caixa(-34, -4, 74, 78, 26, "#ffe0c7", 5);
+  [[-26, 0], [-6, 2], [14, 2]].forEach(([dx, dy]) => { g.lineWidth = 4; g.strokeStyle = OUT; g.beginPath(); g.moveTo(dx + 10, dy + 6); g.lineTo(dx + 10, dy + 26); g.stroke(); });
+  g.fillStyle = "rgba(255,255,255,.5)"; g.fillRect(-8, -62, 7, 40); g.restore();
+}
+function farol(t) {
+  const e = E.farol; if (!e || t < e.t) return; const k = clamp((t - e.t) / 1.2);
+  g.save(); g.globalCompositeOperation = "lighter";
+  const gx = -30, gy = 1060, ang = t * 6; g.globalAlpha = k * 0.75;
+  const r = g.createRadialGradient(gx, gy, 5, gx, gy, 420); r.addColorStop(0, "rgba(255,170,40,.95)"); r.addColorStop(1, "rgba(255,170,40,0)"); g.fillStyle = r;
+  g.beginPath(); g.moveTo(gx, gy); g.arc(gx, gy, 420, ang, ang + 0.7); g.closePath(); g.fill(); g.beginPath(); g.moveTo(gx, gy); g.arc(gx, gy, 420, ang + Math.PI, ang + Math.PI + 0.7); g.closePath(); g.fill();
+  g.globalAlpha = k * (0.45 + 0.1 * Math.sin(t * 3)); g.beginPath(); g.moveTo(-60, 1130); g.lineTo(700, 1000); g.lineTo(700, 1300); g.closePath();
+  const fx = g.createLinearGradient(-60, 0, 700, 0); fx.addColorStop(0, "rgba(255,245,200,.6)"); fx.addColorStop(1, "rgba(255,245,200,0)"); g.fillStyle = fx; g.fill(); g.restore();
 }
 
 // ---------- interface ----------
@@ -357,6 +407,46 @@ function camera(t) {
   return { x: clamp(c.x, hw, W - hw), y: clamp(c.y, hh, H - hh), z };
 }
 
+// ---------- dia seguinte (002): Beto em giz, Lia, Tito em cor ----------
+const acenando = (quem, t) => ev("acena").some(e => e.quem === quem && t >= e.t && t < e.t + (e.dura || 1.5));
+const exprDe = (quem, t, pad) => { const e = (L.eventos || []).filter(x => x.tipo === "expr" && x.quem === quem && x.t <= t).pop(); return e ? e.expr : pad; };
+function betoContorno(c, t, cont, surge) {
+  const b = c.beto, tr = T("redesenha"), y = 1540, s = 1.1, py = y - 370 * s;
+  const p = { x: b.x, y, s, v: b.v, expr: exprDe("beto", t, "triste"), acena: acenando("beto", t), olha: t > T("farol") ? -0.9 : (t > T("seguir") ? 0.8 : 0) };
+  if (t > tr && t < tr + 1.6) p.bracosCima = true;
+  const w = clamp((t - tr) / 1.3), cor = clamp((t - tr - 1.3) / 1.0);
+  // giz enquanto não redesenha; some de baixo para cima conforme o traço preenche
+  const pisca = 0.75 + 0.25 * Math.sin(t * 5);
+  if (w < 1) { g.save(); if (w > 0) { g.beginPath(); g.rect(-500, -500, W + 1000, (y + 30 - w * 460) + 500); g.clip(); } contorno(() => { pessoa(p, t); }, pisca); g.restore(); }
+  if (w > 0) {
+    const corte = y + 30 - w * 460;
+    g.save(); g.beginPath(); g.rect(-500, corte, W + 1000, 2000); g.clip(); g.filter = "grayscale(1) brightness(1.05)"; pessoa(p, t); g.filter = "none"; g.restore();
+    if (cor > 0) { g.save(); g.beginPath(); g.arc(b.x, py, 620 * easeOut(cor), 0, 7); g.clip(); pessoa(p, t); g.restore(); }
+    if (w < 1) { g.save(); g.globalCompositeOperation = "lighter"; g.fillStyle = grad(corte - 20, corte + 20, "rgba(255,240,170,0)", "rgba(255,240,170,.9)"); g.fillRect(b.x - 140, corte - 20, 280, 40); g.restore(); }
+  }
+  // contador: 0 em giz piscando; vira 1 no redesenho
+  if (t < tr) { const k = surge(0), blink = E.pulsa_beto && t > E.pulsa_beto.t ? 0.55 + 0.45 * Math.abs(Math.sin((t - E.pulsa_beto.t) * 4)) : 1; contorno(() => contador(b.x, py, "0", { esc: k, cinza: true }), pisca * blink, 6); }
+  else { const a = t - tr; cont.push([b.x, py - Math.sin(clamp(a / 0.5) * Math.PI) * 30, "1", { esc: 1 + 0.4 * Math.sin(clamp(a / 0.6) * Math.PI), rolar: a < 0.4 ? { de: "0", para: "1", k: a / 0.4 } : null, flash: clamp(1 - a / 1.2) }]); }
+}
+function redesenhoBrilho(c, t) {
+  const tr = T("redesenha"); if (t < tr || t > tr + 2.4) return; const a = t - tr, x = c.beto.x, y = 1540 - 370 * 1.1;
+  g.save(); g.globalCompositeOperation = "lighter"; const r = g.createRadialGradient(x, y, 10, x, y, 380); r.addColorStop(0, `rgba(255,240,170,${0.6 * (1 - a / 2.4)})`); r.addColorStop(1, "rgba(255,240,170,0)"); g.fillStyle = r; g.fillRect(x - 400, y - 400, 800, 800); g.restore();
+  const cores = ["#ff5f9e", "#ffd43b", "#3cd27d", "#3b82f6", "#ff7a3d"];
+  for (let i = 0; i < 40; i++) { const an = rnd(i + 70) * Math.PI * 2, v = 360 + rnd(i + 3) * 480, px = x + Math.cos(an) * v * a, py = y + Math.sin(an) * v * a + 600 * a * a; g.save(); g.globalAlpha = clamp(1.6 - a); g.translate(px, py); g.rotate(a * 8 + i); g.fillStyle = cores[i % 5]; g.fillRect(-9, -5, 18, 10); g.restore(); }
+}
+function liaDesenha(c, t, cont) {
+  const l = c.lia, te = ev("entra").find(e => e.quem === "lia"); if (!te || t < te.t) return;
+  const a = clamp((t - te.t) / 1.8), x = mix(l.de || 1250, l.x, easeOut(a)), andando = a < 0.95;
+  const p = { x, y: 1560, s: 1.1, v: l.v, anda: andando ? 1 : 0, vira: -1, fase: t * 10, expr: exprDe("lia", t, "neutro"), olha: -0.9, acena: acenando("lia", t) };
+  pessoa(p, t); cont.push([x, 1560 - 370 * 1.1, l.num, { esc: 1 }]);
+}
+function titoCor(c, t, cont) {
+  const ti = c.tito, te = ev("entra").find(e => e.quem === "tito"); if (!te || t < te.t) return;
+  const a = clamp((t - te.t) / 1.6), x = mix(ti.de || 1250, ti.x, easeOut(a));
+  const p = { x, y: 1550, s: 1.05, v: ti.v, anda: a < 0.95 ? 1 : 0, vira: -1, fase: t * 10, expr: exprDe("tito", t, "feliz"), olha: t > T("farol") ? -0.9 : -0.6, acena: acenando("tito", t) };
+  pessoa(p, t); cont.push([x, 1550 - 370 * 1.05, ti.num || "1", { esc: 1 }]);
+}
+
 // ---------- quadro ----------
 function iniciar(linha) { L = linha; E = {}; (L.eventos || []).forEach(e => { if (!E[e.tipo]) E[e.tipo] = e; }); }
 function quadro(t) {
@@ -371,17 +461,18 @@ function quadro(t) {
   // contadores: aparecem no evento "numeros", pulsam no "pulsa"
   const pulso = tt => { const p = E.pulsa; return p && t > p.t && t < p.t + 0.5 ? 1 + 0.2 * Math.sin((t - p.t) / 0.5 * Math.PI) : 1; };
   const surge = i => back((t - tn - 0.07 * i) / 0.35) * pulso(t);
-  const cont = [];
+  const cont = [], frente = [];
   // passantes (fundo); vão embora quando escurece
   const foi = clamp((t - T("entardece") - 0.8) / 1.5);
-  c.passantes.forEach((p, i) => {
-    if (foi >= 1) return; const x = ((p.x + p.vel * t) % (W + 300) + W + 300) % (W + 300) - 150;
-    g.save(); g.globalAlpha = 1 - foi; pessoa({ x, y: 1380, s: 0.78, v: p.v, anda: 1, vira: p.vel < 0 ? -1 : 1, fase: t * 9 + i }, t); g.restore();
-    cont.push([x, 1380 - 370 * 0.78, p.num, { esc: surge(i + 4) * 0.78 * (1 - foi) }]);
+  (c.passantes || []).forEach((p, i) => {
+    if (foi >= 1 || p.frente) return; const x = ((p.x + p.vel * t) % (W + 300) + W + 300) % (W + 300) - 150;
+    g.save(); g.globalAlpha = 1 - foi; const py = p.y || 1380, ps = p.s || 0.78; pessoa({ x, y: py, s: ps, v: p.v, anda: 1, vira: p.vel < 0 ? -1 : 1, fase: t * 9 + i }, t); g.restore();
+    (p.frente ? frente : cont).push([x, py - 370 * ps, p.num, { esc: surge(i + 4) * ps * (1 - foi) }, p.frente ? { x, y: py, s: ps, v: p.v, anda: 1, vira: p.vel < 0 ? -1 : 1, fase: t * 9 + i, alpha: 1 - foi } : null]);
   });
   // Beto: cinza, com 0; apagado de cima para baixo pela borracha
   const ta = T("apaga"), bor = borracha(t);
-  {
+  if (c.beto.modo === "contorno") betoContorno(c, t, cont, surge);
+  else {
     const b = c.beto, apagando = t > ta + 0.5, corte = apagando ? bor.y : -1e9;
     if (!(t > ta + 2.5)) {
       g.save(); if (apagando) { g.beginPath(); g.rect(-500, corte - 20, W + 1000, 2000); g.clip(); }
@@ -391,21 +482,25 @@ function quadro(t) {
   }
   // fila do ônibus: embarca depois que a porta abre
   const to = T("onibus");
-  c.fila.forEach((p, j) => {
+  (c.fila || []).forEach((p, j) => {
     const tb = to + 1.9 + 0.35 * j, a = clamp((t - tb) / 0.7); if (a >= 1) return; const dx = onibusX(t) - 450 + 175;
     const x = a > 0 ? mix(p.x, dx, easeIO(a)) : p.x, y = a > 0 ? mix(1540, 1290, easeIO(a)) : 1540, s = mix(1.1, 0.8, easeIO(a));
     g.save(); g.globalAlpha = 1 - clamp((a - 0.6) / 0.4); pessoa({ x, y, s, v: p.v, anda: a > 0 ? 1 : 0, vira: -1, fase: t * 12 + j, olha: -0.6 }, t); g.restore();
     cont.push([x, y - 370 * s, p.num, { esc: surge(j + 1) * s / 1.1 * (1 - clamp((a - 0.6) / 0.4)) }]);
   });
+  // Lia (quem segue o Beto) e passantes da frente
+  if (c.lia) liaDesenha(c, t, cont);
+  frente.forEach(([x, y, n, o, p]) => { if (p) { g.save(); g.globalAlpha = p.alpha; pessoa(p, t); g.restore(); } cont.push([x, y, n, o]); });
   // Tito: anda até a porta, a porta fecha, ele recua
   const tp = T("porta"), tito = c.tito;
-  let tx = tito.x, pulo = 0;
+  let tx = tito.x, pulo = 0, pyTito = 0;
+  if (tito.cor) titoCor(c, t, cont); else {
   if (t > tp) { const a = t - tp; tx = a < 0.3 ? mix(tito.x, tito.x + 60, easeOut(a / 0.3)) : (a < 0.45 ? tito.x + 60 : mix(tito.x + 60, tito.x - 20, easeOut((a - 0.45) / 0.35))); if (a > 0.45 && a < 0.85) pulo = Math.sin((a - 0.45) / 0.4 * Math.PI) * 30; }
   if (t > tp + 0.8) tx = tito.x - 20 + easeIO((t - tp - 0.8) / 1.5) * 20;
   const ex = (L.eventos || []).filter(e => e.tipo === "expr" && e.quem === "tito" && e.t <= t).pop();
-  const ac = ev("acena").find(e => t >= e.t && t < e.t + (e.dura || 1.5));
+  const ac = ev("acena").find(e => (e.quem || "tito") === "tito" && t >= e.t && t < e.t + (e.dura || 1.5));
   const pt = { x: tx, y: 1540 - pulo, s: 1.1, v: tito.v, expr: ex ? ex.expr : "neutro", anda: t > tp && t < tp + 0.3 ? 1 : 0, acena: !!ac, bracosCima: t > ts + 0.1 && t < ts + 1.4, olha: t > T("caminhao") && t < ts ? -0.8 : 0 };
-  const pyTito = pt.y - 370 * 1.1, cor = t >= ts ? easeOut((t - ts) / 1.0) : 0;
+  pyTito = pt.y - 370 * 1.1; const cor = t >= ts ? easeOut((t - ts) / 1.0) : 0;
   g.save(); g.filter = "grayscale(1) brightness(1.05)"; pessoa(pt, t); g.filter = "none"; g.restore();
   if (cor > 0) { g.save(); g.beginPath(); g.arc(tx, pyTito, 620 * cor, 0, 7); g.clip(); pessoa(pt, t); g.restore(); }
   // contador do Tito: pulsa, rola 0 -> 1
@@ -413,19 +508,23 @@ function quadro(t) {
   const tremeC = t > T("chega") + 1.8 && t < ts ? Math.sin(t * 60) * 3 : 0;
   if (t < ts) cont.push([tx + tremeC, pyTito, "0", { esc: surge(3) * ptk, cinza: true }]);
   else { const a = t - ts; cont.push([tx, pyTito - Math.sin(clamp(a / 0.5) * Math.PI) * 30, "1", { esc: 1 + 0.4 * Math.sin(clamp(a / 0.6) * Math.PI), rolar: a < 0.4 ? { de: "0", para: "1", k: a / 0.4 } : null, flash: clamp(1 - a / 1.2) }]); }
+  }
   cont.forEach(([x, y, n, o]) => contador(x, y, n, o));
+  if (c.restos) migalhas(99, 0, c.beto.x);
   migalhas(t);
+  if (E.seguir) botaoSeguir(E.seguir, t, c.beto.x + 110, 985);
+  redesenhoBrilho(c, t);
   braco(t);
   // brilho e confete quando sobe
-  if (t >= ts && t < ts + 2.2) {
+  if (!tito.cor && t >= ts && t < ts + 2.2) {
     const a = t - ts; g.save(); g.globalCompositeOperation = "lighter"; const r = g.createRadialGradient(tx, pyTito, 10, tx, pyTito, 400); r.addColorStop(0, `rgba(255,240,170,${0.7 * (1 - a / 2.2)})`); r.addColorStop(1, "rgba(255,240,170,0)"); g.fillStyle = r; g.fillRect(tx - 400, pyTito - 400, 800, 800); g.restore();
     const cores = ["#ff5f9e", "#ffd43b", "#3cd27d", "#3b82f6", "#ff7a3d"];
     for (let i = 0; i < 46; i++) { const an = rnd(i) * Math.PI * 2, v = 380 + rnd(i + 3) * 520, x = tx + Math.cos(an) * v * a, y = pyTito + Math.sin(an) * v * a + 600 * a * a; g.save(); g.globalAlpha = clamp(1.6 - a); g.translate(x, y); g.rotate(a * 8 + i); g.fillStyle = cores[i % 5]; g.fillRect(-9, -5, 18, 10); g.restore(); }
   }
   // fim do dia: tom azulado por cima do mundo; luzes acesas por cima do tom
   const k = entardecer(t); if (k > 0) { g.save(); g.globalCompositeOperation = "multiply"; g.fillStyle = `rgba(${mix(255, 170, k) | 0},${mix(255, 158, k) | 0},${mix(255, 205, k) | 0},1)`; g.fillRect(-300, -300, W + 600, H + 600); g.restore(); }
-  luzPoste(330, t); luzPoste(780, t);
-  if (t >= ts) { g.save(); g.globalCompositeOperation = "soft-light"; const r = g.createRadialGradient(tx, 1300, 40, tx, 1300, 520); r.addColorStop(0, `rgba(255,235,180,${0.9 * clamp((t - ts) / 0.8)})`); r.addColorStop(1, "rgba(255,235,180,0)"); g.fillStyle = r; g.fillRect(tx - 600, 700, 1200, 1200); g.restore(); }
+  luzPoste(330, t); luzPoste(780, t); farol(t);
+  if (!tito.cor && t >= ts) { g.save(); g.globalCompositeOperation = "soft-light"; const r = g.createRadialGradient(tx, 1300, 40, tx, 1300, 520); r.addColorStop(0, `rgba(255,235,180,${0.9 * clamp((t - ts) / 0.8)})`); r.addColorStop(1, "rgba(255,235,180,0)"); g.fillStyle = r; g.fillRect(tx - 600, 700, 1200, 1200); g.restore(); }
   g.restore();
   vinheta();
   ev("notifica").forEach(e => notifica(e, t)); meta(t);

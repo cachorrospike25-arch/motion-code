@@ -95,7 +95,7 @@ def mixar(voz, eventos, dur):
         if i < n: bus[i:i + len(som)] += som * g
 
     ev = {e["tipo"]: e["t"] for e in eventos}
-    t_sobe = ev.get("sobe", 1e9)
+    t_sobe = ev.get("sobe", ev.get("redesenha", 1e9))
     for e in eventos:
         t, k = e["t"], e["tipo"]
         if k == "numeros":
@@ -121,6 +121,14 @@ def mixar(voz, eventos, dur):
         elif k == "meta": poe(ding(1046.5), t, 0.4); poe(ding(1568), t + 0.12, 0.3)
         elif k == "acena": poe(pop(0.1), t, 0.3)
         elif k == "fim": poe(jingle(), t, 0.7)
+        elif k == "seguir":
+            poe(pop(0.14), t, 0.5); poe(pop(0.1), t + 0.95, 0.7); poe(ding(1568), t + 1.0, 0.45)
+        elif k == "redesenha":
+            poe(sobe(), t, 0.8); poe(esfrega(1.3) * 0.5, t, 0.5)
+        elif k == "entra": poe(pop(0.1), t, 0.35); poe(pop(0.1), t + 0.2, 0.3)
+        elif k == "farol":
+            poe(ronco(4.0, 40, 6), t, 0.45)
+            for j in range(4): poe(bip(), t + 0.3 + 0.9 * j, 0.45)
     x = np.arange(n) / SR
     # trilha baixa; some na tensão (chega -> sobe) e volta mais forte depois
     vol = np.full(n, 0.07)

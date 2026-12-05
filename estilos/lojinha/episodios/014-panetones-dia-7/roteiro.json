@@ -1,0 +1,348 @@
+{
+ "titulo": "Panetones, dia 7",
+ "cena": {
+  "tipo": "cozinha",
+  "selo": "VOCÊS DECIDIRAM",
+  "pilha": 150,
+  "pilhaTotal": 300,
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "CAIXA",
+    "valor": "- R$ 2.500"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "FEITOS",
+    "valor": "150/300"
+   },
+   {
+    "icone": "grafico",
+    "rotulo": "DIA",
+    "valor": "6 DE 10"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "FORNO",
+    "valor": "30/DIA"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "voce",
+    "x": 640,
+    "y": 1590,
+    "s": 1.4,
+    "v": {
+     "pele": "#e0b08a",
+     "cor": "#f6c22d",
+     "cabelo": "espetado"
+    }
+   },
+   {
+    "id": "ze",
+    "x": 250,
+    "y": 1620,
+    "s": 1.2,
+    "de": "esq",
+    "v": {
+     "cabelo": "afro",
+     "pele": "#a9633a",
+     "cor": "#ff8a2a",
+     "cordao": true
+    }
+   },
+   {
+    "id": "empresa",
+    "x": 880,
+    "y": 1620,
+    "s": 1.2,
+    "de": "dir",
+    "v": {
+     "cor": "#2d3d72",
+     "cabelo": "bone",
+     "bone": "#2d3d72",
+     "pele": "#c98a5a",
+     "oculos": true
+    }
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Vocês mandaram aceitar os 300 panetones. E eu aceitei.",
+   "voz": "Vocês mandaram aceitar os trezentos panetones. E eu aceitei.",
+   "destaque": [
+    "aceitar",
+    "300",
+    "panetones."
+   ],
+   "pausa": 0.25,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "4 VOTOS A 0: ACEITAR",
+     "cor": "#2fae5c",
+     "y": 760,
+     "dura": 2.6
+    },
+    {
+     "em": 2.2,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "Hoje é o dia 7. Já saíram 180 do forno.",
+   "voz": "Hoje é o dia sete. Já saíram cento e oitenta do forno.",
+   "destaque": [
+    "dia",
+    "7.",
+    "180"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "hud",
+     "i": 2,
+     "valor": "7 DE 10"
+    },
+    {
+     "em": 1.5,
+     "tipo": "pilha",
+     "valor": 180
+    },
+    {
+     "em": 1.5,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "180/300"
+    }
+   ]
+  },
+  {
+   "texto": "Faltam 120, e só sobram 3 dias.",
+   "voz": "Faltam cento e vinte, e só sobram três dias.",
+   "destaque": [
+    "120,",
+    "3",
+    "dias."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "meta",
+     "rotulo": "PEDIDO DA EMPRESA",
+     "atual": 180,
+     "total": 300,
+     "unidade": "PANETONES"
+    },
+    {
+     "em": 1.2,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "cansado"
+    }
+   ]
+  },
+  {
+   "texto": "Só que o forno só faz 30 por dia.",
+   "voz": "Só que o forno só faz trinta por dia.",
+   "destaque": [
+    "forno",
+    "30"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "fumaca"
+    },
+    {
+     "em": 1.2,
+     "tipo": "balao",
+     "quem": "voce",
+     "texto": "Faz a conta...",
+     "dura": 1.8,
+     "y": 1040
+    }
+   ]
+  },
+  {
+   "texto": "3 dias vezes 30 dá 90. Vão faltar 30 panetones.",
+   "voz": "Três dias vezes trinta dá noventa. Vão faltar trinta panetones.",
+   "destaque": [
+    "90.",
+    "faltar",
+    "30"
+   ],
+   "pausa": 0.35,
+   "eventos": [
+    {
+     "em": -1.4,
+     "tipo": "banner",
+     "texto": "FALTAM 30!",
+     "cor": "#e8363a",
+     "y": 760,
+     "dura": 2.2
+    },
+    {
+     "em": -1.4,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "choque"
+    }
+   ]
+  },
+  {
+   "texto": "O Seu Zé aluga o forno da padaria por R$ 700.",
+   "voz": "O Seu Zé aluga o forno da padaria por setecentos reais.",
+   "destaque": [
+    "Seu",
+    "Zé",
+    "R$",
+    "700."
+   ],
+   "pausa": 0.15,
+   "eventos": [
+    {
+     "em": 0.1,
+     "tipo": "entra",
+     "quem": "ze"
+    },
+    {
+     "em": 1.4,
+     "tipo": "balao",
+     "quem": "ze",
+     "texto": "Forno por R$ 700!",
+     "dura": 2.4,
+     "y": 1080
+    },
+    {
+     "em": 0.6,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "neutro"
+    }
+   ]
+  },
+  {
+   "texto": "Dá pra entregar os 300, mas o caixa, que já tá no vermelho, afunda mais.",
+   "voz": "Dá pra entregar os trezentos, mas o caixa, que já tá no vermelho, afunda mais.",
+   "destaque": [
+    "300,",
+    "vermelho,",
+    "afunda"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 2.2,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "- R$ 3.200"
+    },
+    {
+     "em": 2.4,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "cansado"
+    }
+   ]
+  },
+  {
+   "texto": "Ou você entrega 270 no prazo, e pede mais 3 dias pro resto.",
+   "voz": "Ou você entrega duzentos e setenta no prazo, e pede mais três dias pro resto.",
+   "destaque": [
+    "270",
+    "mais",
+    "3",
+    "dias"
+   ],
+   "pausa": 0.15,
+   "eventos": [
+    {
+     "em": 0.1,
+     "tipo": "sai",
+     "quem": "ze"
+    },
+    {
+     "em": 1.2,
+     "tipo": "entra",
+     "quem": "empresa"
+    }
+   ]
+  },
+  {
+   "texto": "Mas a empresa avisou: quem atrasa perde o contrato do ano que vem.",
+   "destaque": [
+    "atrasa",
+    "perde",
+    "contrato"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.6,
+     "tipo": "balao",
+     "quem": "empresa",
+     "texto": "Atrasou, perdeu!",
+     "dura": 2.6,
+     "y": 1080
+    },
+    {
+     "em": 1.2,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "choque"
+    }
+   ]
+  },
+  {
+   "texto": "Gastar R$ 700 agora, ou arriscar o contrato?",
+   "voz": "Gastar setecentos reais agora, ou arriscar o contrato?",
+   "destaque": [
+    "R$",
+    "700",
+    "arriscar"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "painel",
+     "titulo": "O QUE VOCÊ FAZ?",
+     "opcoes": [
+      "ALUGAR O FORNO",
+      "ENTREGAR 270"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, e segue o perfil para ver o final!",
+   "voz": "Comenta um ou dois, e segue o perfil para ver o final!",
+   "destaque": [
+    "1",
+    "2",
+    "perfil",
+    "final!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "A MAIORIA DECIDE",
+     "linha": "COMENTA: 1 OU 2"
+    }
+   ]
+  }
+ ]
+}

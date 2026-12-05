@@ -1,0 +1,34 @@
+# Contador
+
+Reels de fábula social em cartum 2D vertical (1080x1920, 30 fps, Canvas): uma cidade onde todo mundo anda com o **número de seguidores em cima da cabeça**, num balãozinho branco. O número decide tudo: entrar no café ("SÓ +1.000"), pegar o ônibus ("MÍN. 50"). Quem tem **0 é cinza** (filtro `grayscale` no Canvas). No fim do dia passa o **caminhão do Apagador**, com uma borracha gigante num braço, e apaga de cima para baixo quem ainda tem 0. A virada: o número do protagonista sobe para 1, a cor volta numa onda a partir do balão, o caminhão passa reto, e a narração diz que esse 1 foi alguém que seguiu o perfil. Fecha com o apelo ("ajuda o Tito a subir: segue o perfil e comenta SUBIU"), uma meta ("PRO ÔNIBUS 1/50") e o cartão "SEGUE O PERFIL @fora_do_roteiroai".
+
+Origem: um reel que o Macks mandou em 05/12/2026 (link do Instagram, inacessível daqui; ele descreveu: sem cor porque tem 0, número na cabeça, caminhão que apaga quem tem 0, sobe para 1, apelo, sociedade em que se precisa de X seguidores para pegar ônibus). Estilo novo próprio, a pedido dele; não é a Lojinha.
+
+## Decisões
+
+- Só 9:16 (feito para reels).
+- Visual: contorno azul-noite `#1c2033`, gente "feijão" (cabeça grande, moletom com bolso), cidade de dia que entardece (céu, sol descendo, estrelas, janelas e postes acendendo, tom `multiply` por cima). Fontes Titan One e Fredoka de `nucleo/fontes/`. Legenda palavra a palavra igual à da Lojinha (é a cara do perfil).
+- Narração: Kokoro local (`pf_dora`), pelo núcleo `nucleo/reels/narrar.py`; trilha marimba em **menor e lenta** até o número subir, depois **maior e mais rápida**; efeitos sintetizados (ronco do ônibus e do caminhão, freio a ar, porta, bipe do caminhão, borracha esfregando, batida de tensão, arpejo quando sobe). Tudo em `narrar.py` (`mixar`).
+- Fases fixas no motor (o roteiro só marca o instante): ônibus chega em 1,6 s e abre a porta em 1,7 s, a fila embarca a cada 0,35 s; borracha desce em 0,5 s e esfrega por 2 s; caminhão leva 1,8 s do primeiro ao Tito.
+
+## Estado dos episódios
+
+| Episódio | Etapa |
+|---|---|
+| `001-o-zero` (Tito tem 0, o Apagador, sobe para 1; 47 s) | renderizado (05/12/2026), aguardando o Macks ver |
+
+## Como roda (de dentro desta pasta)
+
+`./fazer.sh episodios/<slug>`: `narrar.py` (núcleo `nucleo/reels/narrar.py`: uma fala por vez no Kokoro, cache por fala, legendas e eventos em tempo absoluto em `audio/linha.json`) -> `nucleo/reels/render.mjs` (Playwright/Chromium, quadro a quadro, ffmpeg) -> `../../prontos/contador/<slug>/`.
+Quadro solto: `node ../../nucleo/reels/render.mjs motor/pagina.html episodios/<slug> <pasta> --still 3,16,31`.
+
+## roteiro.json
+
+`cena`: `tito` (protagonista: `x`, `v`), `beto` (o outro 0, que o caminhão apaga: `x`, `v`), `fila` (quem embarca: `x`, `num`, `v`), `passantes` (andam ao fundo e vão embora quando escurece: `x`, `vel` px/s, `num`, `v`). `v` = `pele`, `cor` (moletom), `calca`, `cabelo` (`topete|curto|longo|afro|careca`), `cabCor`, `oculos`.
+`falas[]`: `texto` (legenda), `voz` (grafia para o TTS, números por extenso), `destaque`, `pausa`, `eventos[]` com `em` (segundos desde o início da fala; negativo = antes do fim):
+`numeros` (balões aparecem), `pulsa`, `placa` (`alvo`: `cafe|ponto`), `camera` (`x`, `y`, `z`, `dura`; aberto = 540, 1060, 1.12), `pulsa_tito`, `expr` (`quem: tito`, `neutro|triste|choque|feliz`), `onibus`, `porta`, `entardece`, `caminhao`, `apaga`, `chega`, `sobe`, `passa`, `notifica` (`texto`), `acena`, `meta` (`rotulo`, `atual`, `total`), `fim` (`titulo`, `linha`).
+
+## Ideias para os próximos
+
+- Série: o número do Tito acompanha o perfil (próximo episódio mostra quanto subiu com os comentários "SUBIU"; os nomes de quem comentou podem aparecer como balões).
+- Episódio do Beto voltando (foi apagado, alguém segue e ele se redesenha).

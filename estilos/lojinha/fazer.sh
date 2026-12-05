@@ -7,6 +7,6 @@ EP="${1:?passe a pasta do episódio}"; SLUG=$(basename "$EP")
 PY="${TTSVP_PY:-../../../tts-video-pipeline/.venv/bin/python}"
 "$PY" narrar.py "$EP" 2>&1 | grep -v -i "warn\|super()\|WeightNorm"
 mkdir -p "../../prontos/lojinha/$SLUG"
-node render.mjs "$EP" "../../prontos/lojinha/$SLUG/$SLUG.mp4"
+node ../../nucleo/reels/render.mjs motor/pagina.html "$EP" "../../prontos/lojinha/$SLUG/$SLUG.mp4"
 cp "$EP/audio/narracao.wav" "../../prontos/lojinha/$SLUG/narracao.wav"
 echo "pronto: prontos/lojinha/$SLUG"

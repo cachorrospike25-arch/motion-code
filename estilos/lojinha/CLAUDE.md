@@ -2,7 +2,7 @@
 
 Reels de dilema de negócio no visual do perfil @fora_do_roteiroai: cartum 2D vertical (1080x1920, 30 fps) de uma loja, HUD de jogo no topo (4 contadores), personagens simples, legenda grande palavra a palavra com destaque amarelo, banner vermelho, painel de enquete e cartão final "SEGUE O PERFIL". Referência: `004-quem-levou` do perfil (vídeo enviado pelo Macks em 03/12/2026).
 
-Visual: fonte Titan One (títulos, legenda, HUD; escolhida entre Lilita One, Luckiest Guy, Baloo 2, Bungee e Rubik em 03/12/2026) e Fredoka (balões, rótulos), ambas OFL, em `motor/fontes/`; luz quente em soft-light e vinheta; piso em perspectiva; relógio, sino, rua viva na janela.
+Visual: fonte Titan One (títulos, legenda, HUD; escolhida entre Lilita One, Luckiest Guy, Baloo 2, Bungee e Rubik em 03/12/2026) e Fredoka (balões, rótulos), ambas OFL, em `nucleo/fontes/`; luz quente em soft-light e vinheta; piso em perspectiva; relógio, sino, rua viva na janela.
 
 Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; voz `pf_dora`, pt-BR). O `fazer.sh` usa o venv de `../../../tts-video-pipeline/.venv` (ou `TTSVP_PY`). Voz Fish (nucleo/voz.py) pode substituir depois.
 
@@ -15,15 +15,15 @@ Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; vo
 | `007-food-truck` | postado 03/12 20:30 |
 | `008-primeiro-funcionario` | postado 03/12 21:30 |
 | `009-meta-da-rita` (série interativa: meta, +seguidor = R$ 20, comentário vira roteiro) | postado 03/12 19:30; venceu 2 (SABOR NOVO), 14 comentários; sabor da @eloahluanesp |
-| `010-rita-na-feira` | renderizado (04/12), aguardando confirmação para postar; meta R$ 282 = 140 + 14 x 5 + 72 (seguidores novos não contados) |
-| `011-seu-ze-melhorou` (continuação do 006) | renderizado (04/12), aguardando confirmação |
-| `012-decimo-terceiro` (gancho de dezembro) | renderizado (04/12), aguardando confirmação |
-| `013-panetones` (gancho de Natal) | renderizado (04/12), aguardando confirmação |
+| `010-rita-na-feira` | postado 04/12; meta R$ 282 = 140 + 14 x 5 + 72 (seguidores novos não contados) |
+| `011-seu-ze-melhorou` (continuação do 006) | postado 04/12 |
+| `012-decimo-terceiro` (gancho de dezembro) | postado 04/12 |
+| `013-panetones` (gancho de Natal) | postado 04/12 |
 
 ## Como roda (de dentro desta pasta)
 
-`./fazer.sh episodios/<slug>`: `narrar.py` (uma fala por vez no Kokoro, cache por fala, mede, monta `audio/linha.json` com legendas e eventos em tempo absoluto) -> `render.mjs` (Playwright/Chromium, quadro a quadro, ffmpeg) -> `../../prontos/lojinha/<slug>/`.
-Quadro solto para conferir: `node render.mjs episodios/<slug> <pasta> --still 1,8,20`.
+`./fazer.sh episodios/<slug>`: `narrar.py` (sons da Lojinha; voz, legendas e linha do tempo no núcleo `nucleo/reels/narrar.py`: uma fala por vez no Kokoro, cache por fala, mede, monta `audio/linha.json` com legendas e eventos em tempo absoluto) -> `nucleo/reels/render.mjs` (Playwright/Chromium, quadro a quadro, ffmpeg) -> `../../prontos/lojinha/<slug>/`.
+Quadro solto para conferir: `node ../../nucleo/reels/render.mjs motor/pagina.html episodios/<slug> <pasta> --still 1,8,20` (o render é comum, em `nucleo/reels/`; as fontes, em `nucleo/fontes/`).
 
 ## roteiro.json
 

@@ -1,0 +1,428 @@
+{
+ "titulo": "O Tito tem zero",
+ "voz": "pf_dora",
+ "cauda": 2.6,
+ "cena": {
+  "tito": {
+   "x": 470,
+   "v": {
+    "pele": "#e9b48c",
+    "cor": "#ff7a3d",
+    "calca": "#3b4a8f",
+    "cabelo": "topete",
+    "cabCor": "#4a2c1a"
+   }
+  },
+  "beto": {
+   "x": 165,
+   "v": {
+    "pele": "#c98a5e",
+    "cor": "#4fb6e8",
+    "calca": "#2f3550",
+    "cabelo": "careca"
+   }
+  },
+  "fila": [
+   {
+    "x": 730,
+    "num": "52",
+    "v": {
+     "pele": "#f2c29b",
+     "cor": "#ffcf3f",
+     "calca": "#2f3a6b",
+     "cabelo": "longo",
+     "cabCor": "#2a1a10"
+    }
+   },
+   {
+    "x": 845,
+    "num": "340",
+    "v": {
+     "pele": "#8a5a3c",
+     "cor": "#7bd389",
+     "calca": "#3a2f4f",
+     "cabelo": "afro",
+     "cabCor": "#1d120b"
+    }
+   },
+   {
+    "x": 960,
+    "num": "1,2K",
+    "v": {
+     "pele": "#e9b48c",
+     "cor": "#e8506e",
+     "calca": "#24304f",
+     "cabelo": "curto",
+     "cabCor": "#6b3d1e",
+     "oculos": true
+    }
+   }
+  ],
+  "passantes": [
+   {
+    "x": 100,
+    "vel": 70,
+    "num": "87",
+    "v": {
+     "pele": "#d9a07a",
+     "cor": "#9b7bff",
+     "calca": "#2b2f45",
+     "cabelo": "curto",
+     "cabCor": "#2a1a10"
+    }
+   },
+   {
+    "x": 620,
+    "vel": -55,
+    "num": "5,6K",
+    "v": {
+     "pele": "#f2c29b",
+     "cor": "#ff9f43",
+     "calca": "#3b3f5c",
+     "cabelo": "longo",
+     "cabCor": "#c0782f"
+    }
+   },
+   {
+    "x": 1000,
+    "vel": 62,
+    "num": "12K",
+    "v": {
+     "pele": "#6e4630",
+     "cor": "#3ecfb2",
+     "calca": "#2d2d3f",
+     "cabelo": "topete",
+     "cabCor": "#1d120b"
+    }
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Nessa cidade, todo mundo tem um número em cima da cabeça.",
+   "destaque": [
+    "número"
+   ],
+   "pausa": 0.25,
+   "eventos": [
+    {
+     "tipo": "numeros",
+     "em": 1.6
+    }
+   ]
+  },
+  {
+   "texto": "É o número de seguidores.",
+   "destaque": [
+    "seguidores"
+   ],
+   "pausa": 0.35,
+   "eventos": [
+    {
+     "tipo": "pulsa",
+     "em": 0.3
+    }
+   ]
+  },
+  {
+   "texto": "Com mil, você entra no café.",
+   "destaque": [
+    "mil"
+   ],
+   "voz": "Com mil, você entra no café.",
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "tipo": "placa",
+     "alvo": "cafe",
+     "em": 0.2
+    },
+    {
+     "tipo": "camera",
+     "x": 260,
+     "y": 600,
+     "z": 1.6,
+     "em": 0,
+     "dura": 0.9
+    }
+   ]
+  },
+  {
+   "texto": "Com 50, você pega o ônibus.",
+   "destaque": [
+    "50"
+   ],
+   "voz": "Com cinquenta, você pega o ônibus.",
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "placa",
+     "alvo": "ponto",
+     "em": 0.2
+    },
+    {
+     "tipo": "camera",
+     "x": 860,
+     "y": 1000,
+     "z": 1.35,
+     "em": 0,
+     "dura": 0.9
+    }
+   ]
+  },
+  {
+   "texto": "E o Tito... tem zero.",
+   "destaque": [
+    "zero"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "camera",
+     "x": 470,
+     "y": 1180,
+     "z": 1.6,
+     "em": 0,
+     "dura": 1.0
+    },
+    {
+     "tipo": "pulsa_tito",
+     "em": -0.5
+    }
+   ]
+  },
+  {
+   "texto": "E quem tem zero perde a cor.",
+   "destaque": [
+    "cor"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "triste",
+     "em": 0.6
+    }
+   ]
+  },
+  {
+   "texto": "O ônibus chega, e todo mundo embarca.",
+   "destaque": [
+    "embarca"
+   ],
+   "pausa": 1.1,
+   "eventos": [
+    {
+     "tipo": "camera",
+     "x": 540,
+     "y": 1060,
+     "z": 1.12,
+     "em": 0,
+     "dura": 1.0
+    },
+    {
+     "tipo": "onibus",
+     "em": 0
+    }
+   ]
+  },
+  {
+   "texto": "Menos ele.",
+   "destaque": [
+    "ele"
+   ],
+   "pausa": 0.6,
+   "eventos": [
+    {
+     "tipo": "porta",
+     "em": 0
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "choque",
+     "em": 0.3
+    }
+   ]
+  },
+  {
+   "texto": "Mas o pior vem no fim do dia.",
+   "destaque": [
+    "fim",
+    "dia"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "triste",
+     "em": 0
+    },
+    {
+     "tipo": "entardece",
+     "em": 0
+    }
+   ]
+  },
+  {
+   "texto": "Passa o caminhão do Apagador.",
+   "destaque": [
+    "Apagador"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "tipo": "caminhao",
+     "em": 0
+    }
+   ]
+  },
+  {
+   "texto": "Ele apaga quem ainda tem zero.",
+   "destaque": [
+    "apaga",
+    "zero"
+   ],
+   "pausa": 1.3,
+   "eventos": [
+    {
+     "tipo": "apaga",
+     "em": 0.3
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "choque",
+     "em": 0.8
+    }
+   ]
+  },
+  {
+   "texto": "E agora, ele vem pro Tito.",
+   "destaque": [
+    "Tito"
+   ],
+   "voz": "E agora, ele vem pro Tito.",
+   "pausa": 1.7,
+   "eventos": [
+    {
+     "tipo": "chega",
+     "em": 0
+    },
+    {
+     "tipo": "camera",
+     "x": 470,
+     "y": 1080,
+     "z": 1.3,
+     "em": 0.4,
+     "dura": 2.2
+    }
+   ]
+  },
+  {
+   "texto": "Até que... o número dele sobe.",
+   "destaque": [
+    "sobe"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "tipo": "sobe",
+     "em": -0.35
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "feliz",
+     "em": -0.1
+    }
+   ]
+  },
+  {
+   "texto": "Um.",
+   "destaque": [
+    "Um."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "tipo": "passa",
+     "em": 0.2
+    },
+    {
+     "tipo": "camera",
+     "x": 540,
+     "y": 1060,
+     "z": 1.12,
+     "em": 0.3,
+     "dura": 1.4
+    }
+   ]
+  },
+  {
+   "texto": "Esse um foi alguém que seguiu o perfil.",
+   "destaque": [
+    "seguiu"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "notifica",
+     "texto": "começou a seguir o Tito",
+     "em": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "Uma pessoa só, e ele ganhou cor.",
+   "destaque": [
+    "cor"
+   ],
+   "pausa": 0.35,
+   "eventos": [
+    {
+     "tipo": "acena",
+     "quem": "tito",
+     "em": 0.6,
+     "dura": 1.8
+    }
+   ]
+  },
+  {
+   "texto": "Mas pra pegar o ônibus, ele precisa de 50.",
+   "destaque": [
+    "50"
+   ],
+   "voz": "Mas pra pegar o ônibus, ele precisa de cinquenta.",
+   "pausa": 0.35,
+   "eventos": [
+    {
+     "tipo": "meta",
+     "rotulo": "PRO ÔNIBUS",
+     "atual": 1,
+     "total": 50,
+     "em": 0.3
+    }
+   ]
+  },
+  {
+   "texto": "Ajuda o Tito a subir: segue o perfil e comenta SUBIU.",
+   "destaque": [
+    "subir",
+    "subiu"
+   ],
+   "voz": "Ajuda o Tito a subir. Segue o perfil, e comenta: subiu!",
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "fim",
+     "titulo": "AJUDA O TITO A SUBIR!",
+     "linha": "COMENTA: SUBIU",
+     "em": 0.2
+    }
+   ]
+  }
+ ]
+}

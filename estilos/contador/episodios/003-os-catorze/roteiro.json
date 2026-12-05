@@ -1,0 +1,345 @@
+{
+ "titulo": "Os catorze",
+ "voz": "pf_dora",
+ "cauda": 2.6,
+ "cena": {
+  "beto": {
+   "x": 300,
+   "cor": true,
+   "num": "1",
+   "v": {
+    "pele": "#c98a5e",
+    "cor": "#4fb6e8",
+    "calca": "#2f3550",
+    "cabelo": "careca"
+   }
+  },
+  "lia": {
+   "x": 520,
+   "fixo": true,
+   "num": "1,2K",
+   "v": {
+    "pele": "#f2c29b",
+    "cor": "#ff6fae",
+    "calca": "#2f3a6b",
+    "cabelo": "longo",
+    "cabCor": "#7a3b1e"
+   }
+  },
+  "tito": {
+   "x": 800,
+   "cor": true,
+   "fixo": true,
+   "num": "1",
+   "v": {
+    "pele": "#e9b48c",
+    "cor": "#ff7a3d",
+    "calca": "#3b4a8f",
+    "cabelo": "topete",
+    "cabCor": "#4a2c1a"
+   }
+  },
+  "multidao": {
+   "n": 14
+  },
+  "passantes": []
+ },
+ "falas": [
+  {
+   "texto": "Terceira noite na cidade do Apagador.",
+   "destaque": [
+    "Terceira",
+    "noite",
+    "Apagador."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "numeros",
+     "em": 0
+    },
+    {
+     "tipo": "camera",
+     "x": 540,
+     "y": 1100,
+     "z": 1.12,
+     "em": 0,
+     "dura": 0.01
+    }
+   ]
+  },
+  {
+   "texto": "O Beto, a Lia e o Tito já têm cor.",
+   "destaque": [
+    "Beto,",
+    "Lia",
+    "Tito",
+    "cor."
+   ],
+   "pausa": 0.25,
+   "eventos": [
+    {
+     "tipo": "acena",
+     "quem": "beto",
+     "em": 1.0,
+     "dura": 1.4
+    },
+    {
+     "tipo": "acena",
+     "quem": "lia",
+     "em": 1.3,
+     "dura": 1.4
+    },
+    {
+     "tipo": "acena",
+     "quem": "tito",
+     "em": 1.6,
+     "dura": 1.4
+    }
+   ]
+  },
+  {
+   "texto": "Mas o caminhão não esqueceu.",
+   "destaque": [
+    "caminhão",
+    "esqueceu."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "entardece",
+     "em": 0
+    },
+    {
+     "tipo": "farol",
+     "em": 1.0
+    }
+   ]
+  },
+  {
+   "texto": "Hoje ele vem apagar quem tem pouco.",
+   "destaque": [
+    "apagar",
+    "pouco."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "tipo": "trava",
+     "x": 560,
+     "em": 0.2
+    },
+    {
+     "tipo": "expr",
+     "quem": "beto",
+     "expr": "choque",
+     "em": 1.8
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "choque",
+     "em": 1.9
+    },
+    {
+     "tipo": "expr",
+     "quem": "lia",
+     "expr": "choque",
+     "em": 2.0
+    }
+   ]
+  },
+  {
+   "texto": "Só que aconteceu uma coisa.",
+   "destaque": [
+    "aconteceu",
+    "coisa."
+   ],
+   "pausa": 0.35,
+   "eventos": [
+    {
+     "tipo": "camera",
+     "x": 540,
+     "y": 1090,
+     "z": 1.0,
+     "em": 0,
+     "dura": 1.0
+    }
+   ]
+  },
+  {
+   "texto": "Em dois dias, 14 pessoas seguiram esse perfil.",
+   "destaque": [
+    "dois",
+    "dias,",
+    "14",
+    "pessoas"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "tipo": "multidao",
+     "em": 0.3
+    },
+    {
+     "tipo": "notifica",
+     "nome": "14 pessoas",
+     "texto": "começaram a seguir",
+     "mais": "+14",
+     "em": 0.6,
+     "dura": 4.2
+    },
+    {
+     "tipo": "expr",
+     "quem": "beto",
+     "expr": "feliz",
+     "em": 1.0
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "feliz",
+     "em": 1.0
+    },
+    {
+     "tipo": "expr",
+     "quem": "lia",
+     "expr": "feliz",
+     "em": 1.0
+    }
+   ],
+   "voz": "Em dois dias, catorze pessoas seguiram esse perfil."
+  },
+  {
+   "texto": "Catorze pessoas de verdade. Cada uma virou um personagem da cidade.",
+   "destaque": [
+    "Catorze",
+    "verdade.",
+    "personagem"
+   ],
+   "pausa": 0.3,
+   "eventos": []
+  },
+  {
+   "texto": "O Apagador deu de cara com uma multidão.",
+   "destaque": [
+    "Apagador",
+    "multidão."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "tipo": "expr",
+     "quem": "multidao",
+     "expr": "choque",
+     "em": 0.2
+    }
+   ]
+  },
+  {
+   "texto": "Olhou pra um lado, olhou pro outro...",
+   "destaque": [
+    "lado,",
+    "outro..."
+   ],
+   "pausa": 0.3,
+   "eventos": []
+  },
+  {
+   "texto": "E deu ré.",
+   "destaque": [
+    "deu",
+    "ré."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "volta",
+     "em": 0.2
+    },
+    {
+     "tipo": "acena",
+     "quem": "beto",
+     "em": 1.0,
+     "dura": 1.5
+    },
+    {
+     "tipo": "acena",
+     "quem": "tito",
+     "em": 1.2,
+     "dura": 1.5
+    },
+    {
+     "tipo": "acena",
+     "quem": "lia",
+     "em": 1.4,
+     "dura": 1.5
+    }
+   ],
+   "voz": "E deu ré."
+  },
+  {
+   "texto": "Hoje a cidade tem 135. Faltam 15 pra chegar em 150.",
+   "destaque": [
+    "135.",
+    "15",
+    "150."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "meta",
+     "rotulo": "SEGUIDORES",
+     "atual": 135,
+     "total": 150,
+     "marca": "150",
+     "em": 0.3
+    }
+   ],
+   "voz": "Hoje a cidade tem cento e trinta e cinco. Faltam quinze pra chegar em cento e cinquenta."
+  },
+  {
+   "texto": "Obrigado a todo mundo que apareceu! Comenta SUBIU e segue o perfil pra cidade crescer.",
+   "destaque": [
+    "Obrigado",
+    "SUBIU",
+    "segue",
+    "crescer."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "fim",
+     "titulo": "BORA PRA 150!",
+     "linha": "COMENTA SUBIU",
+     "em": 0.2
+    }
+   ]
+  },
+  {
+   "texto": "E quer um vídeo assim pro seu negócio? Pronto em quarenta e oito horas, sem você gravar. Teste de quinze segundos grátis. Link na bio.",
+   "destaque": [
+    "vídeo",
+    "negócio?",
+    "quarenta",
+    "oito",
+    "horas,",
+    "grátis."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "tipo": "produto",
+     "titulo": "QUER UM VÍDEO ASSIM?",
+     "itens": [
+      "PRONTO EM 48 H",
+      "SEM VOCÊ GRAVAR",
+      "TESTE DE 15 S GRÁTIS"
+     ],
+     "linha": "LINK NA BIO",
+     "em": 0.2
+    }
+   ]
+  }
+ ]
+}

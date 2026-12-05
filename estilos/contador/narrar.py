@@ -95,7 +95,7 @@ def mixar(voz, eventos, dur):
         if i < n: bus[i:i + len(som)] += som * g
 
     ev = {e["tipo"]: e["t"] for e in eventos}
-    t_sobe = ev.get("sobe", ev.get("redesenha", 1e9))
+    t_sobe = ev.get("sobe", ev.get("redesenha", ev.get("multidao", 1e9)))
     for e in eventos:
         t, k = e["t"], e["tipo"]
         if k == "numeros":
@@ -112,6 +112,14 @@ def mixar(voz, eventos, dur):
             fim = min(ev.get("passa", t + 12) + 3.0, dur) - t
             poe(ronco(fim, 42, 4), t, 0.65)
             for j in np.arange(0, ev.get("sobe", t + 12) - t, 1.2): poe(bip(), t + j, 0.4)
+        elif k == "trava":
+            fimv = ev.get("volta", t + 8) + 2.5 - t
+            poe(ronco(fimv, 42, 4), t, 0.65)
+            for j in np.arange(0, ev.get("volta", t + 8) - t, 1.2): poe(bip(), t + j, 0.4)
+        elif k == "volta": poe(whoosh(0.9), t + 0.3, 0.45)
+        elif k == "multidao":
+            for j in range(14): poe(pop(0.1), t + 0.2 * j + 0.9, 0.3)
+            poe(sobe(), t + 3.0, 0.5)
         elif k == "apaga": poe(esfrega(2.0), t + 0.5, 0.7); poe(whoosh(0.5), t + 2.4, 0.4)
         elif k == "chega":
             for j in np.arange(0.8, t_sobe - t - 0.2, 0.7): poe(tum(55, 0.3), t + j, 0.9)

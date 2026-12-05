@@ -526,6 +526,24 @@ function fim(e, t) {
   const k3 = back((a - 0.75) / 0.4); g.save(); g.translate(W / 2, 1030); g.scale(k3, k3); texto(e.linha || "", 0, 0, 66, "#fff", { stroke: "#1b1210", lw: 14, sombra: 6 });
   const seta = Math.sin(t * 7) * 10; g.translate(0, 120 + seta); g.beginPath(); g.moveTo(-34, 0); g.lineTo(34, 0); g.lineTo(0, 46); g.closePath(); forma("#ffd43b", 6); g.restore();
 }
+function produto(e, t) {
+  const a = t - e.t; if (a < 0) return;
+  g.save(); g.fillStyle = `rgba(8,12,35,${0.8 * clamp(a / 0.3)})`; g.fillRect(0, 0, W, H);
+  const k1 = back(a / 0.45), tit = e.titulo || "", f = Math.min(1, 980 / largura(tit, 104));
+  g.save(); g.translate(W / 2, 560); g.scale(k1 * f, k1 * f); g.rotate(Math.sin(t * 3) * 0.01); texto(tit, 0, 0, 104, "#ffd43b", { stroke: "#1b1210", lw: 20, sombra: 9 }); g.restore();
+  const cores = [["#ff5f9e", "#d92b6c"], ["#3cb9ff", "#1b7fd1"], ["#3cd27d", "#1f9c57"]];
+  (e.itens || []).forEach((it, i) => {
+    const k = back((a - 0.45 - i * 0.22) / 0.4); if (k <= 0) return;
+    g.save(); g.translate(W / 2, 760 + i * 150); g.scale(k, k);
+    caixa(-396, -54, 800, 124, 62, "rgba(20,5,15,.45)", 0);
+    caixa(-400, -62, 800, 124, 62, grad(-62, 62, cores[i % 3][0], cores[i % 3][1]), 8); brilho(-400, -62, 800, 124, 56, 0.25);
+    texto(it, 0, 4, 60, "#fff", { stroke: "#1b1210", lw: 10, sombra: 3 }); g.restore();
+  });
+  const k4 = back((a - 1.3) / 0.4); g.save(); g.translate(W / 2, 1290); g.scale(k4, k4);
+  const lw = largura(e.linha || "", 74) + 120; caixa(-lw / 2 - 30, -62, lw + 60, 124, 62, "#ffffff", 7); texto(e.linha || "", -30, 2, 74, "#1b1210");
+  const seta = Math.sin(t * 8) * 8; g.save(); g.translate(lw / 2 - 20, 4 - seta); g.beginPath(); g.moveTo(-24, 10); g.lineTo(0, -24); g.lineTo(24, 10); g.closePath(); forma("#3cd27d", 5); g.fillStyle = "#3cd27d"; g.fillRect(-9, 8, 18, 20); g.restore();
+  g.restore(); g.restore();
+}
 function luz() {
   g.save(); g.globalCompositeOperation = "soft-light";
   const r = g.createRadialGradient(540, 420, 60, 540, 520, 1250); r.addColorStop(0, "rgba(255,236,190,.85)"); r.addColorStop(1, "rgba(255,236,190,0)"); g.fillStyle = r; g.fillRect(0, 0, W, H); g.restore();
@@ -569,7 +587,9 @@ function quadro(t) {
   const pn = ev.filter(e => e.tipo === "painel").pop(), fe = ev.find(e => e.tipo === "fim");
   if (pn && t >= pn.t && !(fe && t >= fe.t)) painel(pn, t);
   legenda(t);
-  if (fe && t >= fe.t) fim(fe, t);
+  const pr = ev.find(e => e.tipo === "produto");
+  if (fe && t >= fe.t && !(pr && t >= pr.t)) fim(fe, t);
+  if (pr && t >= pr.t) produto(pr, t);
   const fade = clamp((t - (L.dur - 0.3)) / 0.3); if (fade) { g.fillStyle = `rgba(0,0,0,${fade})`; g.fillRect(0, 0, W, H); }
 }
 window.iniciar = iniciar; window.quadro = quadro;

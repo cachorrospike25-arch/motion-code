@@ -229,6 +229,7 @@ function onibus(t) {
   g.restore();
 }
 function caminhaoX(t) {
+  if (E.trava) { const tt = E.trava.t, tv = T("volta"); if (t < tt) return -1200; if (t < tv) return mix(-1100, E.trava.x, easeOut((t - tt) / 3)); return mix(E.trava.x, -1300, easeIn((t - tv) / 2.4)); }
   const tc = T("caminhao"), ta = T("apaga"), tch = T("chega"), tp = T("passa"), bx = L.cena.beto.x, tx = L.cena.tito.x;
   if (t < tc) return -1200;
   if (t < tch) return mix(-1100, bx - 40, easeOut((t - tc) / Math.max(1, ta - tc)));
@@ -236,7 +237,7 @@ function caminhaoX(t) {
   return mix(tx - 40, 1900, easeIn((t - tp) / 2.6));
 }
 function caminhao(t) {
-  const cx = caminhaoX(t); if (cx < -1150 || cx > 1850) return; const y1 = 1240, parado = !(t > T("caminhao") + 0.1 && t < T("apaga") - 0.1) && !(t > T("chega") && t < T("chega") + 1.8) && !(t > T("passa"));
+  const cx = caminhaoX(t); if (cx < -1150 || cx > 1850) return; const y1 = 1240, parado = E.trava ? Math.abs(cx - caminhaoX(t - 0.05)) < 0.4 : !(t > T("caminhao") + 0.1 && t < T("apaga") - 0.1) && !(t > T("chega") && t < T("chega") + 1.8) && !(t > T("passa"));
   const treme = Math.sin(t * 40) * (parado ? 0.8 : 2.5);
   g.save(); g.translate(cx, treme);
   // carroceria
@@ -364,8 +365,8 @@ function notifica(e, t) {
   caixa(-426, -76, 860, 166, 40, "rgba(10,10,30,.3)", 0); caixa(-430, -86, 860, 166, 40, "#ffffff", 6);
   const av = g.createLinearGradient(-380, -40, -290, 40); av.addColorStop(0, "#ffb347"); av.addColorStop(1, "#e8506e"); circ(-330, -3, 52, av, 5);
   g.fillStyle = "#fff"; g.beginPath(); g.moveTo(-330, 22); g.bezierCurveTo(-370, -4, -356, -40, -330, -18); g.bezierCurveTo(-304, -40, -290, -4, -330, 22); g.fill();
-  texto("alguém", -250, -30, 46, OUT, { align: "left", fam: "Fredoka", peso: 700 }); texto(e.texto || "começou a seguir", -250, 24, 40, "#5a5e70", { align: "left", fam: "Fredoka", peso: 600 });
-  texto("+1", 360, -2, 72, "#21b15a", { stroke: OUT, lw: 0 });
+  texto(e.nome || "alguém", -250, -30, 46, OUT, { align: "left", fam: "Fredoka", peso: 700 }); texto(e.texto || "começou a seguir", -250, 24, 40, "#5a5e70", { align: "left", fam: "Fredoka", peso: 600 });
+  texto(e.mais || "+1", 360, -2, 72, "#21b15a", { stroke: OUT, lw: 0 });
   g.restore();
 }
 function meta(t) {
@@ -374,7 +375,7 @@ function meta(t) {
   caixa(-436, -70, 880, 160, 36, "rgba(10,10,30,.3)", 0); caixa(-440, -80, 880, 160, 36, grad(-80, 80, "#2b2f4a", "#1c2033"), 6);
   texto(e.rotulo || "META", -400, -30, 44, "#fff", { align: "left" }); texto(`${e.atual}/${e.total}`, 400, -30, 52, "#ffd43b", { align: "right" });
   caixa(-400, 14, 800, 44, 22, "#3a3f5c", 4); const f = mix(0, e.atual / e.total, easeOut((a - 0.4) / 0.8)); caixa(-400, 14, Math.max(44, 800 * f), 44, 22, "#3cd27d", 4);
-  caixa(352, 4, 66, 64, 12, "#3cc48a", 4); texto("50", 385, 38, 30, "#fff");
+  caixa(352, 4, 66, 64, 12, "#3cc48a", 4); texto(e.marca || "50", 385, 38, 30, "#fff");
   g.restore();
 }
 function fim(e, t) {
@@ -409,6 +410,27 @@ function produto(e, t) {
   const lw = largura(e.linha || "", 74) + 120; caixa(-lw / 2 - 30, -62, lw + 60, 124, 62, "#ffffff", 7); texto(e.linha || "", -30, 2, 74, OUT);
   const seta = Math.sin(t * 8) * 8; g.save(); g.translate(lw / 2 - 20, 4 - seta); g.beginPath(); g.moveTo(-24, 10); g.lineTo(0, -24); g.lineTo(24, 10); g.closePath(); forma("#3cd27d", 5); g.fillStyle = "#3cd27d"; g.fillRect(-9, 8, 18, 20); g.restore();
   g.restore(); g.restore();
+}
+function betoCor(c, t, cont) {
+  const b = c.beto, y = 1540, s = 1.1;
+  pessoa({ x: b.x, y, s, v: b.v, expr: exprDe("beto", t, "feliz"), acena: acenando("beto", t), olha: t > T("trava") ? -0.9 : 0 }, t);
+  cont.push([b.x, y - 370 * s, b.num || "1", { esc: 1 }]);
+}
+// multidão (003): n pessoas entram a partir do evento "multidao", uma a cada 0,2 s, e ficam em duas fileiras
+const MULTI = [[60, 1], [185, 1], [310, 1], [440, 1], [590, 1], [730, 1], [860, 1], [990, 1], [90, 0], [195, 0], [420, 0], [660, 0], [925, 0], [1010, 0]];
+function multidao(c, t, cont) {
+  const e = E.multidao; if (!e || t < e.t) return; const n = Math.min(c.multidao ? c.multidao.n : 14, MULTI.length);
+  const peles = ["#f2c29b", "#e9b48c", "#c98a5e", "#8a5a3c", "#6e4630", "#d9a07a"], cores = ["#ff6fae", "#3ecfb2", "#ffcf3f", "#9b7bff", "#7bd389", "#4fb6e8", "#ff9f43", "#e8506e"], cab = ["#2a1a10", "#4a2c1a", "#c0782f", "#1d120b", "#6b3d1e"], est = ["curto", "topete", "longo", "afro", "careca"], calcas = ["#2f3a6b", "#2b2f45", "#3b4a8f", "#24304f", "#3a2f4f"];
+  const lista = []; for (let i = 0; i < n; i++) lista.push(i);
+  lista.sort((a, b) => MULTI[b][1] - MULTI[a][1] || a - b);
+  lista.forEach(i => {
+    const [alvo, fundo] = MULTI[i], t0 = e.t + 0.2 * i, a = clamp((t - t0) / 1.3); if (t < t0) return;
+    const lado = i % 2 ? 1380 : -280, x = mix(lado, alvo, easeOut(a)), y = fundo ? 1500 : 1600, sc = fundo ? 0.92 : 1.0;
+    const v = { pele: peles[Math.floor(rnd(i + 11) * peles.length)], cor: cores[(i * 3) % cores.length], calca: calcas[Math.floor(rnd(i + 5) * calcas.length)], cabelo: est[Math.floor(rnd(i + 21) * est.length)], cabCor: cab[Math.floor(rnd(i + 31) * cab.length)] };
+    const ex = ev("expr").filter(q => q.quem === "multidao" && q.t <= t).pop();
+    pessoa({ x, y: y - Math.sin(clamp((t - t0 - 1.3) / 0.4) * Math.PI) * 14 * 0, s: sc, v, anda: a < 0.95 ? 1 : 0, vira: x > alvo ? -1 : 1, fase: t * 11 + i, expr: ex ? ex.expr : "feliz", acena: a >= 1 && t > e.t + 0.2 * n + 2.2 }, t);
+    if (!fundo) cont.push([x, y - 370 * sc, "1", { esc: 0.8 * back((t - t0 - 0.8) / 0.35) }]);
+  });
 }
 function vinheta() {
   const v = g.createRadialGradient(540, 980, 560, 540, 980, 1320); v.addColorStop(0, "rgba(15,10,35,0)"); v.addColorStop(1, "rgba(15,10,35,.42)"); g.fillStyle = v; g.fillRect(0, 0, W, H);
@@ -453,15 +475,15 @@ function redesenhoBrilho(c, t) {
   for (let i = 0; i < 40; i++) { const an = rnd(i + 70) * Math.PI * 2, v = 360 + rnd(i + 3) * 480, px = x + Math.cos(an) * v * a, py = y + Math.sin(an) * v * a + 600 * a * a; g.save(); g.globalAlpha = clamp(1.6 - a); g.translate(px, py); g.rotate(a * 8 + i); g.fillStyle = cores[i % 5]; g.fillRect(-9, -5, 18, 10); g.restore(); }
 }
 function liaDesenha(c, t, cont) {
-  const l = c.lia, te = ev("entra").find(e => e.quem === "lia"); if (!te || t < te.t) return;
-  const a = clamp((t - te.t) / 1.8), x = mix(l.de || 1250, l.x, easeOut(a)), andando = a < 0.95;
+  const l = c.lia, te = ev("entra").find(e => e.quem === "lia") || (l.fixo ? { t: 0 } : null); if (!te || t < te.t) return;
+  const a = clamp((t - te.t) / 1.8), x = l.fixo ? l.x : mix(l.de || 1250, l.x, easeOut(a)), andando = !l.fixo && a < 0.95;
   const p = { x, y: 1560, s: 1.1, v: l.v, anda: andando ? 1 : 0, vira: -1, fase: t * 10, expr: exprDe("lia", t, "neutro"), olha: -0.9, acena: acenando("lia", t) };
   pessoa(p, t); cont.push([x, 1560 - 370 * 1.1, l.num, { esc: 1 }]);
 }
 function titoCor(c, t, cont) {
-  const ti = c.tito, te = ev("entra").find(e => e.quem === "tito"); if (!te || t < te.t) return;
-  const a = clamp((t - te.t) / 1.6), x = mix(ti.de || 1250, ti.x, easeOut(a));
-  const p = { x, y: 1550, s: 1.05, v: ti.v, anda: a < 0.95 ? 1 : 0, vira: -1, fase: t * 10, expr: exprDe("tito", t, "feliz"), olha: t > T("farol") ? -0.9 : -0.6, acena: acenando("tito", t) };
+  const ti = c.tito, te = ev("entra").find(e => e.quem === "tito") || (ti.fixo ? { t: 0 } : null); if (!te || t < te.t) return;
+  const a = clamp((t - te.t) / 1.6), x = ti.fixo ? ti.x : mix(ti.de || 1250, ti.x, easeOut(a));
+  const p = { x, y: 1550, s: 1.05, v: ti.v, anda: !ti.fixo && a < 0.95 ? 1 : 0, vira: -1, fase: t * 10, expr: exprDe("tito", t, "feliz"), olha: t > T("farol") ? -0.9 : -0.6, acena: acenando("tito", t) };
   pessoa(p, t); cont.push([x, 1550 - 370 * 1.05, ti.num || "1", { esc: 1 }]);
 }
 
@@ -490,6 +512,7 @@ function quadro(t) {
   // Beto: cinza, com 0; apagado de cima para baixo pela borracha
   const ta = T("apaga"), bor = borracha(t);
   if (c.beto.modo === "contorno") betoContorno(c, t, cont, surge);
+  else if (c.beto.cor) betoCor(c, t, cont);
   else {
     const b = c.beto, apagando = t > ta + 0.5, corte = apagando ? bor.y : -1e9;
     if (!(t > ta + 2.5)) {
@@ -508,6 +531,7 @@ function quadro(t) {
   });
   // Lia (quem segue o Beto) e passantes da frente
   if (c.lia) liaDesenha(c, t, cont);
+  multidao(c, t, cont);
   frente.forEach(([x, y, n, o, p]) => { if (p) { g.save(); g.globalAlpha = p.alpha; pessoa(p, t); g.restore(); } cont.push([x, y, n, o]); });
   // Tito: anda até a porta, a porta fecha, ele recua
   const tp = T("porta"), tito = c.tito;

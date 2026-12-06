@@ -24,6 +24,11 @@ Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; vo
 | `016-demo-acai`, `017-demo-mercado` (demonstrações do serviço para donos de negócio; o 018 restaurante foi interrompido) | renderizados; o Macks preferiu anúncio em foto (`anuncios/`, 06/12/2026) |
 | `019-panetones-entregues` (continuação do 014: venceu ALUGAR 3 a 1; 300 entregues, lucro R$ 4.300, a empresa quer 600; sócio no forno de R$ 6.000 ou continuar alugando) | postado (06/12/2026, instagram.com/reel/DgnkmyKx4fY) |
 
+## Curso de negócios (pré-lançamento, 06/12/2026)
+
+O Macks vai vender um **curso de negócios / empreender**, no tom dos dilemas da Lojinha. Ainda sem nome, preço nem link: por enquanto só marketing de pré-lançamento (lista de espera pelos comentários "CURSO"). Os finais dos vídeos e as respostas continuam falando do serviço de vídeos até o Macks mudar.
+- Peça 1: post de foto "VEM AÍ: CURSO" (`anuncios/curso.html` -> `node anuncios/gerar-curso.mjs` -> `prontos/anuncios/curso-vem-ai.jpg`), aguardando aprovação.
+
 ## Como roda (de dentro desta pasta)
 
 `./fazer.sh episodios/<slug>`: `narrar.py` (sons da Lojinha; voz, legendas e linha do tempo no núcleo `nucleo/reels/narrar.py`: uma fala por vez no Kokoro, cache por fala, mede, monta `audio/linha.json` com legendas e eventos em tempo absoluto) -> `nucleo/reels/render.mjs` (Playwright/Chromium, quadro a quadro, ffmpeg) -> `../../prontos/lojinha/<slug>/`.

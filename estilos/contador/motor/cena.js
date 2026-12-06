@@ -484,7 +484,14 @@ function titoCor(c, t, cont) {
   const ti = c.tito, te = ev("entra").find(e => e.quem === "tito") || (ti.fixo ? { t: 0 } : null); if (!te || t < te.t) return;
   const a = clamp((t - te.t) / 1.6), x = ti.fixo ? ti.x : mix(ti.de || 1250, ti.x, easeOut(a));
   const p = { x, y: 1550, s: 1.05, v: ti.v, anda: !ti.fixo && a < 0.95 ? 1 : 0, vira: -1, fase: t * 10, expr: exprDe("tito", t, "feliz"), olha: t > T("farol") ? -0.9 : -0.6, acena: acenando("tito", t) };
-  pessoa(p, t); cont.push([x, 1550 - 370 * 1.05, ti.num || "1", { esc: 1 }]);
+  // o número do Tito é o número real de seguidores do perfil: evento "tito_num" {de, para} rola o contador
+  let num = String(ti.num || "1"), op = { esc: 1 };
+  ev("tito_num").forEach(e => {
+    const k = (t - e.t) / 0.5;
+    if (k >= 1) { num = String(e.para); const f = clamp(1 - (t - e.t - 0.5) / 1.2); if (f > 0) op = { esc: 1 + 0.18 * f, flash: f }; }
+    else if (k >= 0) { op = { esc: 1 + 0.18 * easeOut(k), flash: 1, rolar: { de: String(e.de || num), para: String(e.para), k } }; num = String(e.para); }
+  });
+  pessoa(p, t); cont.push([x, 1550 - 370 * 1.05, num, op]);
 }
 
 // ---------- quadro ----------

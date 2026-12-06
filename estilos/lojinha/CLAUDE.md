@@ -22,7 +22,7 @@ Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; vo
 | `014-panetones-dia-7` (continuação do 013: faltam 30; Seu Zé aluga o forno por R$ 700 ou entrega 270 e arrisca o contrato) | postado (05/12/2026, instagram.com/reel/DgkbaNVCd08) |
 | `015-influenciadora` (parceria de influencer de 80 mil: R$ 500 em produtos e estoque curto; aceitar ou recusar; termina com cartão do produto) | postado (05/12/2026) |
 | `016-demo-acai`, `017-demo-mercado` (demonstrações do serviço para donos de negócio; o 018 restaurante foi interrompido) | renderizados; o Macks preferiu anúncio em foto (`anuncios/`, 06/12/2026) |
-| `019-panetones-entregues` (continuação do 014: venceu ALUGAR 3 a 1; 300 entregues, lucro R$ 4.300, a empresa quer 600; sócio no forno de R$ 6.000 ou continuar alugando) | renderizado, aguardando aprovação (06/12/2026) |
+| `019-panetones-entregues` (continuação do 014: venceu ALUGAR 3 a 1; 300 entregues, lucro R$ 4.300, a empresa quer 600; sócio no forno de R$ 6.000 ou continuar alugando) | postado (06/12/2026, instagram.com/reel/DgnkmyKx4fY) |
 
 ## Como roda (de dentro desta pasta)
 

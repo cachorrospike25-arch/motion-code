@@ -18,7 +18,7 @@ Origem: um reel que o Macks mandou em 05/12/2026 (link do Instagram, inacessíve
 | `001-o-zero` (Tito tem 0, o Apagador, sobe para 1; 47 s) | postado (05/12/2026, instagram.com/reel/Dgka-c8RdOO) |
 | `002-o-beto-volta` (dia seguinte: o Beto é só um contorno de giz, a Lia segue e ele se redesenha; o Tito chega; gancho: o Apagador volta à noite; 44,5 s, termina com cartão do produto: "Quer um vídeo assim?", 48 h, sem gravar, teste de 15 s grátis, link na bio) | postado (05/12/2026) |
 | `003-os-catorze` (3ª noite: o caminhão trava na rua, 14 novos seguidores entram como uma multidão colorida, o Apagador dá ré; meta 135/150; dados reais de seguidores; 46,7 s, termina com cartão do produto) | postado (05/12/2026, instagram.com/reel/DglDfExxhGU) |
-| `004-cento-e-noventa` (4ª noite: a cidade pula de 135 para 190, notificações com os nomes de quem pediu para entrar (Lucas, Ana Clara, Isa, Yasmim), o Apagador dá ré sem desligar o motor, ideia da Luana (perfil do Tito), meta 190/200; o balão do Tito rola de 135 para 190 junto com o +55; 44,3 s, cartão do produto) | renderizado, aguardando aprovação (06/12/2026) |
+| `004-cento-e-noventa` (4ª noite: a cidade pula de 135 para 190, notificações com os nomes de quem pediu para entrar (Lucas, Ana Clara, Isa, Yasmim), o Apagador dá ré sem desligar o motor, ideia da Luana (perfil do Tito), meta 190/200; o balão do Tito rola de 135 para 190 junto com o +55; 44,3 s, cartão do produto) | postado (06/12/2026, instagram.com/reel/Dgnj-3RNSeW) |
 
 ## Como roda (de dentro desta pasta)
 

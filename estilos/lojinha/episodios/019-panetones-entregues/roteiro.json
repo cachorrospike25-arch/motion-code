@@ -1,0 +1,366 @@
+{
+ "titulo": "Panetones entregues",
+ "cena": {
+  "tipo": "cozinha",
+  "selo": "VOCÊS DECIDIRAM",
+  "pilha": 180,
+  "pilhaTotal": 300,
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "CAIXA",
+    "valor": "- R$ 3.200"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "FEITOS",
+    "valor": "180/300"
+   },
+   {
+    "icone": "grafico",
+    "rotulo": "DIA",
+    "valor": "7 DE 10"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "FORNOS",
+    "valor": "2"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "voce",
+    "x": 640,
+    "y": 1590,
+    "s": 1.4,
+    "v": {
+     "pele": "#e0b08a",
+     "cor": "#f6c22d",
+     "cabelo": "espetado"
+    }
+   },
+   {
+    "id": "ze",
+    "x": 250,
+    "y": 1620,
+    "s": 1.2,
+    "de": "esq",
+    "v": {
+     "cabelo": "afro",
+     "pele": "#a9633a",
+     "cor": "#ff8a2a",
+     "cordao": true
+    }
+   },
+   {
+    "id": "empresa",
+    "x": 880,
+    "y": 1620,
+    "s": 1.2,
+    "de": "dir",
+    "v": {
+     "cor": "#2d3d72",
+     "cabelo": "bone",
+     "bone": "#2d3d72",
+     "pele": "#c98a5a",
+     "oculos": true
+    }
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Vocês mandaram alugar o forno do Seu Zé. 3 votos a 1.",
+   "voz": "Vocês mandaram alugar o forno do Seu Zé. Três votos a um.",
+   "destaque": [
+    "alugar",
+    "forno",
+    "3",
+    "1."
+   ],
+   "pausa": 0.25,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "3 VOTOS A 1: ALUGAR",
+     "cor": "#2fae5c",
+     "y": 760,
+     "dura": 2.6
+    },
+    {
+     "em": 2.2,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "Com dois fornos, saíram 60 panetones por dia.",
+   "voz": "Com dois fornos, saíram sessenta panetones por dia.",
+   "destaque": [
+    "dois",
+    "fornos,",
+    "60"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.8,
+     "tipo": "pilha",
+     "valor": 240
+    },
+    {
+     "em": 0.8,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "240/300"
+    },
+    {
+     "em": 0.8,
+     "tipo": "hud",
+     "i": 2,
+     "valor": "8 DE 10"
+    }
+   ]
+  },
+  {
+   "texto": "E no dia 10, os 300 ficaram prontos!",
+   "voz": "E no dia dez, os trezentos ficaram prontos!",
+   "destaque": [
+    "dia",
+    "10,",
+    "300",
+    "prontos!"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "pilha",
+     "valor": 300
+    },
+    {
+     "em": 0.4,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "300/300"
+    },
+    {
+     "em": 0.4,
+     "tipo": "hud",
+     "i": 2,
+     "valor": "10 DE 10"
+    },
+    {
+     "em": 0.9,
+     "tipo": "meta",
+     "rotulo": "PEDIDO DA EMPRESA",
+     "atual": 300,
+     "total": 300,
+     "unidade": "PANETONES"
+    },
+    {
+     "em": 1.4,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "A empresa pagou os R$ 9.000. Tirando ingredientes e forno, sobraram R$ 4.300.",
+   "voz": "A empresa pagou os nove mil reais. Tirando ingredientes e forno, sobraram quatro mil e trezentos.",
+   "destaque": [
+    "R$",
+    "9.000.",
+    "4.300."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.1,
+     "tipo": "entra",
+     "quem": "empresa"
+    },
+    {
+     "em": 3.0,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "+ R$ 4.300"
+    },
+    {
+     "em": 3.0,
+     "tipo": "banner",
+     "texto": "LUCRO: R$ 4.300",
+     "cor": "#2fae5c",
+     "y": 760,
+     "dura": 2.4
+    }
+   ]
+  },
+  {
+   "texto": "E ela já quer o dobro no ano que vem: 600 panetones.",
+   "voz": "E ela já quer o dobro no ano que vem: seiscentos panetones.",
+   "destaque": [
+    "dobro",
+    "600"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "balao",
+     "quem": "empresa",
+     "texto": "Ano que vem: 600!",
+     "dura": 2.6,
+     "y": 1080
+    },
+    {
+     "em": 1.2,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "choque"
+    }
+   ]
+  },
+  {
+   "texto": "Aí o Seu Zé faz uma proposta: comprar um forno novo, em sociedade.",
+   "destaque": [
+    "Seu",
+    "Zé",
+    "forno",
+    "sociedade."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.1,
+     "tipo": "sai",
+     "quem": "empresa"
+    },
+    {
+     "em": 0.8,
+     "tipo": "entra",
+     "quem": "ze"
+    },
+    {
+     "em": 2.2,
+     "tipo": "balao",
+     "quem": "ze",
+     "texto": "Meio a meio?",
+     "dura": 2.2,
+     "y": 1080
+    },
+    {
+     "em": 2.2,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "neutro"
+    }
+   ]
+  },
+  {
+   "texto": "O forno custa R$ 6.000. Cada um paga R$ 3.000, e os dois usam.",
+   "voz": "O forno custa seis mil reais. Cada um paga três mil, e os dois usam.",
+   "destaque": [
+    "R$",
+    "6.000.",
+    "3.000,"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 1.6,
+     "tipo": "hud",
+     "i": 3,
+     "valor": "R$ 3.000?"
+    }
+   ]
+  },
+  {
+   "texto": "Ou você continua alugando o dele, a R$ 700 por pedido, sem dívida nenhuma.",
+   "voz": "Ou você continua alugando o dele, a setecentos reais por pedido, sem dívida nenhuma.",
+   "destaque": [
+    "alugando",
+    "R$",
+    "700",
+    "dívida"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 1.8,
+     "tipo": "expr",
+     "quem": "voce",
+     "expr": "cansado"
+    }
+   ]
+  },
+  {
+   "texto": "Virar sócio do forno, ou continuar alugando?",
+   "destaque": [
+    "sócio",
+    "forno,",
+    "alugando?"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "painel",
+     "titulo": "O QUE VOCÊ FAZ?",
+     "opcoes": [
+      "SÓCIO NO FORNO",
+      "CONTINUAR ALUGANDO"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, e segue o perfil pra ver o final!",
+   "voz": "Comenta um ou dois, e segue o perfil pra ver o final!",
+   "destaque": [
+    "1",
+    "2,",
+    "perfil",
+    "final!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "A MAIORIA DECIDE",
+     "linha": "COMENTA: 1 OU 2"
+    }
+   ]
+  },
+  {
+   "texto": "E quer um vídeo assim pro seu negócio? Pronto em 48 horas, sem você gravar. Teste de 15 segundos grátis. Link na bio.",
+   "voz": "E quer um vídeo assim pro seu negócio? Pronto em quarenta e oito horas, sem você gravar. Teste de quinze segundos grátis. Link na bio.",
+   "destaque": [
+    "vídeo",
+    "negócio?",
+    "48",
+    "grátis."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "produto",
+     "titulo": "QUER UM VÍDEO ASSIM?",
+     "itens": [
+      "PRONTO EM 48 H",
+      "SEM VOCÊ GRAVAR",
+      "TESTE DE 15 S GRÁTIS"
+     ],
+     "linha": "LINK NA BIO"
+    }
+   ]
+  }
+ ]
+}

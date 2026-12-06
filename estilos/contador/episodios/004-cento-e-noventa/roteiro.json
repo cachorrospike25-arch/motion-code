@@ -1,0 +1,338 @@
+{
+ "titulo": "Cento e noventa",
+ "cena": {
+  "beto": {
+   "x": 300,
+   "cor": true,
+   "num": "1",
+   "v": {
+    "pele": "#c98a5e",
+    "cor": "#4fb6e8",
+    "calca": "#2f3550",
+    "cabelo": "careca"
+   }
+  },
+  "lia": {
+   "x": 520,
+   "fixo": true,
+   "num": "1,2K",
+   "v": {
+    "pele": "#f2c29b",
+    "cor": "#ff6fae",
+    "calca": "#2f3a6b",
+    "cabelo": "longo",
+    "cabCor": "#7a3b1e"
+   }
+  },
+  "tito": {
+   "x": 800,
+   "cor": true,
+   "fixo": true,
+   "num": "1",
+   "v": {
+    "pele": "#e9b48c",
+    "cor": "#ff7a3d",
+    "calca": "#3b4a8f",
+    "cabelo": "topete",
+    "cabCor": "#4a2c1a"
+   }
+  },
+  "multidao": {
+   "n": 14
+  },
+  "passantes": []
+ },
+ "falas": [
+  {
+   "texto": "Quarta noite na cidade do Apagador.",
+   "destaque": [
+    "Quarta",
+    "noite",
+    "Apagador."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "numeros",
+     "em": 0
+    },
+    {
+     "tipo": "camera",
+     "x": 540,
+     "y": 1100,
+     "z": 1.12,
+     "em": 0,
+     "dura": 0.01
+    },
+    {
+     "tipo": "multidao",
+     "em": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "A multidão de ontem continua aqui.",
+   "destaque": [
+    "multidão",
+    "continua"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "tipo": "camera",
+     "x": 540,
+     "y": 1090,
+     "z": 1.0,
+     "em": 0.2,
+     "dura": 1.2
+    }
+   ]
+  },
+  {
+   "texto": "E não parou de chegar gente: a cidade pulou de 135 pra 190.",
+   "voz": "E não parou de chegar gente: a cidade pulou de cento e trinta e cinco pra cento e noventa.",
+   "destaque": [
+    "135",
+    "190."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "notifica",
+     "nome": "55 pessoas",
+     "texto": "começaram a seguir",
+     "mais": "+55",
+     "em": 2.0,
+     "dura": 3.4
+    },
+    {
+     "tipo": "expr",
+     "quem": "beto",
+     "expr": "feliz",
+     "em": 2.4
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "feliz",
+     "em": 2.4
+    },
+    {
+     "tipo": "expr",
+     "quem": "lia",
+     "expr": "feliz",
+     "em": 2.4
+    }
+   ]
+  },
+  {
+   "texto": "Teve gente que pediu pra entrar com nome e tudo.",
+   "destaque": [
+    "nome",
+    "tudo."
+   ],
+   "pausa": 0.15,
+   "eventos": []
+  },
+  {
+   "texto": "O Lucas, e a Ana Clara.",
+   "destaque": [
+    "Lucas,",
+    "Ana",
+    "Clara."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "tipo": "notifica",
+     "nome": "Lucas",
+     "texto": "pediu: bota eu!",
+     "mais": "+1",
+     "em": 0.0,
+     "dura": 1.3
+    },
+    {
+     "tipo": "notifica",
+     "nome": "Ana Clara",
+     "texto": "pediu: bota euuu!",
+     "mais": "+1",
+     "em": 1.35,
+     "dura": 1.5
+    }
+   ]
+  },
+  {
+   "texto": "A Isa, e a Yasmim, que acabou de chegar.",
+   "destaque": [
+    "Isa,",
+    "Yasmim,",
+    "chegar."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "notifica",
+     "nome": "Isa",
+     "texto": "pediu: não esquece eu!",
+     "mais": "+1",
+     "em": 0.0,
+     "dura": 1.2
+    },
+    {
+     "tipo": "notifica",
+     "nome": "Yasmim",
+     "texto": "nova seguidora",
+     "mais": "+1",
+     "em": 1.25,
+     "dura": 1.7
+    }
+   ]
+  },
+  {
+   "texto": "Aí o Apagador voltou.",
+   "destaque": [
+    "Apagador",
+    "voltou."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "entardece",
+     "em": 0
+    },
+    {
+     "tipo": "farol",
+     "em": 0.6
+    }
+   ]
+  },
+  {
+   "texto": "Viu 190 pessoas na rua...",
+   "voz": "Viu cento e noventa pessoas na rua...",
+   "destaque": [
+    "190",
+    "rua..."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "trava",
+     "x": 560,
+     "em": 0.0
+    },
+    {
+     "tipo": "acena",
+     "quem": "beto",
+     "em": 1.6,
+     "dura": 1.6
+    },
+    {
+     "tipo": "acena",
+     "quem": "tito",
+     "em": 1.8,
+     "dura": 1.6
+    }
+   ]
+  },
+  {
+   "texto": "e nem desligou o motor. Deu ré de novo.",
+   "destaque": [
+    "motor.",
+    "ré",
+    "novo."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "volta",
+     "em": 1.4
+    },
+    {
+     "tipo": "acena",
+     "quem": "lia",
+     "em": 1.8,
+     "dura": 1.6
+    }
+   ]
+  },
+  {
+   "texto": "A Luana até pediu um perfil só pro Tito.",
+   "destaque": [
+    "Luana",
+    "perfil",
+    "Tito."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "tipo": "acena",
+     "quem": "tito",
+     "em": 0.8,
+     "dura": 1.8
+    }
+   ]
+  },
+  {
+   "texto": "Quem sabe nos 200? Faltam só 10.",
+   "voz": "Quem sabe nos duzentos? Faltam só dez.",
+   "destaque": [
+    "200?",
+    "10."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "meta",
+     "rotulo": "SEGUIDORES",
+     "atual": 190,
+     "total": 200,
+     "marca": "200",
+     "em": 0.2
+    }
+   ]
+  },
+  {
+   "texto": "Obrigado, gente! Comenta SUBIU e segue o perfil pra gente chegar lá.",
+   "destaque": [
+    "Obrigado,",
+    "SUBIU",
+    "segue",
+    "lá."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "fim",
+     "titulo": "BORA PRA 200!",
+     "linha": "COMENTA SUBIU",
+     "em": 0.2
+    }
+   ]
+  },
+  {
+   "texto": "E quer um vídeo assim pro seu negócio? Pronto em quarenta e oito horas, sem você gravar. Teste de quinze segundos grátis. Link na bio.",
+   "destaque": [
+    "vídeo",
+    "negócio?",
+    "quarenta",
+    "oito",
+    "horas,",
+    "grátis."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "tipo": "produto",
+     "titulo": "QUER UM VÍDEO ASSIM?",
+     "itens": [
+      "PRONTO EM 48 H",
+      "SEM VOCÊ GRAVAR",
+      "TESTE DE 15 S GRÁTIS"
+     ],
+     "linha": "LINK NA BIO",
+     "em": 0.2
+    }
+   ]
+  }
+ ]
+}

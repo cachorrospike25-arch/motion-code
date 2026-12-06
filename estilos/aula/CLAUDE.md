@@ -40,6 +40,6 @@ Quando o Fish não responde (sem chave, token recusado), `VOZ_LOCAL=pm_alex KOKO
 |---|---|---|
 | `000-teste` | teste do motor (29/10/2026): as seis cenas, 17 s, 16:9 | nenhum (só teste) |
 | `001-claude-code-2` | entregue em 16:9 (29/10/2026): abertura sobre o Claude Code 2.0, 23,4 s, voz `eu` | o Macks ver e aprovar |
-| `002-npmt-relogio` | teaser 1 do curso Não Perca Mais Tempo (o relógio), 9:16, 14,0 s; voz de rascunho Kokoro `pm_alex` (06/12/2026) | o Macks ver; refazer a voz com o Fish (`narrador` ou `eu`) |
+| `002-npmt-relogio` | teaser 1 do curso Não Perca Mais Tempo (o relógio), 9:16, 14,0 s; voz de rascunho Kokoro `pm_alex` (06/12/2026); **postado no Story** do @fora_do_roteiroai (06/12/2026, com a voz de rascunho) | refazer a voz com o Fish (`narrador` ou `eu`) se for usar de novo |
 | `003-npmt-o-que-vem` | teaser 2 (o que vem aí: lista do curso), 9:16, 15,9 s; voz de rascunho Kokoro | idem |
-| `004-npmt-agora-ou-nunca` | teaser 3 (agora ou nunca: contagem 365 → 1), 9:16, 17,0 s; voz de rascunho Kokoro | idem |
+| `004-npmt-agora-ou-nunca` | teaser 3 (agora ou nunca: contagem 365 → 1), 9:16, 17,0 s; voz de rascunho Kokoro; **postado no Reels** do @fora_do_roteiroai (06/12/2026) | idem |

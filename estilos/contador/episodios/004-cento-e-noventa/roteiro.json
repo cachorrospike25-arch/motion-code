@@ -141,7 +141,7 @@
     "Ana",
     "Clara."
    ],
-   "pausa": 0.2,
+   "pausa": 0.6,
    "eventos": [
     {
      "tipo": "notifica",
@@ -149,15 +149,15 @@
      "texto": "pediu: bota eu!",
      "mais": "+1",
      "em": 0.0,
-     "dura": 1.3
+     "dura": 0.85
     },
     {
      "tipo": "notifica",
      "nome": "Ana Clara",
      "texto": "pediu: bota euuu!",
      "mais": "+1",
-     "em": 1.35,
-     "dura": 1.5
+     "em": 0.85,
+     "dura": 1.05
     }
    ]
   },

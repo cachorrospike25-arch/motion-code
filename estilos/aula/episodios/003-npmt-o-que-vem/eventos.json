@@ -1,0 +1,42 @@
+[
+ {
+  "t": 0.3,
+  "tipo": "subida"
+ },
+ {
+  "t": 0.9,
+  "tipo": "estalo"
+ },
+ {
+  "t": 4.798,
+  "tipo": "chicote"
+ },
+ {
+  "t": 5.798,
+  "tipo": "tique"
+ },
+ {
+  "t": 7.098,
+  "tipo": "tique"
+ },
+ {
+  "t": 8.398,
+  "tipo": "tique"
+ },
+ {
+  "t": 9.698,
+  "tipo": "tique"
+ },
+ {
+  "t": 11.796,
+  "tipo": "chicote"
+ },
+ {
+  "t": 12.096,
+  "tipo": "subida"
+ },
+ {
+  "t": 12.696,
+  "tipo": "estalo"
+ }
+]

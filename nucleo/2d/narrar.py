@@ -8,6 +8,7 @@ Saídas em episodios/<slug>/: audio/NN_<hash>.mp3 (cache), audio/narracao.wav, t
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -38,7 +39,7 @@ def main():
         fala = None
         if n:
             texto = f"[{n.get('direcao') or p['direcao_base']}] {n.get('voz_texto', n['texto'])}"
-            tag = hashlib.sha1(json.dumps([cfg["modelo"], p, texto]).encode()).hexdigest()[:10]
+            tag = hashlib.sha1(json.dumps([cfg["modelo"], p, texto] + ([os.environ["VOZ_LOCAL"]] if os.environ.get("VOZ_LOCAL") else [])).encode()).hexdigest()[:10]  # rascunho local não se confunde com o Fish no cache
             destino = audio / f"{i:02d}_{tag}.mp3"
             if not destino.exists():
                 print(f"  narrando {i:02d}: {n['texto']}")

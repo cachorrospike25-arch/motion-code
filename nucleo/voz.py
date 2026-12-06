@@ -66,7 +66,30 @@ def msgpack(o):
     return b"\xdf" + struct.pack(">I", len(o)) + b"".join(msgpack(k) + msgpack(v) for k, v in o.items())
 
 
+def falar_local(texto, destino):
+    """Rascunho sem chave nenhuma: Kokoro (kokoro-onnx) local, português do Brasil. VOZ_LOCAL=<voz> (pm_alex, pm_santa,
+    pf_dora) e KOKORO_DIR=<pasta com kokoro-v1.0.onnx e voices-v1.0.bin> no ambiente. Ignora a direção entre colchetes
+    (o Kokoro não interpreta) e a voz do elenco; serve para ver o vídeo quando o Fish não está disponível."""
+    import io
+    import os
+    import re
+
+    import soundfile as sf
+    from kokoro_onnx import Kokoro
+
+    d = Path(os.environ.get("KOKORO_DIR", "."))
+    k = Kokoro(str(d / "kokoro-v1.0.onnx"), str(d / "voices-v1.0.bin"))
+    a, sr = k.create(re.sub(r"\[[^\]]*\]\s*", "", texto), voice=os.environ["VOZ_LOCAL"], speed=float(os.environ.get("VOZ_LOCAL_VELOCIDADE", 1)), lang="pt-br")
+    buf = io.BytesIO()
+    sf.write(buf, a, sr, format="WAV")
+    destino.write_bytes(buf.getvalue())  # o decode() lê pelo conteúdo, a extensão não importa
+
+
 def falar(body, destino):
+    import os
+
+    if os.environ.get("VOZ_LOCAL"):
+        return falar_local(body["input"], destino)
     via, k = chave()
     if via == "openrouter":
         r = pedir("https://openrouter.ai/api/v1/audio/speech", json.dumps(body).encode(),
@@ -92,6 +115,10 @@ def falar(body, destino):
 
 def corpo(modelo, p, texto):
     body = {"model": modelo, "input": texto, "response_format": "mp3"}
+    import os
+
+    if os.environ.get("VOZ_LOCAL"):
+        return body  # rascunho local: não precisa de chave nem da voz do elenco
     if chave()[0] == "fish":
         return {**body, "_p": p}  # o falar() monta o pedido do Fish a partir da voz
     if p.get("clone"):

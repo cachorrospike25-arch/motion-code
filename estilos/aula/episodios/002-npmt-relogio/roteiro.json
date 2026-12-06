@@ -1,0 +1,60 @@
+{
+ "titulo": "Não Perca Mais Tempo · teaser 1 (o relógio)",
+ "estilo": "aula",
+ "formato": "9:16",
+ "fps": 30,
+ "voz": "narrador",
+ "tema": "coming soon do curso de investimentos e mentoria Não Perca Mais Tempo: o tempo do dinheiro parado",
+ "atos": [
+  {
+   "cena": "relogio",
+   "dura": 5,
+   "narracao": {
+    "texto": "Tic, tac. Cada dia que o seu dinheiro fica parado... é um dia que ele perde valor.",
+    "direcao": "grave e tenso, quase sussurrando no tic tac, depois firme e sério, pausa antes de perde valor, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.5
+   },
+   "tela": {
+    "texto": "Dinheiro parado perde valor todo dia",
+    "destaque": [
+     "perde",
+     "valor"
+    ],
+    "ritmo": 2,
+    "textoEm": 1.6
+   }
+  },
+  {
+   "cena": "frase",
+   "dura": 3.5,
+   "narracao": {
+    "texto": "Quem espera o momento certo... perde o tempo certo.",
+    "direcao": "provocador, ritmo lento, pausa dramática antes de perde, ênfase em perde, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.35
+   },
+   "tela": {
+    "texto": "Quem espera o momento certo perde o tempo certo",
+    "destaque": [
+     "perde"
+    ]
+   }
+  },
+  {
+   "cena": "fim",
+   "dura": 4,
+   "entrada": "flash",
+   "narracao": {
+    "texto": "Não perca mais tempo. Em breve.",
+    "direcao": "forte e confiante, como trailer de cinema, pausa curta antes de em breve, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.5
+   },
+   "tela": {
+    "selo": "EM BREVE",
+    "texto": "Não Perca\nMais Tempo",
+    "destaque": "Mais Tempo",
+    "sub": "curso de investimentos + mentoria",
+    "tamanho": 160
+   }
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "titulo": "Não Perca Mais Tempo · teaser 3 (agora ou nunca)",
+ "estilo": "aula",
+ "formato": "9:16",
+ "fps": 30,
+ "voz": "narrador",
+ "tema": "coming soon do curso de investimentos e mentoria Não Perca Mais Tempo: agora ou nunca",
+ "atos": [
+  {
+   "cena": "frase",
+   "dura": 3.5,
+   "narracao": {
+    "texto": "Daqui a um ano, você vai desejar ter começado hoje.",
+    "direcao": "sério e próximo, como um conselho de amigo, ênfase forte em hoje, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.4
+   },
+   "tela": {
+    "texto": "Daqui a um ano você vai desejar ter começado hoje",
+    "destaque": [
+     "hoje"
+    ]
+   }
+  },
+  {
+   "cena": "numero",
+   "dura": 4,
+   "narracao": {
+    "texto": "Um ano tem trezentos e sessenta e cinco dias. Você só precisa do primeiro.",
+    "direcao": "começa calmo e vai acelerando, pausa curta, e fecha com convicção em do primeiro, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.3
+   },
+   "tela": {
+    "de": 365,
+    "valor": 1,
+    "conta": 3.2,
+    "rotulo": "você só precisa do primeiro"
+   }
+  },
+  {
+   "cena": "titulo",
+   "dura": 2.5,
+   "entrada": "flash",
+   "narracao": {
+    "texto": "É agora... ou nunca.",
+    "direcao": "intenso, voz de trailer, pausa longa antes de ou nunca, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.3
+   },
+   "tela": {
+    "texto": "Agora ou nunca",
+    "destaque": "nunca",
+    "tamanho": 170
+   }
+  },
+  {
+   "cena": "fim",
+   "dura": 4,
+   "narracao": {
+    "texto": "Não perca mais tempo. O curso e a mentoria chegam em breve.",
+    "direcao": "forte e confiante, como trailer de cinema, sorriso no fim, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.5
+   },
+   "tela": {
+    "selo": "EM BREVE",
+    "texto": "Não Perca\nMais Tempo",
+    "destaque": "Mais Tempo",
+    "sub": "curso de investimentos + mentoria",
+    "tamanho": 160
+   }
+  }
+ ]
+}

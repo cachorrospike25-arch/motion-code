@@ -1,0 +1,66 @@
+[
+ {
+  "t": 0.5,
+  "tipo": "tique"
+ },
+ {
+  "t": 1,
+  "tipo": "tique"
+ },
+ {
+  "t": 1.5,
+  "tipo": "tique"
+ },
+ {
+  "t": 2,
+  "tipo": "tique"
+ },
+ {
+  "t": 2.5,
+  "tipo": "tique"
+ },
+ {
+  "t": 3,
+  "tipo": "tique"
+ },
+ {
+  "t": 3.5,
+  "tipo": "tique"
+ },
+ {
+  "t": 4,
+  "tipo": "tique"
+ },
+ {
+  "t": 4.5,
+  "tipo": "tique"
+ },
+ {
+  "t": 5,
+  "tipo": "tique"
+ },
+ {
+  "t": 5.5,
+  "tipo": "tique"
+ },
+ {
+  "t": 5.973,
+  "tipo": "chicote"
+ },
+ {
+  "t": 8.030934426229509,
+  "tipo": "estalo"
+ },
+ {
+  "t": 9.917,
+  "tipo": "chicote"
+ },
+ {
+  "t": 10.217,
+  "tipo": "subida"
+ },
+ {
+  "t": 10.817,
+  "tipo": "estalo"
+ }
+]

@@ -8,18 +8,27 @@ Um tema e a voz. Ex.: "uma abertura de aula de 20 segundos sobre as novidades do
 
 ## Roteiro (`episodios/<slug>/roteiro.json`)
 
-`formato` (16:9; 9:16 e 1:1 a validar), `voz` (personagem do `nucleo/vozes.json`), `atos`. Cada ato: `cena`, `dura` (mínimo; cresce para caber a fala), `narracao` (`texto`, `direcao` entre colchetes para o Fish, `em`), `entrada` (padrão chicote; `suave` ou `flash`) e `tela`, os dados da cena:
+`formato` (16:9 e 9:16; 1:1 a validar), `voz` (personagem do `nucleo/vozes.json`), `atos`. Cada ato: `cena`, `dura` (mínimo; cresce para caber a fala), `narracao` (`texto`, `direcao` entre colchetes para o Fish, `em`), `entrada` (padrão chicote; `suave` ou `flash`) e `tela`, os dados da cena:
 
 | Cena | `tela` |
 |---|---|
-| `titulo` | `selo` (etiqueta acima), `texto`, `destaque` (trecho em laranja), `sub` |
+| `titulo` | `selo` (etiqueta acima), `texto` (quebra sozinho quando não cabe; `\n` força a quebra), `destaque` (trecho em laranja), `sub`, `tamanho` |
 | `frase` | `texto` (o que aparece, curto), `destaque` (lista de palavras com marca-texto; entram no instante em que são faladas) |
 | `janela` | `titulo`, `lateral` (itens; recuo de dois espaços = subitem), `ativo`, `chat` (mensagens alternadas, a primeira é da pessoa), `cartoes` (`titulo`, `texto`, `barra` 0 a 1, `em`), `foco` (`lateral`, `chat` ou `cartoes`) e `focoEm` |
 | `lista` | `titulo`, `itens`, `em`, `passo` (segundos entre itens) |
-| `numero` | `valor`, `rotulo` |
+| `numero` | `valor`, `rotulo`, `de` (início da contagem, padrão 0; maior que `valor` faz contagem regressiva), `conta` (segundo em que termina de contar, padrão 1,2) |
+| `relogio` | relógio com ponteiro em tique e arco laranja do tempo gasto: `texto` e `destaque` (palavras em laranja) embaixo, `textoEm`, `ritmo` (tiques por segundo, padrão 2, cada um com som) |
 | `fim` | como `titulo`, um pouco menor |
 
 Em qualquer cena: `zoom` (quanto a câmera empurra ao longo do ato, padrão 1,05) e `zoomEm: [x, y, escala]` com `zoomT` (aproxima num ponto do palco de 1920 × 1080).
+
+## 9:16
+
+Palco lógico de 1080 × 1920 (validado em 06/12/2026 nos teasers 002 a 004). Cada cena tem layout próprio: centro do conteúdo em y = 900, legenda de 4 palavras em y = 1450 (acima da interface do Reels/Shorts), lista alinhada à esquerda, título quebrando em linhas. A `janela` de 16:9 encolhe inteira para caber na largura.
+
+## Rascunho sem chave
+
+Quando o Fish não responde (sem chave, token recusado), `VOZ_LOCAL=pm_alex KOKORO_DIR=<pasta com kokoro-v1.0.onnx e voices-v1.0.bin> ./fazer.sh episodios/<slug>` narra com o Kokoro local (`pip install kokoro-onnx soundfile`; vozes pt-BR `pm_alex`, `pm_santa`, `pf_dora`). Não segue a direção nem a voz do elenco: serve para ver o vídeo, e o cache não se mistura com o do Fish. Fora do Mac, `CHROME=<caminho do Chrome>` para o `capturar.mjs`.
 
 ## Direção de voz
 
@@ -31,3 +40,6 @@ Em qualquer cena: `zoom` (quanto a câmera empurra ao longo do ato, padrão 1,05
 |---|---|---|
 | `000-teste` | teste do motor (29/10/2026): as seis cenas, 17 s, 16:9 | nenhum (só teste) |
 | `001-claude-code-2` | entregue em 16:9 (29/10/2026): abertura sobre o Claude Code 2.0, 23,4 s, voz `eu` | o Macks ver e aprovar |
+| `002-npmt-relogio` | teaser 1 do curso Não Perca Mais Tempo (o relógio), 9:16, 14,0 s; voz de rascunho Kokoro `pm_alex` (06/12/2026) | o Macks ver; refazer a voz com o Fish (`narrador` ou `eu`) |
+| `003-npmt-o-que-vem` | teaser 2 (o que vem aí: lista do curso), 9:16, 15,9 s; voz de rascunho Kokoro | idem |
+| `004-npmt-agora-ou-nunca` | teaser 3 (agora ou nunca: contagem 365 → 1), 9:16, 17,0 s; voz de rascunho Kokoro | idem |

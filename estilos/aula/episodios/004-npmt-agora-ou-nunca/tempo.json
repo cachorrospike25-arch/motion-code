@@ -1,0 +1,75 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 4.068,
+   "fala": {
+    "t0": 0.4,
+    "t1": 3.368,
+    "texto": "Daqui a um ano, você vai desejar ter começado hoje."
+   },
+   "tela": {
+    "texto": "Daqui a um ano você vai desejar ter começado hoje",
+    "destaque": [
+     "hoje"
+    ]
+   }
+  },
+  {
+   "cena": "numero",
+   "entrada": null,
+   "t0": 4.068,
+   "t1": 9.618,
+   "fala": {
+    "t0": 4.368,
+    "t1": 8.918,
+    "texto": "Um ano tem trezentos e sessenta e cinco dias. Você só precisa do primeiro."
+   },
+   "tela": {
+    "de": 365,
+    "valor": 1,
+    "conta": 3.2,
+    "rotulo": "você só precisa do primeiro"
+   }
+  },
+  {
+   "cena": "titulo",
+   "entrada": "flash",
+   "t0": 9.618,
+   "t1": 12.118,
+   "fala": {
+    "t0": 9.918,
+    "t1": 11.26,
+    "texto": "É agora... ou nunca."
+   },
+   "tela": {
+    "texto": "Agora ou nunca",
+    "destaque": "nunca",
+    "tamanho": 170
+   }
+  },
+  {
+   "cena": "fim",
+   "entrada": null,
+   "t0": 12.118,
+   "t1": 17.016,
+   "fala": {
+    "t0": 12.618,
+    "t1": 16.316,
+    "texto": "Não perca mais tempo. O curso e a mentoria chegam em breve."
+   },
+   "tela": {
+    "selo": "EM BREVE",
+    "texto": "Não Perca\nMais Tempo",
+    "destaque": "Mais Tempo",
+    "sub": "curso de investimentos + mentoria",
+    "tamanho": 160
+   }
+  }
+ ],
+ "total": 17.016
+}

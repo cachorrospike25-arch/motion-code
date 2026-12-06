@@ -1,0 +1,62 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "relogio",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 5.973,
+   "fala": {
+    "t0": 0.5,
+    "t1": 5.273,
+    "texto": "Tic, tac. Cada dia que o seu dinheiro fica parado... é um dia que ele perde valor."
+   },
+   "tela": {
+    "texto": "Dinheiro parado perde valor todo dia",
+    "destaque": [
+     "perde",
+     "valor"
+    ],
+    "ritmo": 2,
+    "textoEm": 1.6
+   }
+  },
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 5.973,
+   "t1": 9.917,
+   "fala": {
+    "t0": 6.323,
+    "t1": 9.217,
+    "texto": "Quem espera o momento certo... perde o tempo certo."
+   },
+   "tela": {
+    "texto": "Quem espera o momento certo perde o tempo certo",
+    "destaque": [
+     "perde"
+    ]
+   }
+  },
+  {
+   "cena": "fim",
+   "entrada": "flash",
+   "t0": 9.917,
+   "t1": 13.917,
+   "fala": {
+    "t0": 10.417,
+    "t1": 12.465,
+    "texto": "Não perca mais tempo. Em breve."
+   },
+   "tela": {
+    "selo": "EM BREVE",
+    "texto": "Não Perca\nMais Tempo",
+    "destaque": "Mais Tempo",
+    "sub": "curso de investimentos + mentoria",
+    "tamanho": 160
+   }
+  }
+ ],
+ "total": 13.917
+}

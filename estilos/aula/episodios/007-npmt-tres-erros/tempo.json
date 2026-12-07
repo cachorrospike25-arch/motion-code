@@ -1,0 +1,79 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "titulo",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 3.561,
+   "fala": {
+    "t0": 0.3,
+    "t1": 2.861,
+    "texto": "Três erros que fazem você perder anos."
+   },
+   "tela": {
+    "selo": "PARE DE ERRAR",
+    "texto": "3 erros que custam anos",
+    "destaque": "custam anos"
+   }
+  },
+  {
+   "cena": "lista",
+   "entrada": null,
+   "t0": 3.561,
+   "t1": 9.561,
+   "fala": {
+    "t0": 3.861,
+    "t1": 8.827,
+    "texto": "Deixar tudo na poupança. Esperar o momento certo. E seguir dica de grupo de WhatsApp."
+   },
+   "tela": {
+    "titulo": "Pare de",
+    "itens": [
+     "Deixar tudo na poupança",
+     "Esperar o momento certo",
+     "Seguir dica de grupo"
+    ],
+    "em": 0.4,
+    "passo": 1.7
+   }
+  },
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 9.561,
+   "t1": 13.061,
+   "fala": {
+    "t0": 9.861,
+    "t1": 12.134,
+    "texto": "Investir bem não é sorte. É método."
+   },
+   "tela": {
+    "texto": "Investir bem não é sorte. É método.",
+    "destaque": [
+     "método"
+    ]
+   }
+  },
+  {
+   "cena": "fim",
+   "entrada": "flash",
+   "t0": 13.061,
+   "t1": 17.061,
+   "fala": {
+    "t0": 13.461,
+    "t1": 16.261,
+    "texto": "Não perca mais tempo. O curso chega em breve."
+   },
+   "tela": {
+    "selo": "EM BREVE",
+    "texto": "Não Perca\nMais Tempo",
+    "destaque": "Mais Tempo",
+    "sub": "curso + mentoria · link na bio",
+    "tamanho": 160
+   }
+  }
+ ],
+ "total": 17.061
+}

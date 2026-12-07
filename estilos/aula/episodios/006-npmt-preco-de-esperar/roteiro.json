@@ -1,0 +1,93 @@
+{
+ "titulo": "Não Perca Mais Tempo · teaser 4 (o preço de esperar)",
+ "estilo": "aula",
+ "formato": "9:16",
+ "fps": 30,
+ "voz": "narrador",
+ "tema": "coming soon do curso Não Perca Mais Tempo: simulação de quanto custa começar dez anos depois (200 reais por mês até os 60, 0,8% ao mês)",
+ "atos": [
+  {
+   "cena": "titulo",
+   "dura": 3.5,
+   "narracao": {
+    "texto": "Duas pessoas guardam duzentos reais por mês, até os sessenta anos.",
+    "direcao": "calmo e intrigado, como quem arma uma comparação, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.4
+   },
+   "tela": {
+    "selo": "SIMULAÇÃO",
+    "texto": "R$ 200\npor mês",
+    "destaque": "R$ 200",
+    "sub": "duas pessoas · até os 60 anos"
+   }
+  },
+  {
+   "cena": "numero",
+   "dura": 4,
+   "narracao": {
+    "texto": "Quem começou aos trinta e cinco chega com duzentos e quarenta e oito mil.",
+    "direcao": "neutro, informativo, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.3
+   },
+   "tela": {
+    "prefixo": "R$ ",
+    "valor": 248,
+    "sufixo": " mil",
+    "conta": 3,
+    "rotulo": "começando aos 35",
+    "nota": "simulação: 0,8% ao mês · não é promessa de retorno"
+   }
+  },
+  {
+   "cena": "numero",
+   "dura": 4.5,
+   "narracao": {
+    "texto": "Quem começou aos vinte e cinco... chega com seiscentos e oitenta e cinco mil.",
+    "direcao": "vai crescendo, pausa antes do valor, impressionado no fim, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.3
+   },
+   "tela": {
+    "prefixo": "R$ ",
+    "de": 248,
+    "valor": 685,
+    "sufixo": " mil",
+    "conta": 3.6,
+    "rotulo": "começando aos 25",
+    "nota": "simulação: 0,8% ao mês · não é promessa de retorno"
+   }
+  },
+  {
+   "cena": "frase",
+   "dura": 3.5,
+   "narracao": {
+    "texto": "Dez anos de diferença. Quase três vezes mais dinheiro.",
+    "direcao": "sério e firme, pausa entre as duas frases, ênfase em três vezes, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.3
+   },
+   "tela": {
+    "texto": "Dez anos de diferença. Quase três vezes mais.",
+    "destaque": [
+     "três",
+     "vezes"
+    ]
+   }
+  },
+  {
+   "cena": "fim",
+   "dura": 4,
+   "entrada": "flash",
+   "narracao": {
+    "texto": "O tempo é o que mais rende. Não perca mais tempo.",
+    "direcao": "forte e confiante, como trailer de cinema, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.4
+   },
+   "tela": {
+    "selo": "EM BREVE",
+    "texto": "Não Perca\nMais Tempo",
+    "destaque": "Mais Tempo",
+    "sub": "curso de investimentos + mentoria",
+    "tamanho": 160
+   }
+  }
+ ]
+}

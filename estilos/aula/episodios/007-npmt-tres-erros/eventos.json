@@ -1,0 +1,46 @@
+[
+ {
+  "t": 0.3,
+  "tipo": "subida"
+ },
+ {
+  "t": 0.9,
+  "tipo": "estalo"
+ },
+ {
+  "t": 3.561,
+  "tipo": "chicote"
+ },
+ {
+  "t": 4.361,
+  "tipo": "tique"
+ },
+ {
+  "t": 6.061,
+  "tipo": "tique"
+ },
+ {
+  "t": 7.761,
+  "tipo": "tique"
+ },
+ {
+  "t": 9.561,
+  "tipo": "chicote"
+ },
+ {
+  "t": 11.658255813953488,
+  "tipo": "estalo"
+ },
+ {
+  "t": 13.061,
+  "tipo": "chicote"
+ },
+ {
+  "t": 13.361,
+  "tipo": "subida"
+ },
+ {
+  "t": 13.961,
+  "tipo": "estalo"
+ }
+]

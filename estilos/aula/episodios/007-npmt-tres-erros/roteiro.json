@@ -1,0 +1,75 @@
+{
+ "titulo": "Não Perca Mais Tempo · teaser 5 (três erros)",
+ "estilo": "aula",
+ "formato": "9:16",
+ "fps": 30,
+ "voz": "narrador",
+ "tema": "coming soon do curso Não Perca Mais Tempo: três erros que fazem a pessoa perder anos",
+ "atos": [
+  {
+   "cena": "titulo",
+   "dura": 3,
+   "narracao": {
+    "texto": "Três erros que fazem você perder anos.",
+    "direcao": "direto e provocador, ênfase em anos, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.3
+   },
+   "tela": {
+    "selo": "PARE DE ERRAR",
+    "texto": "3 erros que custam anos",
+    "destaque": "custam anos"
+   }
+  },
+  {
+   "cena": "lista",
+   "dura": 6,
+   "narracao": {
+    "texto": "Deixar tudo na poupança. Esperar o momento certo. E seguir dica de grupo de WhatsApp.",
+    "direcao": "contando nos dedos, pausa entre os itens, ironia leve no último, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.3
+   },
+   "tela": {
+    "titulo": "Pare de",
+    "itens": [
+     "Deixar tudo na poupança",
+     "Esperar o momento certo",
+     "Seguir dica de grupo"
+    ],
+    "em": 0.4,
+    "passo": 1.7
+   }
+  },
+  {
+   "cena": "frase",
+   "dura": 3.5,
+   "narracao": {
+    "texto": "Investir bem não é sorte. É método.",
+    "direcao": "calmo e seguro, pausa antes de é método, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.3
+   },
+   "tela": {
+    "texto": "Investir bem não é sorte. É método.",
+    "destaque": [
+     "método"
+    ]
+   }
+  },
+  {
+   "cena": "fim",
+   "dura": 4,
+   "entrada": "flash",
+   "narracao": {
+    "texto": "Não perca mais tempo. O curso chega em breve.",
+    "direcao": "forte e animado, como trailer de cinema, sorriso no fim, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.4
+   },
+   "tela": {
+    "selo": "EM BREVE",
+    "texto": "Não Perca\nMais Tempo",
+    "destaque": "Mais Tempo",
+    "sub": "curso + mentoria · link na bio",
+    "tamanho": 160
+   }
+  }
+ ]
+}

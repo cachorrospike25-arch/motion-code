@@ -29,7 +29,7 @@ function quebrar(texto, larg, px, peso) {
   }
   return linhas;
 }
-const limpa = (p) => p.toLowerCase().replace(/[^\p{L}\p{N}.]/gu, "");
+const limpa = (p) => p.toLowerCase().replace(/[^\p{L}\p{N}.]/gu, "").replace(/\.+$/, ""); // ponto no fim não conta ("método." = "método"); no meio fica ("2.0")
 
 // ---------- cenas: cada uma recebe (tela, u = tempo no ato, fim, ato) e desenha no palco lógico (PW x PH, centro CX, CY) ----------
 const CENAS = {
@@ -186,9 +186,18 @@ const CENAS = {
   numero(d, u) { // conta de "de" (padrão 0) até "valor": para cima ou, com de > valor, regressiva
     const k = seg(u, 0.2, d.conta ?? 1.2), de = d.de ?? 0, v = Math.round(de + (d.valor - de) * k), s = salto((u - 0.1) / 0.5);
     ctx.save(); ctx.translate(CX, CY - 40); ctx.scale(s, s); ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = fonte(d.tamanho || 340, 800); ctx.fillStyle = COR.acento; ctx.fillText(String(v), 0, 0); ctx.restore();
+    // "prefixo" e "sufixo" (ex.: "R$ " e " mil") ficam menores e brancos; o conjunto encolhe para caber na largura
+    let px = d.tamanho || 340; const pre = d.prefixo || "", suf = d.sufixo || "";
+    const larg = (q) => { ctx.font = fonte(q, 800); const n = ctx.measureText(String(d.valor)).width; ctx.font = fonte(q * 0.42, 800); return n + ctx.measureText(pre).width + ctx.measureText(suf).width; };
+    while (px > 120 && larg(px) > PW - 120) px -= 8;
+    ctx.font = fonte(px, 800); const wn = ctx.measureText(String(v)).width; ctx.font = fonte(px * 0.42, 800);
+    const wp = ctx.measureText(pre).width, ws = ctx.measureText(suf).width, x0 = -(wp + wn + ws) / 2;
+    ctx.textAlign = "left"; ctx.fillStyle = COR.texto; ctx.fillText(pre, x0, px * 0.06); ctx.fillText(suf, x0 + wp + wn, px * 0.06);
+    ctx.font = fonte(px, 800); ctx.fillStyle = COR.acento; ctx.fillText(String(v), x0 + wp, 0); ctx.restore();
     ctx.globalAlpha = seg(u, 0.8, 1.2); ctx.font = fonte(60, 700); ctx.fillStyle = COR.texto; ctx.textAlign = "center";
-    quebrar(d.rotulo || "", PW - 160, 60, 700).forEach((l, j) => ctx.fillText(l.join(" "), CX, CY + 220 + j * 76)); ctx.globalAlpha = 1;
+    const ls = quebrar(d.rotulo || "", PW - 160, 60, 700); ls.forEach((l, j) => ctx.fillText(l.join(" "), CX, CY + 220 + j * 76));
+    if (d.nota) { ctx.font = fonte(VERT ? 34 : 30, 500); ctx.fillStyle = COR.apagado; ctx.fillText(d.nota, CX, CY + 220 + ls.length * 76 + 20); }
+    ctx.globalAlpha = 1;
   },
 
   relogio(d, u, fim) { // relógio que corre: ponteiro dos segundos em tique ("ritmo" tiques por segundo), arco laranja do tempo gasto

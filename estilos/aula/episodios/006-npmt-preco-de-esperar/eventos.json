@@ -1,0 +1,50 @@
+[
+ {
+  "t": 0.3,
+  "tipo": "subida"
+ },
+ {
+  "t": 0.9,
+  "tipo": "estalo"
+ },
+ {
+  "t": 5.111,
+  "tipo": "chicote"
+ },
+ {
+  "t": 5.311,
+  "tipo": "subida"
+ },
+ {
+  "t": 10.21,
+  "tipo": "chicote"
+ },
+ {
+  "t": 10.41,
+  "tipo": "subida"
+ },
+ {
+  "t": 15.558,
+  "tipo": "chicote"
+ },
+ {
+  "t": 17.66425,
+  "tipo": "estalo"
+ },
+ {
+  "t": 17.983,
+  "tipo": "estalo"
+ },
+ {
+  "t": 19.958,
+  "tipo": "chicote"
+ },
+ {
+  "t": 20.258,
+  "tipo": "subida"
+ },
+ {
+  "t": 20.857999999999997,
+  "tipo": "estalo"
+ }
+]

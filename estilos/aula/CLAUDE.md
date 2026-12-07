@@ -16,7 +16,7 @@ Um tema e a voz. Ex.: "uma abertura de aula de 20 segundos sobre as novidades do
 | `frase` | `texto` (o que aparece, curto), `destaque` (lista de palavras com marca-texto; entram no instante em que são faladas) |
 | `janela` | `titulo`, `lateral` (itens; recuo de dois espaços = subitem), `ativo`, `chat` (mensagens alternadas, a primeira é da pessoa), `cartoes` (`titulo`, `texto`, `barra` 0 a 1, `em`), `foco` (`lateral`, `chat` ou `cartoes`) e `focoEm` |
 | `lista` | `titulo`, `itens`, `em`, `passo` (segundos entre itens) |
-| `numero` | `valor`, `rotulo`, `de` (início da contagem, padrão 0; maior que `valor` faz contagem regressiva), `conta` (segundo em que termina de contar, padrão 1,2) |
+| `numero` | `valor`, `rotulo`, `de` (início da contagem, padrão 0; maior que `valor` faz contagem regressiva), `conta` (segundo em que termina de contar, padrão 1,2), `prefixo`/`sufixo` (ex.: `"R$ "` e `" mil"`, menores e brancos; tudo encolhe para caber), `nota` (linha pequena e apagada embaixo, para aviso de simulação) |
 | `relogio` | relógio com ponteiro em tique e arco laranja do tempo gasto: `texto` e `destaque` (palavras em laranja) embaixo, `textoEm`, `ritmo` (tiques por segundo, padrão 2, cada um com som) |
 | `fim` | como `titulo`, um pouco menor |
 
@@ -44,3 +44,5 @@ Quando o Fish não responde (sem chave, token recusado), `VOZ_LOCAL=pm_alex KOKO
 | `003-npmt-o-que-vem` | teaser 2 (o que vem aí: lista do curso), 9:16, 15,9 s; voz de rascunho Kokoro | idem |
 | `004-npmt-agora-ou-nunca` | teaser 3 (agora ou nunca: contagem 365 → 1), 9:16, 17,0 s; voz de rascunho Kokoro; **postado no Reels** do @fora_do_roteiroai (06/12/2026) | idem |
 | `005-npmt-vsl` | vídeo de vendas (VSL) do curso Não Perca Mais Tempo, 16:9, 67,5 s, sem apresentador; voz de rascunho Kokoro (07/12/2026); está no topo da página de vendas (artefato) | refazer a voz com o Fish antes de vender |
+| `006-npmt-preco-de-esperar` | teaser 4 (o preço de esperar: simulação R$ 200/mês até os 60, começando aos 35 = R$ 248 mil, aos 25 = R$ 685 mil, a 0,8% ao mês, com aviso na tela), 9:16, 24,0 s; voz de rascunho Kokoro (07/12/2026) | o Macks ver; refazer a voz com o Fish antes de postar, se der |
+| `007-npmt-tres-erros` | teaser 5 (três erros: poupança, esperar o momento certo, dica de grupo), 9:16, 17,1 s; voz de rascunho Kokoro (07/12/2026) | idem |

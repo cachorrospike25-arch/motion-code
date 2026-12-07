@@ -1,0 +1,99 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "titulo",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 5.111,
+   "fala": {
+    "t0": 0.4,
+    "t1": 4.411,
+    "texto": "Duas pessoas guardam duzentos reais por mês, até os sessenta anos."
+   },
+   "tela": {
+    "selo": "SIMULAÇÃO",
+    "texto": "R$ 200\npor mês",
+    "destaque": "R$ 200",
+    "sub": "duas pessoas · até os 60 anos"
+   }
+  },
+  {
+   "cena": "numero",
+   "entrada": null,
+   "t0": 5.111,
+   "t1": 10.21,
+   "fala": {
+    "t0": 5.411,
+    "t1": 9.51,
+    "texto": "Quem começou aos trinta e cinco chega com duzentos e quarenta e oito mil."
+   },
+   "tela": {
+    "prefixo": "R$ ",
+    "valor": 248,
+    "sufixo": " mil",
+    "conta": 3,
+    "rotulo": "começando aos 35",
+    "nota": "simulação: 0,8% ao mês · não é promessa de retorno"
+   }
+  },
+  {
+   "cena": "numero",
+   "entrada": null,
+   "t0": 10.21,
+   "t1": 15.558,
+   "fala": {
+    "t0": 10.51,
+    "t1": 14.858,
+    "texto": "Quem começou aos vinte e cinco... chega com seiscentos e oitenta e cinco mil."
+   },
+   "tela": {
+    "prefixo": "R$ ",
+    "de": 248,
+    "valor": 685,
+    "sufixo": " mil",
+    "conta": 3.6,
+    "rotulo": "começando aos 25",
+    "nota": "simulação: 0,8% ao mês · não é promessa de retorno"
+   }
+  },
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 15.558,
+   "t1": 19.958,
+   "fala": {
+    "t0": 15.858,
+    "t1": 19.258,
+    "texto": "Dez anos de diferença. Quase três vezes mais dinheiro."
+   },
+   "tela": {
+    "texto": "Dez anos de diferença. Quase três vezes mais.",
+    "destaque": [
+     "três",
+     "vezes"
+    ]
+   }
+  },
+  {
+   "cena": "fim",
+   "entrada": "flash",
+   "t0": 19.958,
+   "t1": 23.985,
+   "fala": {
+    "t0": 20.358,
+    "t1": 23.285,
+    "texto": "O tempo é o que mais rende. Não perca mais tempo."
+   },
+   "tela": {
+    "selo": "EM BREVE",
+    "texto": "Não Perca\nMais Tempo",
+    "destaque": "Mais Tempo",
+    "sub": "curso de investimentos + mentoria",
+    "tamanho": 160
+   }
+  }
+ ],
+ "total": 23.985
+}

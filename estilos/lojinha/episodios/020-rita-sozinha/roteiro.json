@@ -1,0 +1,387 @@
+{
+ "titulo": "A Rita sozinha",
+ "cena": {
+  "tipo": "feira",
+  "selo": "VOCÊ DECIDE",
+  "sabor": "NINHO COM UVA",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "CAIXA",
+    "valor": "R$ 282"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "BRIGADEIROS",
+    "valor": "40"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "PREÇO",
+    "valor": "R$ 5"
+   },
+   {
+    "icone": "estrela",
+    "rotulo": "COMENTÁRIOS",
+    "valor": "+0"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "rita",
+    "x": 650,
+    "y": 1590,
+    "s": 1.4,
+    "v": {
+     "pele": "#c98a5a",
+     "cor": "#ff5fa0",
+     "cabelo": "coque"
+    }
+   },
+   {
+    "id": "antonio",
+    "x": 905,
+    "y": 1620,
+    "s": 1.2,
+    "v": {
+     "cor": "#e0a032",
+     "cabelo": "bone",
+     "bone": "#8d5524",
+     "pele": "#e0b08a",
+     "barba": true
+    }
+   },
+   {
+    "id": "prof",
+    "x": 900,
+    "y": 1620,
+    "s": 1.15,
+    "v": {
+     "cor": "#3b8be0",
+     "cabelo": "coque",
+     "pele": "#f1c49a"
+    },
+    "de": "dir"
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Sábado de novo. E vocês votaram: a Rita fica sozinha!",
+   "voz": "Sábado de novo. E vocês votaram: a Rita fica sozinha!",
+   "destaque": [
+    "votaram:",
+    "sozinha!"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "RITA SOZINHA",
+     "dura": 2.2,
+     "y": 760,
+     "cor": "#2fae5c"
+    },
+    {
+     "em": 1.8,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "feliz"
+    },
+    {
+     "em": 1.8,
+     "tipo": "acena",
+     "quem": "rita",
+     "dura": 1.4
+    }
+   ]
+  },
+  {
+   "texto": "O Seu Antônio levou o pão pra outra barraca.",
+   "destaque": [
+    "Antônio",
+    "outra",
+    "barraca."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "balao",
+     "quem": "antonio",
+     "texto": "Boa sorte, Rita!",
+     "dura": 1.6,
+     "y": 1100
+    },
+    {
+     "em": 1.9,
+     "tipo": "sai",
+     "quem": "antonio"
+    }
+   ]
+  },
+  {
+   "texto": "Com a barraca inteira, ela vendeu 40 brigadeiros.",
+   "voz": "Com a barraca inteira, ela vendeu quarenta brigadeiros.",
+   "destaque": [
+    "inteira,",
+    "40"
+   ],
+   "pausa": 0.1,
+   "eventos": [
+    {
+     "em": 2.0,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "0"
+    },
+    {
+     "em": 0.6,
+     "tipo": "balao",
+     "quem": "rita",
+     "texto": "Acabou tudo!",
+     "dura": 1.8,
+     "y": 1060
+    }
+   ]
+  },
+  {
+   "texto": "Pagou os R$ 100 do aluguel e lucrou R$ 100.",
+   "voz": "Pagou os cem reais do aluguel e lucrou cem reais.",
+   "destaque": [
+    "aluguel",
+    "lucrou",
+    "R$",
+    "100."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 2.0,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 382"
+    }
+   ]
+  },
+  {
+   "texto": "Mas o maior presente veio dos comentários.",
+   "destaque": [
+    "presente",
+    "comentários."
+   ],
+   "pausa": 0.2,
+   "eventos": []
+  },
+  {
+   "texto": "Foram 222. Só a @bravinha_bloxx mandou 220!",
+   "voz": "Foram duzentos e vinte e dois. Só a Bravinha mandou duzentos e vinte!",
+   "destaque": [
+    "222.",
+    "@bravinha_bloxx",
+    "220!"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "hud",
+     "i": 3,
+     "valor": "+222"
+    },
+    {
+     "em": 1.3,
+     "tipo": "comentario",
+     "usuario": "@bravinha_bloxx",
+     "texto": "Ficar sozinha (x220) 💪",
+     "dura": 3.0,
+     "y": 1000
+    },
+    {
+     "em": 1.8,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "choque"
+    }
+   ]
+  },
+  {
+   "texto": "Cada um vale R$ 5: mais R$ 1.110 no caixa!",
+   "voz": "Cada um vale cinco reais: mais mil cento e dez reais no caixa!",
+   "destaque": [
+    "R$",
+    "5:",
+    "1.110"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 1.4,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 1.492"
+    },
+    {
+     "em": 1.6,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "feliz"
+    },
+    {
+     "em": 1.6,
+     "tipo": "acena",
+     "quem": "rita",
+     "dura": 1.6
+    }
+   ]
+  },
+  {
+   "texto": "A meta pulou pra R$ 1.492 de R$ 2.000.",
+   "voz": "A meta pulou pra mil quatrocentos e noventa e dois reais, de dois mil.",
+   "destaque": [
+    "meta",
+    "pulou",
+    "1.492"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "meta",
+     "rotulo": "META DA RITA",
+     "total": 2000,
+     "atual": 282
+    },
+    {
+     "em": 0.9,
+     "tipo": "meta",
+     "rotulo": "META DA RITA",
+     "total": 2000,
+     "atual": 1492
+    }
+   ]
+  },
+  {
+   "texto": "Aí chega uma professora: quer 200 brigadeiros pra festa da escola.",
+   "voz": "Aí chega uma professora: quer duzentos brigadeiros pra festa da escola.",
+   "destaque": [
+    "professora:",
+    "200",
+    "escola."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "entra",
+     "quem": "prof"
+    },
+    {
+     "em": 1.6,
+     "tipo": "balao",
+     "quem": "prof",
+     "texto": "Faz 200 pra mim?",
+     "dura": 2.0,
+     "y": 1100
+    },
+    {
+     "em": 2.0,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "neutro"
+    }
+   ]
+  },
+  {
+   "texto": "Paga R$ 600, mas a entrega é sábado de manhã, na hora da feira.",
+   "voz": "Paga seiscentos reais, mas a entrega é sábado de manhã, na hora da feira.",
+   "destaque": [
+    "R$",
+    "600,",
+    "sábado",
+    "feira."
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "ENCOMENDA: R$ 600",
+     "dura": 2.2,
+     "y": 760,
+     "cor": "#e8363a"
+    },
+    {
+     "em": 3.0,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "cansado"
+    }
+   ]
+  },
+  {
+   "texto": "Aceitar a encomenda, ou ficar na feira?",
+   "destaque": [
+    "encomenda,",
+    "feira?"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "painel",
+     "titulo": "O QUE A RITA FAZ?",
+     "opcoes": [
+      "ACEITAR A ENCOMENDA",
+      "FICAR NA FEIRA"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, e segue o perfil pra ajudar a Rita!",
+   "voz": "Comenta um ou dois, e segue o perfil pra ajudar a Rita!",
+   "destaque": [
+    "1",
+    "2,",
+    "perfil",
+    "Rita!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "FALTAM R$ 508",
+     "linha": "VOTA, COMENTA E SEGUE"
+    }
+   ]
+  },
+  {
+   "texto": "E quer um vídeo assim pro seu negócio? Pronto em 48 horas, sem você gravar. Teste de 15 segundos grátis. Link na bio.",
+   "voz": "E quer um vídeo assim pro seu negócio? Pronto em quarenta e oito horas, sem você gravar. Teste de quinze segundos grátis. Link na bio.",
+   "destaque": [
+    "vídeo",
+    "negócio?",
+    "48",
+    "grátis."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "produto",
+     "titulo": "QUER UM VÍDEO ASSIM?",
+     "itens": [
+      "PRONTO EM 48 H",
+      "SEM VOCÊ GRAVAR",
+      "TESTE DE 15 S GRÁTIS"
+     ],
+     "linha": "LINK NA BIO"
+    }
+   ]
+  }
+ ]
+}

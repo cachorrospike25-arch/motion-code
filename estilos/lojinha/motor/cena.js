@@ -246,7 +246,9 @@ function cenaFeira(c, t, meio) {
   for (let k = 0; k < 14; k++) { const x = 40 + k * 76, y = 470 + 95 * (1 - Math.pow((x - 540) / 540, 2)) + Math.sin(t * 3 + k) * 2; g.beginPath(); g.moveTo(x - 22, y - 4); g.lineTo(x + 22, y - 4); g.lineTo(x, y + 38); g.closePath(); forma(["#e8506e", "#f6c22d", "#3b8be0", "#3fb560"][k % 4], 3); }
   // barracas do fundo
   barraca(-40, 760, 330, "#3fb560", null, ["#e3343f", "#ffb020", "#7cc142"]);
-  barraca(720, 760, 380, "#e8a23a", "PÃES DO ANTÔNIO", ["#d9934a", "#c27a3a", "#f0c27a"]);
+  // o Antônio foi embora (evento "sai" dele): a barraca vizinha vira "ALUGA-SE" (ou cena.vizinhaDepois)
+  const saiAnt = ((L && L.eventos) || []).find(e => e.tipo === "sai" && e.quem === "antonio"), foiAnt = saiAnt && t > saiAnt.t + 0.8;
+  barraca(720, 760, 380, "#e8a23a", foiAnt ? ((L.cena && L.cena.vizinhaDepois) || "ALUGA-SE") : "PÃES DO ANTÔNIO", foiAnt ? ["#d9a066"] : ["#d9934a", "#c27a3a", "#f0c27a"]);
   // chão de paralelepípedo
   g.fillStyle = "#b9b0a2"; g.fillRect(0, 1180, W, H - 1180); g.fillStyle = INK; g.fillRect(0, 1176, W, 6);
   let yy = 1188, hh = 26, lin = 0; while (yy < H) { for (let x = -((lin % 2) * hh); x < W; x += hh * 1.6) { rr(x + 3, yy + 3, hh * 1.6 - 6, hh - 6, 6); g.fillStyle = (Math.floor(x / 37) + lin) % 3 ? "#c9c0b0" : "#ada392"; g.fill(); } yy += hh; hh *= 1.12; lin++; }

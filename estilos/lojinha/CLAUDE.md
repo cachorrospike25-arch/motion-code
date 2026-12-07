@@ -23,6 +23,7 @@ Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; vo
 | `015-influenciadora` (parceria de influencer de 80 mil: R$ 500 em produtos e estoque curto; aceitar ou recusar; termina com cartão do produto) | postado (05/12/2026) |
 | `016-demo-acai`, `017-demo-mercado` (demonstrações do serviço para donos de negócio; o 018 restaurante foi interrompido) | renderizados; o Macks preferiu anúncio em foto (`anuncios/`, 06/12/2026) |
 | `019-panetones-entregues` (continuação do 014: venceu ALUGAR 3 a 1; 300 entregues, lucro R$ 4.300, a empresa quer 600; sócio no forno de R$ 6.000 ou continuar alugando) | postado (06/12/2026, instagram.com/reel/DgnkmyKx4fY) |
+| `020-rita-sozinha` (continuação do 010: venceu FICAR SOZINHA 2 a 0; o Antônio sai e a barraca vizinha vira ALUGA-SE; vendeu 40, lucro R$ 100; 222 comentários no 010 (220 da @bravinha_bloxx) x R$ 5 = R$ 1.110; meta R$ 1.492/2.000; encomenda de 200 brigadeiros por R$ 600 no sábado ou ficar na feira) | renderizado, aguardando aprovação (07/12/2026) |
 
 ## Curso de negócios (pré-lançamento, 06/12/2026)
 

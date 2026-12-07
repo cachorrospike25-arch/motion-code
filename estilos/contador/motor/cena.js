@@ -218,8 +218,10 @@ function onibus(t) {
   const emb = (c, j) => clamp((t - (T("onibus") + 1.9 + 0.35 * j + 0.6)) / 0.3);
   for (let i = 0; i < 5; i++) {
     const wx = x0 + 280 + i * 120; caixa(wx, y0 + 86, 100, 130, 12, grad(y0 + 86, y0 + 216, "#cdeeff", "#8cc9ec"), 5);
-    const pas = [["#ffcf3f", "52"], ["#7bd389", "340"], ["#e8506e", "1,2K"], ["#9b7bff", "780"], ["#3ecfb2", "3K"]][i];
-    g.save(); rr(wx, y0 + 86, 100, 130, 12); g.clip(); pessoaJanela(wx + 50, y0 + 176, pas[0], pas[1], t, i < 3 ? emb(0, i) : 1); g.restore();
+    let pas = [["#ffcf3f", "52"], ["#7bd389", "340"], ["#e8506e", "1,2K"], ["#9b7bff", "780"], ["#3ecfb2", "3K"]][i], vis = i < 3 ? emb(0, i) : 1;
+    const emT = ev("embarca").find(e => (e.quem || "tito") === "tito");
+    if (emT && i === 0) { pas = ["#ff7a3d", titoNum(t)]; vis = clamp((t - emT.t - 0.85) / 0.3); }
+    g.save(); rr(wx, y0 + 86, 100, 130, 12); g.clip(); pessoaJanela(wx + 50, y0 + 176, pas[0], pas[1], t, vis); g.restore();
   }
   // porta da frente (duas folhas)
   const pa = portaAberta(t), px = x0 + 110; caixa(px, y0 + 86, 130, 290, 8, "#1d6b46", 5);
@@ -480,17 +482,27 @@ function liaDesenha(c, t, cont) {
   const p = { x, y: 1560, s: 1.1, v: l.v, anda: andando ? 1 : 0, vira: -1, fase: t * 10, expr: exprDe("lia", t, "neutro"), olha: -0.9, acena: acenando("lia", t) };
   pessoa(p, t); cont.push([x, 1560 - 370 * 1.1, l.num, { esc: 1 }]);
 }
+// número do Tito no instante t (cena.tito.num + eventos tito_num já passados)
+function titoNum(t) { let n = String((L.cena.tito || {}).num || "1"); ev("tito_num").forEach(e => { if (t >= e.t + 0.5) n = String(e.para); }); return n; }
 function titoCor(c, t, cont) {
   const ti = c.tito, te = ev("entra").find(e => e.quem === "tito") || (ti.fixo ? { t: 0 } : null); if (!te || t < te.t) return;
   const a = clamp((t - te.t) / 1.6), x = ti.fixo ? ti.x : mix(ti.de || 1250, ti.x, easeOut(a));
   const p = { x, y: 1550, s: 1.05, v: ti.v, anda: !ti.fixo && a < 0.95 ? 1 : 0, vira: -1, fase: t * 10, expr: exprDe("tito", t, "feliz"), olha: t > T("farol") ? -0.9 : -0.6, acena: acenando("tito", t) };
   // o número do Tito é o número real de seguidores do perfil: evento "tito_num" {de, para} rola o contador
-  let num = String(ti.num || "1"), op = { esc: 1 };
+  let num = titoNum(t), op = { esc: 1 };
   ev("tito_num").forEach(e => {
     const k = (t - e.t) / 0.5;
     if (k >= 1) { num = String(e.para); const f = clamp(1 - (t - e.t - 0.5) / 1.2); if (f > 0) op = { esc: 1 + 0.18 * f, flash: f }; }
     else if (k >= 0) { op = { esc: 1 + 0.18 * easeOut(k), flash: 1, rolar: { de: String(e.de || num), para: String(e.para), k } }; num = String(e.para); }
   });
+  // embarca: o Tito anda até a porta do ônibus e some lá dentro (reaparece na janela, em onibus())
+  const em = ev("embarca").find(e => (e.quem || "tito") === "tito");
+  if (em && t > em.t) {
+    const a = clamp((t - em.t) / 0.9); if (a >= 1) return;
+    const dx = onibusX(t) - 450 + 175, xe = mix(x, dx, easeIO(a)), ye = mix(1550, 1290, easeIO(a)), se = mix(1.05, 0.8, easeIO(a)), al = 1 - clamp((a - 0.6) / 0.4);
+    g.save(); g.globalAlpha = al; pessoa({ ...p, x: xe, y: ye, s: se, anda: 1, vira: -1, fase: t * 12, acena: false }, t); g.restore();
+    cont.push([xe, ye - 370 * se, num, { esc: se / 1.05 * al }]); return;
+  }
   pessoa(p, t); cont.push([x, 1550 - 370 * 1.05, num, op]);
 }
 

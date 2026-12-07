@@ -1,0 +1,313 @@
+{
+ "titulo": "O ônibus",
+ "cena": {
+  "beto": {
+   "x": 300,
+   "cor": true,
+   "num": "1",
+   "v": {
+    "pele": "#c98a5e",
+    "cor": "#4fb6e8",
+    "calca": "#2f3550",
+    "cabelo": "careca"
+   }
+  },
+  "lia": {
+   "x": 520,
+   "fixo": true,
+   "num": "1,2K",
+   "v": {
+    "pele": "#f2c29b",
+    "cor": "#ff6fae",
+    "calca": "#2f3a6b",
+    "cabelo": "longo",
+    "cabCor": "#7a3b1e"
+   }
+  },
+  "tito": {
+   "x": 800,
+   "cor": true,
+   "fixo": true,
+   "num": "190",
+   "v": {
+    "pele": "#e9b48c",
+    "cor": "#ff7a3d",
+    "calca": "#3b4a8f",
+    "cabelo": "topete",
+    "cabCor": "#4a2c1a"
+   }
+  },
+  "multidao": {
+   "n": 14
+  },
+  "passantes": []
+ },
+ "falas": [
+  {
+   "texto": "Quinta manhã na cidade do Apagador.",
+   "destaque": [
+    "Quinta",
+    "manhã"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "numeros",
+     "em": 0
+    },
+    {
+     "tipo": "camera",
+     "x": 540,
+     "y": 1100,
+     "z": 1.12,
+     "em": 0,
+     "dura": 0.01
+    },
+    {
+     "tipo": "multidao",
+     "em": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "O Tito dormiu com 190 seguidores...",
+   "voz": "O Tito dormiu com cento e noventa seguidores...",
+   "destaque": [
+    "190"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "tipo": "camera",
+     "x": 700,
+     "y": 1180,
+     "z": 1.25,
+     "em": 0.2,
+     "dura": 1.2
+    }
+   ]
+  },
+  {
+   "texto": "e acordou com 192!",
+   "voz": "e acordou com cento e noventa e dois!",
+   "destaque": [
+    "192!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "tipo": "notifica",
+     "nome": "2 pessoas",
+     "texto": "começaram a seguir",
+     "mais": "+2",
+     "em": 0.6,
+     "dura": 2.6
+    },
+    {
+     "tipo": "tito_num",
+     "de": "190",
+     "para": "192",
+     "em": 0.6
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "feliz",
+     "em": 0.9
+    }
+   ]
+  },
+  {
+   "texto": "E a Naara, que é dentista, pediu pra morar na cidade.",
+   "destaque": [
+    "Naara,",
+    "dentista,",
+    "cidade."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "camera",
+     "x": 540,
+     "y": 1090,
+     "z": 1.0,
+     "em": 0.1,
+     "dura": 1.2
+    },
+    {
+     "tipo": "notifica",
+     "nome": "Naara",
+     "texto": "dentista: bota eu!",
+     "mais": "+1",
+     "em": 0.4,
+     "dura": 2.6
+    }
+   ]
+  },
+  {
+   "texto": "Aí o ônibus parou no ponto.",
+   "destaque": [
+    "ônibus",
+    "ponto."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "tipo": "onibus",
+     "em": 0.1
+    }
+   ]
+  },
+  {
+   "texto": "Aquele que só leva quem tem mais de 50.",
+   "voz": "Aquele que só leva quem tem mais de cinquenta.",
+   "destaque": [
+    "só",
+    "50."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "placa",
+     "alvo": "ponto",
+     "em": 0.4
+    }
+   ]
+  },
+  {
+   "texto": "No primeiro dia, o Tito tinha zero e ficou pra trás.",
+   "destaque": [
+    "zero",
+    "trás."
+   ],
+   "pausa": 0.3,
+   "eventos": []
+  },
+  {
+   "texto": "Hoje ele tem 192.",
+   "voz": "Hoje ele tem cento e noventa e dois.",
+   "destaque": [
+    "192."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "tipo": "acena",
+     "quem": "tito",
+     "em": 0.3,
+     "dura": 1.4
+    }
+   ]
+  },
+  {
+   "texto": "E o Tito subiu no ônibus!",
+   "destaque": [
+    "subiu",
+    "ônibus!"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "embarca",
+     "quem": "tito",
+     "em": 0.1
+    },
+    {
+     "tipo": "porta",
+     "em": 1.4
+    },
+    {
+     "tipo": "acena",
+     "quem": "beto",
+     "em": 0.8,
+     "dura": 1.8
+    },
+    {
+     "tipo": "acena",
+     "quem": "lia",
+     "em": 1.0,
+     "dura": 1.8
+    }
+   ]
+  },
+  {
+   "texto": "Lá da janela, deu tchau pra cidade inteira.",
+   "destaque": [
+    "janela,",
+    "tchau"
+   ],
+   "pausa": 0.3,
+   "eventos": []
+  },
+  {
+   "texto": "Isso foi vocês. Cada pessoa que seguiu.",
+   "destaque": [
+    "vocês.",
+    "seguiu."
+   ],
+   "pausa": 0.3,
+   "eventos": []
+  },
+  {
+   "texto": "Agora faltam só 8 pra 200.",
+   "voz": "Agora faltam só oito pra duzentos.",
+   "destaque": [
+    "8",
+    "200."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "meta",
+     "rotulo": "SEGUIDORES",
+     "atual": 192,
+     "total": 200,
+     "marca": "200",
+     "em": 0.2
+    }
+   ]
+  },
+  {
+   "texto": "Obrigado, gente! Comenta SUBIU e segue o perfil pra gente chegar lá.",
+   "destaque": [
+    "Obrigado,",
+    "SUBIU",
+    "segue",
+    "lá."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "fim",
+     "titulo": "BORA PRA 200!",
+     "linha": "COMENTA SUBIU",
+     "em": 0.2
+    }
+   ]
+  },
+  {
+   "texto": "E quer um vídeo assim pro seu negócio? Pronto em 48 horas, sem você gravar. Teste de 15 segundos grátis. Link na bio.",
+   "voz": "E quer um vídeo assim pro seu negócio? Pronto em quarenta e oito horas, sem você gravar. Teste de quinze segundos grátis. Link na bio.",
+   "destaque": [
+    "vídeo",
+    "negócio?",
+    "48",
+    "grátis."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "tipo": "produto",
+     "titulo": "QUER UM VÍDEO ASSIM?",
+     "itens": [
+      "PRONTO EM 48 H",
+      "SEM VOCÊ GRAVAR",
+      "TESTE DE 15 S GRÁTIS"
+     ],
+     "linha": "LINK NA BIO",
+     "em": 0.2
+    }
+   ]
+  }
+ ]
+}

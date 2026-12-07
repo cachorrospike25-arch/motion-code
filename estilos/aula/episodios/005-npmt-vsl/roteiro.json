@@ -4,7 +4,7 @@
  "formato": "16:9",
  "fps": 30,
  "voz": "narrador",
- "tema": "vídeo de vendas (topo da página) do curso de investimentos e mentoria Não Perca Mais Tempo, sem apresentador",
+ "tema": "vídeo de vendas (topo da página) da jornada de 7 dias Não Perca Mais Tempo, sem apresentador",
  "atos": [
   {
    "cena": "relogio",
@@ -57,15 +57,15 @@
    "cena": "titulo",
    "dura": 4,
    "narracao": {
-    "texto": "Foi pra isso que nasceu o Não Perca Mais Tempo. Um curso de investimentos do zero, com mentoria ao vivo, em oito semanas.",
+    "texto": "Foi pra isso que nasceu o Não Perca Mais Tempo. Uma jornada de sete dias para sair do zero nos investimentos.",
     "direcao": "anúncio animado, sotaque brasileiro, pronúncia do Brasil",
     "em": 0.4
    },
    "tela": {
-    "selo": "CURSO + MENTORIA",
+    "selo": "JORNADA DE 7 DIAS",
     "texto": "Não Perca\nMais Tempo",
     "destaque": "Mais Tempo",
-    "sub": "investimentos do zero, em 8 semanas"
+    "sub": "investimentos do zero, em 7 dias"
    },
    "entrada": "flash"
   },
@@ -73,18 +73,17 @@
    "cena": "lista",
    "dura": 6,
    "narracao": {
-    "texto": "Você começa arrumando a casa e montando a reserva. Depois entende renda fixa, ações e fundos imobiliários, faz a sua primeira compra, e termina com a sua carteira montada.",
+    "texto": "Um vídeo secreto por dia. Você arruma a casa e tira a dívida da frente, entende como o dinheiro rende, faz a sua primeira compra, e no sétimo dia sai com o plano dos próximos dez anos.",
     "direcao": "didático, contando nos dedos, sotaque brasileiro, pronúncia do Brasil",
     "em": 0.4
    },
    "tela": {
-    "titulo": "O caminho em 8 semanas",
+    "titulo": "7 dias, 7 vídeos secretos",
     "itens": [
-     "Arrumar a casa e montar a reserva",
-     "Renda fixa sem pegadinha",
-     "Ações e fundos imobiliários",
-     "A primeira compra na corretora",
-     "A sua carteira montada"
+     "Arrumar a casa e sair da dívida",
+     "Como o dinheiro rende",
+     "A primeira compra",
+     "O plano de 10 anos"
     ],
     "em": 0.6,
     "passo": 2.0
@@ -94,40 +93,34 @@
    "cena": "janela",
    "dura": 6,
    "narracao": {
-    "texto": "E toda semana tem encontro ao vivo, pra você levar a sua dúvida real e sair com uma tarefa feita. Não com mais uma aula pra ver depois.",
+    "texto": "E você não precisa lembrar de nada. Todo dia, às sete da manhã, abre o vídeo do dia. E chega um e-mail te chamando.",
     "direcao": "próximo, convidativo, sotaque brasileiro, pronúncia do Brasil",
     "em": 0.4
    },
    "tela": {
     "titulo": "Área de membros",
     "lateral": [
-     "Módulos",
-     "  Semana 1",
-     "  Semana 2",
-     "  Semana 3",
-     "Mentoria ao vivo",
+     "Sua jornada",
+     "  Dia 1",
+     "  Dia 2",
+     "  Dia 3",
+     "  Dia 4",
      "Materiais"
     ],
-    "ativo": 2,
-    "chat": [
-     "Tenho mil reais guardados. Por onde eu começo?",
-     "Pela reserva. Na tarefa desta semana a gente monta ela junto, passo a passo."
-    ],
+    "ativo": 3,
     "cartoes": [
      {
-      "titulo": "Próximo encontro",
-      "texto": "Quinta, 20h · ao vivo",
-      "em": 2.2
+      "titulo": "Dia 3 · vídeo secreto",
+      "texto": "abre amanhã às 7h"
      },
      {
-      "titulo": "Seu progresso",
-      "texto": "Semana 3 de 8",
-      "barra": 0.375,
-      "em": 3.4
+      "titulo": "E-mail das 7h",
+      "texto": "Seu Dia 3 abriu",
+      "em": 3.2
      }
     ],
     "foco": "cartoes",
-    "focoEm": 2.8
+    "focoEm": 1
    }
   },
   {
@@ -181,12 +174,12 @@
    "cena": "fim",
    "dura": 4.5,
    "narracao": {
-    "texto": "Clica no botão aqui embaixo, e garante a sua vaga na primeira turma.",
+    "texto": "Clica no botão aqui embaixo, e começa hoje o seu Dia 1.",
     "direcao": "convite forte, sorrindo, sotaque brasileiro, pronúncia do Brasil",
     "em": 0.5
    },
    "tela": {
-    "selo": "PRIMEIRA TURMA",
+    "selo": "COMECE HOJE",
     "texto": "Não Perca Mais Tempo",
     "destaque": "Mais Tempo",
     "sub": "clique no botão abaixo do vídeo"

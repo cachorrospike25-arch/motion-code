@@ -184,7 +184,7 @@ const CENAS = {
 
   lista(d, u) {
     ctx.textBaseline = "middle"; ctx.textAlign = "left";
-    const LX = VERT ? 90 : 420, passoY = VERT ? 140 : 120, y0 = VERT ? CY - ((d.itens.length - 1) * passoY) / 2 + 50 : 350;
+    const LX = VERT ? 90 : 420, passoY = VERT ? 140 : Math.min(120, 620 / Math.max(1, d.itens.length - 1)), y0 = VERT ? CY - ((d.itens.length - 1) * passoY) / 2 + 50 : 350;
     if (d.titulo) { ctx.font = fonte(VERT ? 64 : 56, 800); ctx.fillStyle = COR.texto; ctx.globalAlpha = seg(u, 0.1, 0.4); ctx.fillText(d.titulo, LX, y0 - (VERT ? 150 : 120)); ctx.globalAlpha = 1; }
     const passo = d.passo || 0.9;
     d.itens.forEach((it, i) => {

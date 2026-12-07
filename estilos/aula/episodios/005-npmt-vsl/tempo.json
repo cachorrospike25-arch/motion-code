@@ -59,37 +59,36 @@
    "cena": "titulo",
    "entrada": "flash",
    "t0": 15.076,
-   "t1": 23.073,
+   "t1": 22.686,
    "fala": {
     "t0": 15.476,
-    "t1": 22.373,
-    "texto": "Foi pra isso que nasceu o Não Perca Mais Tempo. Um curso de investimentos do zero, com mentoria ao vivo, em oito semanas."
+    "t1": 21.986,
+    "texto": "Foi pra isso que nasceu o Não Perca Mais Tempo. Uma jornada de sete dias para sair do zero nos investimentos."
    },
    "tela": {
-    "selo": "CURSO + MENTORIA",
+    "selo": "JORNADA DE 7 DIAS",
     "texto": "Não Perca\nMais Tempo",
     "destaque": "Mais Tempo",
-    "sub": "investimentos do zero, em 8 semanas"
+    "sub": "investimentos do zero, em 7 dias"
    }
   },
   {
    "cena": "lista",
    "entrada": null,
-   "t0": 23.073,
-   "t1": 34.601,
+   "t0": 22.686,
+   "t1": 34.982,
    "fala": {
-    "t0": 23.473,
-    "t1": 33.901,
-    "texto": "Você começa arrumando a casa e montando a reserva. Depois entende renda fixa, ações e fundos imobiliários, faz a sua primeira compra, e termina com a sua carteira montada."
+    "t0": 23.086,
+    "t1": 34.282,
+    "texto": "Um vídeo secreto por dia. Você arruma a casa e tira a dívida da frente, entende como o dinheiro rende, faz a sua primeira compra, e no sétimo dia sai com o plano dos próximos dez anos."
    },
    "tela": {
-    "titulo": "O caminho em 8 semanas",
+    "titulo": "7 dias, 7 vídeos secretos",
     "itens": [
-     "Arrumar a casa e montar a reserva",
-     "Renda fixa sem pegadinha",
-     "Ações e fundos imobiliários",
-     "A primeira compra na corretora",
-     "A sua carteira montada"
+     "Arrumar a casa e sair da dívida",
+     "Como o dinheiro rende",
+     "A primeira compra",
+     "O plano de 10 anos"
     ],
     "em": 0.6,
     "passo": 2.0
@@ -98,53 +97,47 @@
   {
    "cena": "janela",
    "entrada": null,
-   "t0": 34.601,
-   "t1": 43.811,
+   "t0": 34.982,
+   "t1": 42.787,
    "fala": {
-    "t0": 35.001,
-    "t1": 43.111,
-    "texto": "E toda semana tem encontro ao vivo, pra você levar a sua dúvida real e sair com uma tarefa feita. Não com mais uma aula pra ver depois."
+    "t0": 35.382,
+    "t1": 42.087,
+    "texto": "E você não precisa lembrar de nada. Todo dia, às sete da manhã, abre o vídeo do dia. E chega um e-mail te chamando."
    },
    "tela": {
     "titulo": "Área de membros",
     "lateral": [
-     "Módulos",
-     "  Semana 1",
-     "  Semana 2",
-     "  Semana 3",
-     "Mentoria ao vivo",
+     "Sua jornada",
+     "  Dia 1",
+     "  Dia 2",
+     "  Dia 3",
+     "  Dia 4",
      "Materiais"
     ],
-    "ativo": 2,
-    "chat": [
-     "Tenho mil reais guardados. Por onde eu começo?",
-     "Pela reserva. Na tarefa desta semana a gente monta ela junto, passo a passo."
-    ],
+    "ativo": 3,
     "cartoes": [
      {
-      "titulo": "Próximo encontro",
-      "texto": "Quinta, 20h · ao vivo",
-      "em": 2.2
+      "titulo": "Dia 3 · vídeo secreto",
+      "texto": "abre amanhã às 7h"
      },
      {
-      "titulo": "Seu progresso",
-      "texto": "Semana 3 de 8",
-      "barra": 0.375,
-      "em": 3.4
+      "titulo": "E-mail das 7h",
+      "texto": "Seu Dia 3 abriu",
+      "em": 3.2
      }
     ],
     "foco": "cartoes",
-    "focoEm": 2.8
+    "focoEm": 1
    }
   },
   {
    "cena": "numero",
    "entrada": null,
-   "t0": 43.811,
-   "t1": 50.079,
+   "t0": 42.787,
+   "t1": 49.055,
    "fala": {
-    "t0": 44.211,
-    "t1": 49.379,
+    "t0": 43.187,
+    "t1": 48.355,
     "texto": "E se não for pra você, tem sete dias de garantia. Pediu, recebeu o dinheiro de volta."
    },
    "tela": {
@@ -157,11 +150,11 @@
   {
    "cena": "frase",
    "entrada": null,
-   "t0": 50.079,
-   "t1": 58.127,
+   "t0": 49.055,
+   "t1": 57.103,
    "fala": {
-    "t0": 50.479,
-    "t1": 57.427,
+    "t0": 49.455,
+    "t1": 56.403,
     "texto": "Aqui ninguém promete ficar rico em semanas. A gente ensina o que funciona de verdade: constância, critério e tempo."
    },
    "tela": {
@@ -176,11 +169,11 @@
   {
    "cena": "titulo",
    "entrada": "flash",
-   "t0": 58.127,
-   "t1": 62.195,
+   "t0": 57.103,
+   "t1": 61.171,
    "fala": {
-    "t0": 58.527,
-    "t1": 61.495,
+    "t0": 57.503,
+    "t1": 60.471,
     "texto": "Daqui a um ano, você vai desejar ter começado hoje."
    },
    "tela": {
@@ -192,20 +185,20 @@
   {
    "cena": "fim",
    "entrada": null,
-   "t0": 62.195,
-   "t1": 67.443,
+   "t0": 61.171,
+   "t1": 65.671,
    "fala": {
-    "t0": 62.695,
-    "t1": 66.743,
-    "texto": "Clica no botão aqui embaixo, e garante a sua vaga na primeira turma."
+    "t0": 61.671,
+    "t1": 64.844,
+    "texto": "Clica no botão aqui embaixo, e começa hoje o seu Dia 1."
    },
    "tela": {
-    "selo": "PRIMEIRA TURMA",
+    "selo": "COMECE HOJE",
     "texto": "Não Perca Mais Tempo",
     "destaque": "Mais Tempo",
     "sub": "clique no botão abaixo do vídeo"
    }
   }
  ],
- "total": 67.443
+ "total": 65.671
 }

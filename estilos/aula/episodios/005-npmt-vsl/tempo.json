@@ -1,0 +1,211 @@
+{
+ "fps": 30,
+ "formato": "16:9",
+ "atos": [
+  {
+   "cena": "relogio",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 5.228,
+   "fala": {
+    "t0": 0.5,
+    "t1": 4.528,
+    "texto": "Quanto tempo o seu dinheiro já ficou parado, esperando o momento certo?"
+   },
+   "tela": {
+    "texto": "Quanto tempo o seu dinheiro já ficou parado?",
+    "destaque": [
+     "parado"
+    ],
+    "ritmo": 2,
+    "textoEm": 1.0
+   }
+  },
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 5.228,
+   "t1": 10.374,
+   "fala": {
+    "t0": 5.628,
+    "t1": 9.674,
+    "texto": "Enquanto ele espera, a inflação trabalha contra você. Todo santo mês."
+   },
+   "tela": {
+    "texto": "A inflação trabalha contra você todo mês",
+    "destaque": [
+     "inflação"
+    ]
+   }
+  },
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 10.374,
+   "t1": 15.076,
+   "fala": {
+    "t0": 10.774,
+    "t1": 14.376,
+    "texto": "E o problema não é falta de dinheiro. É falta de um caminho claro."
+   },
+   "tela": {
+    "texto": "Não é falta de dinheiro. É falta de caminho.",
+    "destaque": [
+     "caminho."
+    ]
+   }
+  },
+  {
+   "cena": "titulo",
+   "entrada": "flash",
+   "t0": 15.076,
+   "t1": 23.073,
+   "fala": {
+    "t0": 15.476,
+    "t1": 22.373,
+    "texto": "Foi pra isso que nasceu o Não Perca Mais Tempo. Um curso de investimentos do zero, com mentoria ao vivo, em oito semanas."
+   },
+   "tela": {
+    "selo": "CURSO + MENTORIA",
+    "texto": "Não Perca\nMais Tempo",
+    "destaque": "Mais Tempo",
+    "sub": "investimentos do zero, em 8 semanas"
+   }
+  },
+  {
+   "cena": "lista",
+   "entrada": null,
+   "t0": 23.073,
+   "t1": 34.601,
+   "fala": {
+    "t0": 23.473,
+    "t1": 33.901,
+    "texto": "Você começa arrumando a casa e montando a reserva. Depois entende renda fixa, ações e fundos imobiliários, faz a sua primeira compra, e termina com a sua carteira montada."
+   },
+   "tela": {
+    "titulo": "O caminho em 8 semanas",
+    "itens": [
+     "Arrumar a casa e montar a reserva",
+     "Renda fixa sem pegadinha",
+     "Ações e fundos imobiliários",
+     "A primeira compra na corretora",
+     "A sua carteira montada"
+    ],
+    "em": 0.6,
+    "passo": 2.0
+   }
+  },
+  {
+   "cena": "janela",
+   "entrada": null,
+   "t0": 34.601,
+   "t1": 43.811,
+   "fala": {
+    "t0": 35.001,
+    "t1": 43.111,
+    "texto": "E toda semana tem encontro ao vivo, pra você levar a sua dúvida real e sair com uma tarefa feita. Não com mais uma aula pra ver depois."
+   },
+   "tela": {
+    "titulo": "Área de membros",
+    "lateral": [
+     "Módulos",
+     "  Semana 1",
+     "  Semana 2",
+     "  Semana 3",
+     "Mentoria ao vivo",
+     "Materiais"
+    ],
+    "ativo": 2,
+    "chat": [
+     "Tenho mil reais guardados. Por onde eu começo?",
+     "Pela reserva. Na tarefa desta semana a gente monta ela junto, passo a passo."
+    ],
+    "cartoes": [
+     {
+      "titulo": "Próximo encontro",
+      "texto": "Quinta, 20h · ao vivo",
+      "em": 2.2
+     },
+     {
+      "titulo": "Seu progresso",
+      "texto": "Semana 3 de 8",
+      "barra": 0.375,
+      "em": 3.4
+     }
+    ],
+    "foco": "cartoes",
+    "focoEm": 2.8
+   }
+  },
+  {
+   "cena": "numero",
+   "entrada": null,
+   "t0": 43.811,
+   "t1": 50.079,
+   "fala": {
+    "t0": 44.211,
+    "t1": 49.379,
+    "texto": "E se não for pra você, tem sete dias de garantia. Pediu, recebeu o dinheiro de volta."
+   },
+   "tela": {
+    "de": 0,
+    "valor": 7,
+    "conta": 0.9,
+    "rotulo": "dias de garantia incondicional"
+   }
+  },
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 50.079,
+   "t1": 58.127,
+   "fala": {
+    "t0": 50.479,
+    "t1": 57.427,
+    "texto": "Aqui ninguém promete ficar rico em semanas. A gente ensina o que funciona de verdade: constância, critério e tempo."
+   },
+   "tela": {
+    "texto": "Sem promessa milagrosa. Constância, critério e tempo.",
+    "destaque": [
+     "constância,",
+     "critério",
+     "tempo."
+    ]
+   }
+  },
+  {
+   "cena": "titulo",
+   "entrada": "flash",
+   "t0": 58.127,
+   "t1": 62.195,
+   "fala": {
+    "t0": 58.527,
+    "t1": 61.495,
+    "texto": "Daqui a um ano, você vai desejar ter começado hoje."
+   },
+   "tela": {
+    "texto": "Agora ou nunca",
+    "destaque": "nunca",
+    "tamanho": 190
+   }
+  },
+  {
+   "cena": "fim",
+   "entrada": null,
+   "t0": 62.195,
+   "t1": 67.443,
+   "fala": {
+    "t0": 62.695,
+    "t1": 66.743,
+    "texto": "Clica no botão aqui embaixo, e garante a sua vaga na primeira turma."
+   },
+   "tela": {
+    "selo": "PRIMEIRA TURMA",
+    "texto": "Não Perca Mais Tempo",
+    "destaque": "Mais Tempo",
+    "sub": "clique no botão abaixo do vídeo"
+   }
+  }
+ ],
+ "total": 67.443
+}

@@ -1,0 +1,150 @@
+[
+ {
+  "t": 0.5,
+  "tipo": "tique"
+ },
+ {
+  "t": 1,
+  "tipo": "tique"
+ },
+ {
+  "t": 1.5,
+  "tipo": "tique"
+ },
+ {
+  "t": 2,
+  "tipo": "tique"
+ },
+ {
+  "t": 2.5,
+  "tipo": "tique"
+ },
+ {
+  "t": 3,
+  "tipo": "tique"
+ },
+ {
+  "t": 3.5,
+  "tipo": "tique"
+ },
+ {
+  "t": 4,
+  "tipo": "tique"
+ },
+ {
+  "t": 4.5,
+  "tipo": "tique"
+ },
+ {
+  "t": 5,
+  "tipo": "tique"
+ },
+ {
+  "t": 5.228,
+  "tipo": "chicote"
+ },
+ {
+  "t": 6.976666666666667,
+  "tipo": "estalo"
+ },
+ {
+  "t": 10.374,
+  "tipo": "chicote"
+ },
+ {
+  "t": 15.076,
+  "tipo": "chicote"
+ },
+ {
+  "t": 15.376000000000001,
+  "tipo": "subida"
+ },
+ {
+  "t": 15.976,
+  "tipo": "estalo"
+ },
+ {
+  "t": 23.073,
+  "tipo": "chicote"
+ },
+ {
+  "t": 24.073,
+  "tipo": "tique"
+ },
+ {
+  "t": 26.073,
+  "tipo": "tique"
+ },
+ {
+  "t": 28.073,
+  "tipo": "tique"
+ },
+ {
+  "t": 30.073,
+  "tipo": "tique"
+ },
+ {
+  "t": 32.073,
+  "tipo": "tique"
+ },
+ {
+  "t": 34.601,
+  "tipo": "chicote"
+ },
+ {
+  "t": 36.801,
+  "tipo": "estalo"
+ },
+ {
+  "t": 38.001,
+  "tipo": "estalo"
+ },
+ {
+  "t": 43.811,
+  "tipo": "chicote"
+ },
+ {
+  "t": 44.011,
+  "tipo": "subida"
+ },
+ {
+  "t": 50.079,
+  "tipo": "chicote"
+ },
+ {
+  "t": 55.67713333333333,
+  "tipo": "estalo"
+ },
+ {
+  "t": 56.346199999999996,
+  "tipo": "estalo"
+ },
+ {
+  "t": 57.01526666666667,
+  "tipo": "estalo"
+ },
+ {
+  "t": 58.127,
+  "tipo": "chicote"
+ },
+ {
+  "t": 58.427,
+  "tipo": "subida"
+ },
+ {
+  "t": 59.027,
+  "tipo": "estalo"
+ },
+ {
+  "t": 62.195,
+  "tipo": "chicote"
+ },
+ {
+  "t": 62.495,
+  "tipo": "subida"
+ },
+ {
+  "t": 63.095,
+  "tipo": "estalo"
+ }
+]

@@ -43,3 +43,4 @@ Quando o Fish não responde (sem chave, token recusado), `VOZ_LOCAL=pm_alex KOKO
 | `002-npmt-relogio` | teaser 1 do curso Não Perca Mais Tempo (o relógio), 9:16, 14,0 s; voz de rascunho Kokoro `pm_alex` (06/12/2026); **postado no Story** do @fora_do_roteiroai (06/12/2026, com a voz de rascunho) | refazer a voz com o Fish (`narrador` ou `eu`) se for usar de novo |
 | `003-npmt-o-que-vem` | teaser 2 (o que vem aí: lista do curso), 9:16, 15,9 s; voz de rascunho Kokoro | idem |
 | `004-npmt-agora-ou-nunca` | teaser 3 (agora ou nunca: contagem 365 → 1), 9:16, 17,0 s; voz de rascunho Kokoro; **postado no Reels** do @fora_do_roteiroai (06/12/2026) | idem |
+| `005-npmt-vsl` | vídeo de vendas (VSL) do curso Não Perca Mais Tempo, 16:9, 67,5 s, sem apresentador; voz de rascunho Kokoro (07/12/2026); está no topo da página de vendas (artefato) | refazer a voz com o Fish antes de vender |

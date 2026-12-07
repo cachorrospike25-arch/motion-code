@@ -1,0 +1,196 @@
+{
+ "titulo": "Não Perca Mais Tempo · vídeo de vendas",
+ "estilo": "aula",
+ "formato": "16:9",
+ "fps": 30,
+ "voz": "narrador",
+ "tema": "vídeo de vendas (topo da página) do curso de investimentos e mentoria Não Perca Mais Tempo, sem apresentador",
+ "atos": [
+  {
+   "cena": "relogio",
+   "dura": 4.5,
+   "narracao": {
+    "texto": "Quanto tempo o seu dinheiro já ficou parado, esperando o momento certo?",
+    "direcao": "pergunta direta, sério, um pouco lento, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.5
+   },
+   "tela": {
+    "texto": "Quanto tempo o seu dinheiro já ficou parado?",
+    "destaque": [
+     "parado"
+    ],
+    "ritmo": 2,
+    "textoEm": 1.0
+   }
+  },
+  {
+   "cena": "frase",
+   "dura": 3.5,
+   "narracao": {
+    "texto": "Enquanto ele espera, a inflação trabalha contra você. Todo santo mês.",
+    "direcao": "tenso, ênfase em inflação, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.4
+   },
+   "tela": {
+    "texto": "A inflação trabalha contra você todo mês",
+    "destaque": [
+     "inflação"
+    ]
+   }
+  },
+  {
+   "cena": "frase",
+   "dura": 3.5,
+   "narracao": {
+    "texto": "E o problema não é falta de dinheiro. É falta de um caminho claro.",
+    "direcao": "virada, firme, pausa antes de caminho, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.4
+   },
+   "tela": {
+    "texto": "Não é falta de dinheiro. É falta de caminho.",
+    "destaque": [
+     "caminho."
+    ]
+   }
+  },
+  {
+   "cena": "titulo",
+   "dura": 4,
+   "narracao": {
+    "texto": "Foi pra isso que nasceu o Não Perca Mais Tempo. Um curso de investimentos do zero, com mentoria ao vivo, em oito semanas.",
+    "direcao": "anúncio animado, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.4
+   },
+   "tela": {
+    "selo": "CURSO + MENTORIA",
+    "texto": "Não Perca\nMais Tempo",
+    "destaque": "Mais Tempo",
+    "sub": "investimentos do zero, em 8 semanas"
+   },
+   "entrada": "flash"
+  },
+  {
+   "cena": "lista",
+   "dura": 6,
+   "narracao": {
+    "texto": "Você começa arrumando a casa e montando a reserva. Depois entende renda fixa, ações e fundos imobiliários, faz a sua primeira compra, e termina com a sua carteira montada.",
+    "direcao": "didático, contando nos dedos, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.4
+   },
+   "tela": {
+    "titulo": "O caminho em 8 semanas",
+    "itens": [
+     "Arrumar a casa e montar a reserva",
+     "Renda fixa sem pegadinha",
+     "Ações e fundos imobiliários",
+     "A primeira compra na corretora",
+     "A sua carteira montada"
+    ],
+    "em": 0.6,
+    "passo": 2.0
+   }
+  },
+  {
+   "cena": "janela",
+   "dura": 6,
+   "narracao": {
+    "texto": "E toda semana tem encontro ao vivo, pra você levar a sua dúvida real e sair com uma tarefa feita. Não com mais uma aula pra ver depois.",
+    "direcao": "próximo, convidativo, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.4
+   },
+   "tela": {
+    "titulo": "Área de membros",
+    "lateral": [
+     "Módulos",
+     "  Semana 1",
+     "  Semana 2",
+     "  Semana 3",
+     "Mentoria ao vivo",
+     "Materiais"
+    ],
+    "ativo": 2,
+    "chat": [
+     "Tenho mil reais guardados. Por onde eu começo?",
+     "Pela reserva. Na tarefa desta semana a gente monta ela junto, passo a passo."
+    ],
+    "cartoes": [
+     {
+      "titulo": "Próximo encontro",
+      "texto": "Quinta, 20h · ao vivo",
+      "em": 2.2
+     },
+     {
+      "titulo": "Seu progresso",
+      "texto": "Semana 3 de 8",
+      "barra": 0.375,
+      "em": 3.4
+     }
+    ],
+    "foco": "cartoes",
+    "focoEm": 2.8
+   }
+  },
+  {
+   "cena": "numero",
+   "dura": 3.5,
+   "narracao": {
+    "texto": "E se não for pra você, tem sete dias de garantia. Pediu, recebeu o dinheiro de volta.",
+    "direcao": "tranquilo, seguro, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.4
+   },
+   "tela": {
+    "de": 0,
+    "valor": 7,
+    "conta": 0.9,
+    "rotulo": "dias de garantia incondicional"
+   }
+  },
+  {
+   "cena": "frase",
+   "dura": 4.5,
+   "narracao": {
+    "texto": "Aqui ninguém promete ficar rico em semanas. A gente ensina o que funciona de verdade: constância, critério e tempo.",
+    "direcao": "sério e honesto, ênfase nas três palavras, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.4
+   },
+   "tela": {
+    "texto": "Sem promessa milagrosa. Constância, critério e tempo.",
+    "destaque": [
+     "constância,",
+     "critério",
+     "tempo."
+    ]
+   }
+  },
+  {
+   "cena": "titulo",
+   "dura": 3,
+   "narracao": {
+    "texto": "Daqui a um ano, você vai desejar ter começado hoje.",
+    "direcao": "intenso, pausa antes de hoje, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.4
+   },
+   "tela": {
+    "texto": "Agora ou nunca",
+    "destaque": "nunca",
+    "tamanho": 190
+   },
+   "entrada": "flash"
+  },
+  {
+   "cena": "fim",
+   "dura": 4.5,
+   "narracao": {
+    "texto": "Clica no botão aqui embaixo, e garante a sua vaga na primeira turma.",
+    "direcao": "convite forte, sorrindo, sotaque brasileiro, pronúncia do Brasil",
+    "em": 0.5
+   },
+   "tela": {
+    "selo": "PRIMEIRA TURMA",
+    "texto": "Não Perca Mais Tempo",
+    "destaque": "Mais Tempo",
+    "sub": "clique no botão abaixo do vídeo"
+   }
+  }
+ ]
+}

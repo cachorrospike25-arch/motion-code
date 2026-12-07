@@ -118,7 +118,8 @@ const CENAS = {
     ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { ctx.beginPath(); ctx.arc(X + 34 + i * 26, Y + 30, 8, 0, 7); ctx.fillStyle = c; ctx.fill(); });
     ctx.font = fonte(22, 600); ctx.fillStyle = COR.apagado; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(d.titulo || "Claude Code", X + Wj / 2, Y + 30);
-    ctx.fillStyle = COR.barra; ctx.fillRect(X, Y + 60, lat, Hj - 60); ctx.fillRect(X + Wj - dir, Y + 60, dir, Hj - 60);
+    const semDir = !(d.cartoes || []).length && (d.linhas || []).length > 0; // tabela sem cartões: ocupa a largura toda, letra maior
+    ctx.fillStyle = COR.barra; ctx.fillRect(X, Y + 60, lat, Hj - 60); if (!semDir) ctx.fillRect(X + Wj - dir, Y + 60, dir, Hj - 60);
     ctx.fillStyle = COR.linha; ctx.fillRect(X, Y + 60, Wj, 2);
     ctx.textAlign = "left"; ctx.font = fonte(22, 600);
     (d.lateral || []).forEach((it, i) => {
@@ -127,7 +128,7 @@ const CENAS = {
       ctx.fillStyle = it.startsWith("  ") ? COR.apagado : COR.texto; ctx.fillText(it.trim(), X + (it.startsWith("  ") ? 64 : 36), yy);
     });
     ctx.globalAlpha = 1;
-    const cx = X + lat + 40, cw = Wj - lat - dir - 80;
+    const cx = X + lat + 40, cw = Wj - lat - (semDir ? 0 : dir) - 80, RH = semDir ? 72 : 62, RF = semDir ? 30 : 24;
     (d.chat || []).forEach((m, i) => {
       const s = seg(u, 0.7 + i * 0.35, 1.0 + i * 0.35), eu = i % 2 === 0, yy = Y + 110 + i * 120;
       const linhas = quebrar(m, cw - 120, 22, 500);
@@ -138,8 +139,25 @@ const CENAS = {
       linhas.forEach((l, j) => ctx.fillText(l.join(" "), bx + 22, yy + (1 - s) * 20 + 30 + j * 30));
     });
     ctx.globalAlpha = 1;
-    arred(cx, Y + Hj - 100, cw, 64, 18); ctx.strokeStyle = COR.linha; ctx.stroke();
-    ctx.fillStyle = COR.apagado; ctx.font = fonte(22, 500); ctx.fillText("Pergunte qualquer coisa...", cx + 24, Y + Hj - 68);
+    // "linhas": tabela no meio da janela (extrato, planilha): [rótulo, valor] entrando uma a uma; "total" fecha em negrito
+    const L = d.linhas || [];
+    L.forEach((ln, i) => {
+      const t0 = (d.linhasEm ?? 0.7) + i * (d.linhasPasso ?? 0.35), s = salto((u - t0) / 0.35), yy = Y + 92 + i * RH;
+      ctx.save(); ctx.globalAlpha = clamp(s * 1.3); ctx.translate(0, (1 - s) * 16);
+      if (i % 2 === 0) { arred(cx, yy, cw, RH - 6, 10); ctx.fillStyle = COR.barra; ctx.fill(); }
+      ctx.textBaseline = "middle"; ctx.font = fonte(RF, 500); ctx.fillStyle = COR.texto; ctx.textAlign = "left"; ctx.fillText(ln[0], cx + 24, yy + (RH - 6) / 2);
+      ctx.textAlign = "right"; ctx.font = fonte(RF, 700); ctx.fillStyle = String(ln[1]).trim().startsWith("−") ? COR.acento2 : COR.texto;
+      ctx.fillText(ln[1], cx + cw - 24, yy + (RH - 6) / 2); ctx.restore();
+    });
+    if (d.total) {
+      const t0 = (d.linhasEm ?? 0.7) + L.length * (d.linhasPasso ?? 0.35) + 0.2, s = salto((u - t0) / 0.4), yy = Y + 92 + L.length * RH + 14;
+      ctx.save(); ctx.globalAlpha = clamp(s * 1.3); ctx.fillStyle = COR.acento; ctx.fillRect(cx, yy, cw * s, 3);
+      ctx.textBaseline = "middle"; ctx.font = fonte(RF + 6, 800); ctx.textAlign = "left"; ctx.fillStyle = COR.texto; ctx.fillText(d.total[0], cx + 24, yy + 44);
+      ctx.textAlign = "right"; ctx.fillStyle = COR.acento; ctx.fillText(d.total[1], cx + cw - 24, yy + 44); ctx.restore();
+    }
+    ctx.textAlign = "left";
+    if (!L.length) { arred(cx, Y + Hj - 100, cw, 64, 18); ctx.strokeStyle = COR.linha; ctx.stroke();
+      ctx.fillStyle = COR.apagado; ctx.font = fonte(22, 500); ctx.fillText("Pergunte qualquer coisa...", cx + 24, Y + Hj - 68); }
     const xd = X + Wj - dir + 20;
     (d.cartoes || []).forEach((c, i) => {
       const t0 = c.em ?? 1.0 + i * 0.7, s = salto((u - t0) / 0.45), yy = Y + 90 + i * 170;
@@ -188,12 +206,13 @@ const CENAS = {
     ctx.save(); ctx.translate(CX, CY - 40); ctx.scale(s, s); ctx.textAlign = "center"; ctx.textBaseline = "middle";
     // "prefixo" e "sufixo" (ex.: "R$ " e " mil") ficam menores e brancos; o conjunto encolhe para caber na largura
     let px = d.tamanho || 340; const pre = d.prefixo || "", suf = d.sufixo || "";
-    const larg = (q) => { ctx.font = fonte(q, 800); const n = ctx.measureText(String(d.valor)).width; ctx.font = fonte(q * 0.42, 800); return n + ctx.measureText(pre).width + ctx.measureText(suf).width; };
+    const larg = (q) => { ctx.font = fonte(q, 800); const n = ctx.measureText(Math.abs(d.valor) >= 1000 ? d.valor.toLocaleString("pt-BR") : String(d.valor)).width; ctx.font = fonte(q * 0.42, 800); return n + ctx.measureText(pre).width + ctx.measureText(suf).width; };
     while (px > 120 && larg(px) > PW - 120) px -= 8;
-    ctx.font = fonte(px, 800); const wn = ctx.measureText(String(v)).width; ctx.font = fonte(px * 0.42, 800);
+    const fmt = (n) => Math.abs(n) >= 1000 ? n.toLocaleString("pt-BR") : String(n); // 3800 → 3.800
+    ctx.font = fonte(px, 800); const wn = ctx.measureText(fmt(v)).width; ctx.font = fonte(px * 0.42, 800);
     const wp = ctx.measureText(pre).width, ws = ctx.measureText(suf).width, x0 = -(wp + wn + ws) / 2;
     ctx.textAlign = "left"; ctx.fillStyle = COR.texto; ctx.fillText(pre, x0, px * 0.06); ctx.fillText(suf, x0 + wp + wn, px * 0.06);
-    ctx.font = fonte(px, 800); ctx.fillStyle = COR.acento; ctx.fillText(String(v), x0 + wp, 0); ctx.restore();
+    ctx.font = fonte(px, 800); ctx.fillStyle = COR.acento; ctx.fillText(fmt(v), x0 + wp, 0); ctx.restore();
     ctx.globalAlpha = seg(u, 0.8, 1.2); ctx.font = fonte(60, 700); ctx.fillStyle = COR.texto; ctx.textAlign = "center";
     const ls = quebrar(d.rotulo || "", PW - 160, 60, 700); ls.forEach((l, j) => ctx.fillText(l.join(" "), CX, CY + 220 + j * 76));
     if (d.nota) { ctx.font = fonte(VERT ? 34 : 30, 500); ctx.fillStyle = COR.apagado; ctx.fillText(d.nota, CX, CY + 220 + ls.length * 76 + 20); }

@@ -34,3 +34,6 @@ __pycache__/
 *.log
 *.lock
 .DS_Store
+
+# aulas do curso Não Perca Mais Tempo: conteúdo pago, fica só no repositório privado nao-perca-mais-tempo
+estilos/aula/episodios/1[0-9][0-9]-npmt-*/

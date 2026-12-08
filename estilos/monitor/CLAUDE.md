@@ -30,6 +30,10 @@ Três vídeos que o Macks mandou: anúncios refeitos em motion (um app de delive
 
 O fecho precisa de `dura` maior que a fala (3,8) para a chamada ficar na tela antes de apagar.
 
+## Versão cheia
+
+`./cheio.sh episodios/<slug>` (depois do `fazer.sh`): o anúncio ocupando o vídeo inteiro, sem a sala, o monitor e a legenda POV. Reaproveita a narração e a mixagem; entrega `<slug>-cheio.mp4` e `<slug>-cheio-instagram.mp4` (leve) em `prontos/monitor/<slug>/`. O modo é `tempo.cheio` no motor, ligado só durante a captura.
+
 ## Comandos
 
 `VOZ_LOCAL=pm_alex KOKORO_DIR=<pasta> VOZ_LOCAL_VELOCIDADE=1.15 CHROME=<chrome> ./fazer.sh episodios/<slug>`. Quadros soltos: `node ../../nucleo/2d/capturar.mjs motor/pagina.html episodios/<slug> --still 1,5,9 <pasta>` (depois do `narrar.py` e de pôr `pov` no `tempo.json`, como o `fazer.sh` faz). Entrega em `prontos/monitor/<slug>/`.

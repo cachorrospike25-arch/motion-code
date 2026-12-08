@@ -344,6 +344,14 @@ function iniciar(tp) {
 
 function quadro(t) {
   desenharTela(t);
+  if (tempo.cheio) { // modo cheio: o anúncio ocupa o vídeo inteiro, sem a sala em volta
+    ctx.drawImage(tela, 0, 0);
+    const gi = grao[Math.floor(t * 24) % 4]; ctx.save(); ctx.globalAlpha = 0.5 * tw("grao"); ctx.globalCompositeOperation = "overlay";
+    const ox = Math.floor(ruido(Math.floor(t * 24)) * 256), oy = Math.floor(ruido(Math.floor(t * 24) + 7) * 256);
+    for (let y = -oy; y < H; y += 256) for (let x = -ox; x < W; x += 256) ctx.drawImage(gi, x, y); ctx.restore();
+    if (t > tempo.total - 0.35) { ctx.fillStyle = `rgba(0,0,0,${clamp((t - (tempo.total - 0.35)) / 0.35)})`; ctx.fillRect(0, 0, W, H); }
+    return;
+  }
   // cor média da tela: luz que vaza na sala
   mctx.drawImage(tela, 0, 0, 27, 48); const d = mctx.getImageData(0, 0, 27, 48).data; let r = 0, gg = 0, b = 0;
   for (let p = 0; p < d.length; p += 4) { r += d[p]; gg += d[p + 1]; b += d[p + 2]; } const n = d.length / 4; r /= n; gg /= n; b /= n;

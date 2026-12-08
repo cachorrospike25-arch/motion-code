@@ -120,6 +120,13 @@ Aprendidas na Narração em 20/10/2026, valem para qualquer voz do Fish:
 - **Pronúncia** se acerta na grafia que vai para o TTS (lista `FALA` no `narrar.py` da Narração), nunca no texto do roteiro. Termo em inglês: usar a grafia inglesa que soa igual (cache → "cash"), nunca inventar grafia aportuguesada ("quéche" saiu "ket"). Conferir toda ocorrência com o transcritor (faster-whisper) e refazer a tomada que errar, em vez de ouvir só um exemplo.
 - **Vídeo de referência**: para ver quadros e transcrição de um vídeo, a skill `/watch` (`~/.agents/skills/watch-plugin`) serve; para voz (altura, energia, pausas, respiração) a análise acústica com ffmpeg + numpy vai mais fundo.
 
+## Fecho das legendas (Instagram)
+
+Regra do Macks (08/12/2026): o fecho das legendas dos reels do perfil @fora_do_roteiroai **não é mais** "Quer um vídeo assim pro seu negócio? Pronto em 48 h, sem você gravar. Teste de 15 s grátis: link na bio." No lugar vai **um aviso do curso Não Perca Mais Tempo** (curso de investimentos + mentoria, lista de espera pelo link na bio).
+- O texto é do Claude, com liberdade total e sem economizar no marketing: gancho curto, benefício claro, urgência honesta (lista de espera, "agora ou nunca") e uma única chamada para a ação (link na bio). Variar a redação entre posts em vez de repetir a mesma frase.
+- Sem prometer retorno financeiro nem ganho garantido.
+- Vale para toda legenda nova. É regra para os próximos posts, não um pedido de refazer os que já foram publicados.
+
 ## Antes de tornar o projeto público (git)
 
 Publicado em 29/10/2026 (github.com/mackswendhell/motion-code). O `.gitignore` deixa fora chave, clones, referências, `prontos/` e toda mídia; a vitrine do README fica em `docs/vitrine/` (GIF mudo, um por estilo). Antes de cada push, refazer esta checagem.

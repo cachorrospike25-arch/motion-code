@@ -1,0 +1,123 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "relogio",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 2.511,
+   "fala": {
+    "t0": 0.15,
+    "t1": 2.261,
+    "texto": "Hoje, às oito da noite, o curso abre."
+   },
+   "tela": {
+    "texto": "Hoje, às 20h, o curso abre.",
+    "destaque": [
+     "20h,"
+    ],
+    "hora": 8,
+    "gira": "oito",
+    "fundo": "laranja"
+   }
+  },
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 2.511,
+   "t1": 5.834,
+   "fala": {
+    "t0": 2.561,
+    "t1": 5.584,
+    "texto": "Mas quem compra antes ganha cinquenta reais de desconto."
+   },
+   "tela": {
+    "texto": "Comprou antes? R$ 50 de desconto.",
+    "destaque": [
+     "R$ 50"
+    ],
+    "fundo": "escuro",
+    "tamanho": 150
+   }
+  },
+  {
+   "cena": "chips",
+   "entrada": null,
+   "t0": 5.834,
+   "t1": 8.748,
+   "fala": {
+    "t0": 5.884,
+    "t1": 8.498,
+    "texto": "Sete dias. Um vídeo por manhã. Planilha pronta."
+   },
+   "tela": {
+    "itens": [
+     "7 dias",
+     "1 vídeo por manhã",
+     "planilha pronta"
+    ],
+    "sincronizar": false,
+    "passo": 0.75,
+    "fundo": "creme",
+    "y": 880
+   }
+  },
+  {
+   "cena": "celular",
+   "entrada": null,
+   "t0": 8.748,
+   "t1": 11.561,
+   "fala": {
+    "t0": 8.798,
+    "t1": 11.311,
+    "texto": "Do controle de gastos até a primeira compra."
+   },
+   "tela": {
+    "texto": "Dos gastos à primeira compra",
+    "destaque": [
+     "primeira",
+     "compra"
+    ],
+    "app": "carteira",
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "preco",
+   "entrada": null,
+   "t0": 11.561,
+   "t1": 15.823,
+   "fala": {
+    "t0": 11.611,
+    "t1": 15.573,
+    "texto": "De duzentos e noventa e sete, por duzentos e quarenta e sete no Pix."
+   },
+   "tela": {
+    "de": "R$ 297",
+    "por": "R$ 247",
+    "sub": "até as 20h",
+    "palavraDe": "de",
+    "palavraPor": "por",
+    "fundo": "laranja"
+   }
+  },
+  {
+   "cena": "fim",
+   "entrada": "suave",
+   "t0": 15.823,
+   "t1": 19.623,
+   "fala": {
+    "t0": 15.873,
+    "t1": 17.687,
+    "texto": "Garante antes. Chama no direct."
+   },
+   "tela": {
+    "fundo": "escuro",
+    "botao": "chama"
+   }
+  }
+ ],
+ "total": 19.623,
+ "pov": "POV: você viu o curso antes de todo mundo"
+}

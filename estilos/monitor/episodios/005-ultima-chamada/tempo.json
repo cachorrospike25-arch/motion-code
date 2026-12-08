@@ -1,0 +1,122 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "cadeado",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 2.409,
+   "fala": {
+    "t0": 0.15,
+    "t1": 2.159,
+    "texto": "Faltam poucas horas pro curso abrir."
+   },
+   "tela": {
+    "conta": "Abre às 20h em",
+    "segundos": 5400,
+    "texto": "Faltam poucas horas.",
+    "destaque": [
+     "horas."
+    ],
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 2.409,
+   "t1": 5.734,
+   "fala": {
+    "t0": 2.459,
+    "t1": 5.484,
+    "texto": "E o desconto de cinquenta reais acaba às oito da noite."
+   },
+   "tela": {
+    "texto": "O desconto acaba às 20h.",
+    "destaque": [
+     "20h."
+    ],
+    "fundo": "laranja",
+    "tamanho": 160
+   }
+  },
+  {
+   "cena": "preco",
+   "entrada": null,
+   "t0": 5.734,
+   "t1": 9.977,
+   "fala": {
+    "t0": 5.784,
+    "t1": 9.727,
+    "texto": "Até lá, de duzentos e noventa e sete por duzentos e quarenta e sete."
+   },
+   "tela": {
+    "de": "R$ 297",
+    "por": "R$ 247",
+    "sub": "no Pix, até as 20h",
+    "palavraDe": "de",
+    "palavraPor": "por",
+    "fundo": "creme"
+   }
+  },
+  {
+   "cena": "chips",
+   "entrada": null,
+   "t0": 9.977,
+   "t1": 13.221,
+   "fala": {
+    "t0": 10.027,
+    "t1": 12.971,
+    "texto": "Sete vídeos, planilha pronta e uma tarefa por dia."
+   },
+   "tela": {
+    "itens": [
+     "7 vídeos",
+     "planilha pronta",
+     "1 tarefa por dia"
+    ],
+    "sincronizar": false,
+    "passo": 0.75,
+    "fundo": "escuro",
+    "y": 880
+   }
+  },
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 13.221,
+   "t1": 15.667,
+   "fala": {
+    "t0": 13.271,
+    "t1": 15.417,
+    "texto": "Depois das oito, volta pro preço cheio."
+   },
+   "tela": {
+    "texto": "Depois das 20h, preço cheio.",
+    "destaque": [
+     "cheio."
+    ],
+    "fundo": "creme",
+    "tamanho": 150
+   }
+  },
+  {
+   "cena": "fim",
+   "entrada": "suave",
+   "t0": 15.667,
+   "t1": 19.467,
+   "fala": {
+    "t0": 15.717,
+    "t1": 17.805,
+    "texto": "Não deixa pra depois. Chama no direct."
+   },
+   "tela": {
+    "fundo": "laranja",
+    "botao": "chama"
+   }
+  }
+ ],
+ "total": 19.467,
+ "pov": "POV: faltam poucas horas pro curso abrir"
+}

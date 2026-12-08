@@ -28,7 +28,7 @@
    "t1": 5.474,
    "fala": {
     "t0": 1.524,
-    "t1": 4.699,
+    "t1": 4.741,
     "texto": "Dinheiro parado na poupança rende menos que o Tesouro Selic."
    },
    "tela": {
@@ -75,10 +75,10 @@
    "cena": "chips",
    "entrada": null,
    "t0": 7.547,
-   "t1": 9.683,
+   "t1": 10.178,
    "fala": {
     "t0": 7.597,
-    "t1": 9.433,
+    "t1": 9.928,
     "texto": "Tesouro, CDB, LCI e LCA."
    },
    "tela": {
@@ -97,11 +97,11 @@
   {
    "cena": "chips",
    "entrada": null,
-   "t0": 9.683,
-   "t1": 12.463,
+   "t0": 10.178,
+   "t1": 13.611,
    "fala": {
-    "t0": 9.733,
-    "t1": 12.213,
+    "t0": 10.228,
+    "t1": 13.361,
     "texto": "Ações, fundos imobiliários e ETFs, sem medo."
    },
    "tela": {
@@ -119,11 +119,11 @@
   {
    "cena": "celular",
    "entrada": null,
-   "t0": 12.463,
-   "t1": 15.789,
+   "t0": 13.611,
+   "t1": 16.937,
    "fala": {
-    "t0": 12.513,
-    "t1": 15.539,
+    "t0": 13.661,
+    "t1": 16.687,
     "texto": "Sete dias. Sete vídeos. Uma carteira de verdade."
    },
    "tela": {
@@ -138,11 +138,11 @@
   {
    "cena": "fim",
    "entrada": "suave",
-   "t0": 15.789,
-   "t1": 19.589,
+   "t0": 16.937,
+   "t1": 20.737,
    "fala": {
-    "t0": 15.939,
-    "t1": 18.108,
+    "t0": 17.087,
+    "t1": 19.256,
     "texto": "Não Perca Mais Tempo. Chama no direct."
    },
    "tela": {
@@ -151,6 +151,6 @@
    }
   }
  ],
- "total": 19.589,
+ "total": 20.737,
  "pov": "POV: você ainda deixa tudo na poupança"
 }

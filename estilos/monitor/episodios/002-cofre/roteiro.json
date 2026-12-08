@@ -1,0 +1,155 @@
+{
+ "formato": "9:16",
+ "fps": 30,
+ "voz": "narrador",
+ "respiro": 0.25,
+ "pov": "POV: o curso que abre um vídeo por manhã",
+ "atos": [
+  {
+   "cena": "cadeado",
+   "dura": 1.3,
+   "narracao": {
+    "texto": "Esse curso tem um cofre.",
+    "em": 0.15
+   },
+   "tela": {
+    "texto": "Esse curso tem um cofre.",
+    "destaque": [
+     "cofre."
+    ],
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "relogio",
+   "dura": 1.6,
+   "narracao": {
+    "texto": "Todo dia, às sete da manhã, abre um vídeo novo.",
+    "em": 0.05
+   },
+   "tela": {
+    "texto": "Todo dia, às 7h, abre um vídeo novo.",
+    "destaque": [
+     "7h,"
+    ],
+    "gira": "sete",
+    "fundo": "laranja"
+   }
+  },
+  {
+   "cena": "cadeado",
+   "dura": 1.5,
+   "narracao": {
+    "texto": "Até lá, ele fica trancado.",
+    "em": 0.05
+   },
+   "tela": {
+    "conta": "Dia 3 abre em",
+    "texto": "Até lá, trancado.",
+    "destaque": [
+     "trancado."
+    ],
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "chips",
+   "dura": 1.4,
+   "narracao": {
+    "texto": "Sete vídeos. Sete dias. Uma tarefa por vez.",
+    "em": 0.05
+   },
+   "tela": {
+    "itens": [
+     "7 vídeos",
+     "7 dias",
+     "1 tarefa por vez"
+    ],
+    "sincronizar": false,
+    "passo": 0.75,
+    "fundo": "creme",
+    "y": 880
+   }
+  },
+  {
+   "cena": "celular",
+   "dura": 1.6,
+   "narracao": {
+    "texto": "No fim da semana, você fez a primeira compra e tem um plano pra dez anos.",
+    "em": 0.05
+   },
+   "tela": {
+    "texto": "Primeira compra + plano de 10 anos",
+    "destaque": [
+     "10",
+     "anos"
+    ],
+    "app": "carteira",
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "frase",
+   "dura": 1.4,
+   "narracao": {
+    "texto": "Sem dica quente. Sem day trade. Só o seu dinheiro trabalhando.",
+    "em": 0.05
+   },
+   "tela": {
+    "texto": "Sem dica quente. Sem day trade. Só o seu dinheiro trabalhando.",
+    "destaque": [
+     "trabalhando."
+    ],
+    "fundo": "laranja",
+    "tamanho": 120
+   }
+  },
+  {
+   "cena": "preco",
+   "dura": 1.5,
+   "narracao": {
+    "texto": "Preço de lançamento: duzentos e noventa e sete no Pix.",
+    "em": 0.05
+   },
+   "tela": {
+    "de": "R$ 497",
+    "por": "R$ 297",
+    "sub": "no Pix",
+    "palavraDe": "preço",
+    "palavraPor": "duzentos",
+    "fundo": "creme"
+   }
+  },
+  {
+   "cena": "celular",
+   "dura": 1.5,
+   "narracao": {
+    "texto": "Pagou, recebe o código, e o Dia 1 abre na hora.",
+    "em": 0.05
+   },
+   "tela": {
+    "texto": "Pagou, o Dia 1 abre na hora.",
+    "destaque": [
+     "na",
+     "hora."
+    ],
+    "app": "trilha",
+    "abre": 1,
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "fim",
+   "dura": 3.8,
+   "narracao": {
+    "texto": "Não Perca Mais Tempo. Chama no direct.",
+    "em": 0.15
+   },
+   "tela": {
+    "fundo": "escuro",
+    "botao": "chama"
+   },
+   "entrada": "suave"
+  }
+ ]
+}

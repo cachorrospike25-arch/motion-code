@@ -1,0 +1,156 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 1.474,
+   "fala": {
+    "t0": 0.15,
+    "t1": 1.224,
+    "texto": "Sem enrolação."
+   },
+   "tela": {
+    "texto": "Sem enrolação.",
+    "destaque": [
+     "enrolação."
+    ],
+    "fundo": "laranja",
+    "tamanho": 200
+   }
+  },
+  {
+   "cena": "barras",
+   "entrada": null,
+   "t0": 1.474,
+   "t1": 4.949,
+   "fala": {
+    "t0": 1.524,
+    "t1": 4.699,
+    "texto": "Dinheiro parado na poupança rende menos que o Tesouro Selic."
+   },
+   "tela": {
+    "titulo": "Parado na poupança?",
+    "destaque": [
+     "poupança?"
+    ],
+    "itens": [
+     [
+      "poupança",
+      0.55,
+      "apagado"
+     ],
+     [
+      "Tesouro Selic",
+      0.92,
+      "laranja"
+     ]
+    ],
+    "nota": "comparação ilustrativa, antes do imposto",
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 4.949,
+   "t1": 7.022,
+   "fala": {
+    "t0": 4.999,
+    "t1": 6.772,
+    "texto": "Aqui é reserva no lugar certo."
+   },
+   "tela": {
+    "texto": "Reserva no lugar certo.",
+    "destaque": [
+     "certo."
+    ],
+    "fundo": "creme",
+    "tamanho": 170
+   }
+  },
+  {
+   "cena": "chips",
+   "entrada": null,
+   "t0": 7.022,
+   "t1": 9.158,
+   "fala": {
+    "t0": 7.072,
+    "t1": 8.908,
+    "texto": "Tesouro, CDB, LCI e LCA."
+   },
+   "tela": {
+    "titulo": "Renda fixa",
+    "tituloFixo": true,
+    "itens": [
+     "Tesouro",
+     "CDB",
+     "LCI",
+     "LCA"
+    ],
+    "fundo": "laranja",
+    "y": 1000
+   }
+  },
+  {
+   "cena": "chips",
+   "entrada": null,
+   "t0": 9.158,
+   "t1": 11.938,
+   "fala": {
+    "t0": 9.208,
+    "t1": 11.688,
+    "texto": "Ações, fundos imobiliários e ETFs, sem medo."
+   },
+   "tela": {
+    "titulo": "Sem medo",
+    "tituloFixo": true,
+    "itens": [
+     "ações",
+     "fundos imobiliários",
+     "ETFs"
+    ],
+    "fundo": "escuro",
+    "y": 1000
+   }
+  },
+  {
+   "cena": "celular",
+   "entrada": null,
+   "t0": 11.938,
+   "t1": 15.264,
+   "fala": {
+    "t0": 11.988,
+    "t1": 15.014,
+    "texto": "Sete dias. Sete vídeos. Uma carteira de verdade."
+   },
+   "tela": {
+    "texto": "7 dias. Uma carteira de verdade.",
+    "destaque": [
+     "verdade."
+    ],
+    "app": "carteira",
+    "fundo": "creme"
+   }
+  },
+  {
+   "cena": "fim",
+   "entrada": "suave",
+   "t0": 15.264,
+   "t1": 19.064,
+   "fala": {
+    "t0": 15.414,
+    "t1": 17.584,
+    "texto": "Não Perca Mais Tempo. Chama no direct."
+   },
+   "tela": {
+    "fundo": "laranja",
+    "botao": "chama"
+   }
+  }
+ ],
+ "total": 19.064,
+ "pov": "POV: você ainda deixa tudo na poupança"
+}

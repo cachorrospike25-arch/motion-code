@@ -1,0 +1,183 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "celular",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 2.142,
+   "fala": {
+    "t0": 0.15,
+    "t1": 1.892,
+    "texto": "Abri o extrato e levei um susto."
+   },
+   "tela": {
+    "texto": "Abri o extrato e levei um susto.",
+    "destaque": [
+     "susto."
+    ],
+    "app": "extrato",
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 2.142,
+   "t1": 3.994,
+   "fala": {
+    "t0": 2.192,
+    "t1": 3.744,
+    "texto": "Pra onde foi o meu dinheiro?"
+   },
+   "tela": {
+    "texto": "Pra onde foi o meu dinheiro?",
+    "destaque": [
+     "dinheiro?"
+    ],
+    "fundo": "laranja",
+    "tamanho": 170
+   }
+  },
+  {
+   "cena": "frase",
+   "entrada": null,
+   "t0": 3.994,
+   "t1": 5.411,
+   "fala": {
+    "t0": 4.044,
+    "t1": 5.161,
+    "texto": "Calma. Tem jeito."
+   },
+   "tela": {
+    "texto": "Calma. Tem jeito.",
+    "destaque": [
+     "jeito."
+    ],
+    "fundo": "creme",
+    "tamanho": 190
+   }
+  },
+  {
+   "cena": "celular",
+   "entrada": null,
+   "t0": 5.411,
+   "t1": 8.121,
+   "fala": {
+    "t0": 5.461,
+    "t1": 7.871,
+    "texto": "Em sete dias, um vídeo secreto por manhã."
+   },
+   "tela": {
+    "texto": "7 dias, 1 vídeo secreto por manhã",
+    "destaque": [
+     "secreto"
+    ],
+    "app": "trilha",
+    "abre": 2,
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "chips",
+   "entrada": null,
+   "t0": 8.121,
+   "t1": 11.598,
+   "fala": {
+    "t0": 8.171,
+    "t1": 11.348,
+    "texto": "Você mapeia os gastos, sai das dívidas e monta a reserva."
+   },
+   "tela": {
+    "titulo": "Em uma semana",
+    "tituloFixo": true,
+    "itens": [
+     "gastos",
+     "dívidas",
+     "reserva"
+    ],
+    "fundo": "laranja",
+    "y": 980
+   }
+  },
+  {
+   "cena": "chips",
+   "entrada": null,
+   "t0": 11.598,
+   "t1": 14.71,
+   "fala": {
+    "t0": 11.648,
+    "t1": 14.46,
+    "texto": "Tesouro, CDB, ações e fundos. Sem medo."
+   },
+   "tela": {
+    "titulo": "Sem medo",
+    "tituloFixo": true,
+    "itens": [
+     "Tesouro",
+     "CDB",
+     "ações",
+     "fundos"
+    ],
+    "fundo": "escuro",
+    "y": 1000
+   }
+  },
+  {
+   "cena": "celular",
+   "entrada": null,
+   "t0": 14.71,
+   "t1": 17.379,
+   "fala": {
+    "t0": 14.76,
+    "t1": 17.129,
+    "texto": "Com planilha pronta e uma tarefa por dia."
+   },
+   "tela": {
+    "texto": "Planilha pronta + tarefa por dia",
+    "destaque": [
+     "pronta"
+    ],
+    "app": "planilha",
+    "fundo": "creme"
+   }
+  },
+  {
+   "cena": "preco",
+   "entrada": null,
+   "t0": 17.379,
+   "t1": 21.715,
+   "fala": {
+    "t0": 17.429,
+    "t1": 21.465,
+    "texto": "De quatrocentos e noventa e sete, por duzentos e noventa e sete no Pix."
+   },
+   "tela": {
+    "de": "R$ 497",
+    "por": "R$ 297",
+    "sub": "no Pix",
+    "palavraDe": "de",
+    "palavraPor": "por",
+    "fundo": "laranja"
+   }
+  },
+  {
+   "cena": "fim",
+   "entrada": "suave",
+   "t0": 21.715,
+   "t1": 25.515,
+   "fala": {
+    "t0": 21.865,
+    "t1": 24.034,
+    "texto": "Não Perca Mais Tempo. Chama no direct."
+   },
+   "tela": {
+    "fundo": "escuro",
+    "botao": "chama"
+   }
+  }
+ ],
+ "total": 25.515,
+ "pov": "POV: você abriu o extrato no fim do mês..."
+}

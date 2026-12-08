@@ -1,0 +1,137 @@
+{
+ "formato": "9:16",
+ "fps": 30,
+ "voz": "narrador",
+ "respiro": 0.25,
+ "pov": "POV: você ainda deixa tudo na poupança",
+ "atos": [
+  {
+   "cena": "frase",
+   "dura": 1.0,
+   "narracao": {
+    "texto": "Sem enrolação.",
+    "em": 0.15
+   },
+   "tela": {
+    "texto": "Sem enrolação.",
+    "destaque": [
+     "enrolação."
+    ],
+    "fundo": "laranja",
+    "tamanho": 200
+   }
+  },
+  {
+   "cena": "barras",
+   "dura": 4.0,
+   "narracao": {
+    "texto": "Dinheiro parado na poupança rende menos que o Tesouro Selic.",
+    "em": 0.05
+   },
+   "tela": {
+    "titulo": "Parado na poupança?",
+    "destaque": [
+     "poupança?"
+    ],
+    "itens": [
+     [
+      "poupança",
+      0.55,
+      "apagado"
+     ],
+     [
+      "Tesouro Selic",
+      0.92,
+      "laranja"
+     ]
+    ],
+    "nota": "comparação ilustrativa, antes do imposto",
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "frase",
+   "dura": 1.2,
+   "narracao": {
+    "texto": "Aqui é reserva no lugar certo.",
+    "em": 0.05
+   },
+   "tela": {
+    "texto": "Reserva no lugar certo.",
+    "destaque": [
+     "certo."
+    ],
+    "fundo": "creme",
+    "tamanho": 170
+   }
+  },
+  {
+   "cena": "chips",
+   "dura": 1.4,
+   "narracao": {
+    "texto": "Tesouro, CDB, LCI e LCA.",
+    "em": 0.05
+   },
+   "tela": {
+    "titulo": "Renda fixa",
+    "tituloFixo": true,
+    "itens": [
+     "Tesouro",
+     "CDB",
+     "LCI",
+     "LCA"
+    ],
+    "fundo": "laranja",
+    "y": 1000
+   }
+  },
+  {
+   "cena": "chips",
+   "dura": 1.4,
+   "narracao": {
+    "texto": "Ações, fundos imobiliários e ETFs, sem medo.",
+    "em": 0.05
+   },
+   "tela": {
+    "titulo": "Sem medo",
+    "tituloFixo": true,
+    "itens": [
+     "ações",
+     "fundos imobiliários",
+     "ETFs"
+    ],
+    "fundo": "escuro",
+    "y": 1000
+   }
+  },
+  {
+   "cena": "celular",
+   "dura": 1.5,
+   "narracao": {
+    "texto": "Sete dias. Sete vídeos. Uma carteira de verdade.",
+    "em": 0.05
+   },
+   "tela": {
+    "texto": "7 dias. Uma carteira de verdade.",
+    "destaque": [
+     "verdade."
+    ],
+    "app": "carteira",
+    "fundo": "creme"
+   }
+  },
+  {
+   "cena": "fim",
+   "dura": 3.8,
+   "narracao": {
+    "texto": "Não Perca Mais Tempo. Chama no direct.",
+    "em": 0.15
+   },
+   "tela": {
+    "fundo": "laranja",
+    "botao": "chama"
+   },
+   "entrada": "suave"
+  }
+ ]
+}

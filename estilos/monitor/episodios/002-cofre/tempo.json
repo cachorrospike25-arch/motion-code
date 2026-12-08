@@ -1,0 +1,180 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "cadeado",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 1.868,
+   "fala": {
+    "t0": 0.15,
+    "t1": 1.618,
+    "texto": "Esse curso tem um cofre."
+   },
+   "tela": {
+    "texto": "Esse curso tem um cofre.",
+    "destaque": [
+     "cofre."
+    ],
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "relogio",
+   "entrada": null,
+   "t0": 1.868,
+   "t1": 4.721,
+   "fala": {
+    "t0": 1.918,
+    "t1": 4.471,
+    "texto": "Todo dia, às sete da manhã, abre um vídeo novo."
+   },
+   "tela": {
+    "texto": "Todo dia, às 7h, abre um vídeo novo.",
+    "destaque": [
+     "7h,"
+    ],
+    "gira": "sete",
+    "fundo": "laranja"
+   }
+  },
+  {
+   "cena": "cadeado",
+   "entrada": null,
+   "t0": 4.721,
+   "t1": 6.71,
+   "fala": {
+    "t0": 4.771,
+    "t1": 6.46,
+    "texto": "Até lá, ele fica trancado."
+   },
+   "tela": {
+    "conta": "Dia 3 abre em",
+    "texto": "Até lá, trancado.",
+    "destaque": [
+     "trancado."
+    ],
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "chips",
+   "entrada": null,
+   "t0": 6.71,
+   "t1": 9.739,
+   "fala": {
+    "t0": 6.76,
+    "t1": 9.489,
+    "texto": "Sete vídeos. Sete dias. Uma tarefa por vez."
+   },
+   "tela": {
+    "itens": [
+     "7 vídeos",
+     "7 dias",
+     "1 tarefa por vez"
+    ],
+    "sincronizar": false,
+    "passo": 0.75,
+    "fundo": "creme",
+    "y": 880
+   }
+  },
+  {
+   "cena": "celular",
+   "entrada": null,
+   "t0": 9.739,
+   "t1": 13.95,
+   "fala": {
+    "t0": 9.789,
+    "t1": 13.7,
+    "texto": "No fim da semana, você fez a primeira compra e tem um plano pra dez anos."
+   },
+   "tela": {
+    "texto": "Primeira compra + plano de 10 anos",
+    "destaque": [
+     "10",
+     "anos"
+    ],
+    "app": "carteira",
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "chips",
+   "entrada": null,
+   "t0": 13.95,
+   "t1": 17.734,
+   "fala": {
+    "t0": 14.0,
+    "t1": 17.484,
+    "texto": "Sem dica quente. Sem day trade. Só o seu dinheiro trabalhando."
+   },
+   "tela": {
+    "titulo": "Sem dica quente. Sem day trade.",
+    "itens": [
+     "seu dinheiro trabalhando"
+    ],
+    "fundo": "laranja",
+    "y": 1180
+   }
+  },
+  {
+   "cena": "preco",
+   "entrada": null,
+   "t0": 17.734,
+   "t1": 21.279,
+   "fala": {
+    "t0": 17.784,
+    "t1": 21.029,
+    "texto": "Preço de lançamento: duzentos e noventa e sete no Pix."
+   },
+   "tela": {
+    "de": "R$ 497",
+    "por": "R$ 297",
+    "sub": "no Pix",
+    "palavraDe": "preço",
+    "palavraPor": "duzentos",
+    "fundo": "creme"
+   }
+  },
+  {
+   "cena": "celular",
+   "entrada": null,
+   "t0": 21.279,
+   "t1": 24.106,
+   "fala": {
+    "t0": 21.329,
+    "t1": 23.856,
+    "texto": "Pagou, recebe o código, e o Dia 1 abre na hora."
+   },
+   "tela": {
+    "texto": "Pagou, o Dia 1 abre na hora.",
+    "destaque": [
+     "na",
+     "hora."
+    ],
+    "app": "trilha",
+    "abre": 1,
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "fim",
+   "entrada": "suave",
+   "t0": 24.106,
+   "t1": 27.906,
+   "fala": {
+    "t0": 24.256,
+    "t1": 26.425,
+    "texto": "Não Perca Mais Tempo. Chama no direct."
+   },
+   "tela": {
+    "fundo": "escuro",
+    "botao": "chama"
+   }
+  }
+ ],
+ "total": 27.906,
+ "pov": "POV: o curso que abre um vídeo por manhã"
+}

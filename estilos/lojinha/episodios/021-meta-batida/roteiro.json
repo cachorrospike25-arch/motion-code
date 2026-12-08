@@ -1,0 +1,463 @@
+{
+ "titulo": "Meta batida",
+ "cena": {
+  "tipo": "cozinha",
+  "selo": "VOCÊ DECIDE",
+  "sabor": "NINHO COM UVA",
+  "pilha": 0,
+  "pilhaTotal": 200,
+  "pilhaItem": "brigadeiro",
+  "predios": [
+   "FARMÁCIA",
+   "ESCOLA",
+   "MERCADO"
+  ],
+  "preco": "BRIGADEIRO R$ 5",
+  "vizinha": "ALUGA-SE",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "CAIXA",
+    "valor": "R$ 1.492"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "BRIGADEIROS",
+    "valor": "0"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "ENCOMENDA",
+    "valor": "R$ 600"
+   },
+   {
+    "icone": "estrela",
+    "rotulo": "COMENTÁRIOS",
+    "valor": "+0"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "rita",
+    "x": 650,
+    "y": 1590,
+    "s": 1.4,
+    "v": {
+     "pele": "#c98a5a",
+     "cor": "#ff5fa0",
+     "cabelo": "coque"
+    }
+   },
+   {
+    "id": "prof",
+    "x": 900,
+    "y": 1620,
+    "s": 1.15,
+    "v": {
+     "cor": "#3b8be0",
+     "cabelo": "coque",
+     "pele": "#f1c49a"
+    },
+    "de": "dir",
+    "cenas": [
+     "calcada"
+    ]
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Vocês votaram: a Rita aceitou a encomenda!",
+   "destaque": [
+    "votaram:",
+    "aceitou",
+    "encomenda!"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "ENCOMENDA ACEITA",
+     "dura": 2.2,
+     "y": 760,
+     "cor": "#2fae5c"
+    },
+    {
+     "em": 1.6,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "feliz"
+    },
+    {
+     "em": 1.6,
+     "tipo": "acena",
+     "quem": "rita",
+     "dura": 1.4
+    }
+   ]
+  },
+  {
+   "texto": "E a @bravinha_bloxx pediu a parte 3. Taí!",
+   "voz": "E a Bravinha pediu a parte três. Taí!",
+   "destaque": [
+    "@bravinha_bloxx",
+    "parte",
+    "3."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.5,
+     "tipo": "comentario",
+     "usuario": "@bravinha_bloxx",
+     "texto": "Parte 3",
+     "dura": 2.6,
+     "y": 1000
+    }
+   ]
+  },
+  {
+   "texto": "Sexta à noite, ela enrolou 200 brigadeiros.",
+   "voz": "Sexta à noite, ela enrolou duzentos brigadeiros.",
+   "destaque": [
+    "noite,",
+    "200"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.5,
+     "tipo": "pilha",
+     "valor": 70
+    },
+    {
+     "em": 1.4,
+     "tipo": "pilha",
+     "valor": 140
+    },
+    {
+     "em": 2.2,
+     "tipo": "pilha",
+     "valor": 200
+    },
+    {
+     "em": 2.2,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "200"
+    },
+    {
+     "em": 2.4,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "cansado"
+    }
+   ]
+  },
+  {
+   "texto": "Sábado cedo, entregou tudo na escola.",
+   "destaque": [
+    "Sábado",
+    "escola."
+   ],
+   "pausa": 0.1,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "cenario",
+     "valor": "calcada"
+    },
+    {
+     "em": 0.3,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "feliz"
+    },
+    {
+     "em": 1.0,
+     "tipo": "entra",
+     "quem": "prof"
+    },
+    {
+     "em": 1.8,
+     "tipo": "balao",
+     "quem": "prof",
+     "texto": "Ficou lindo!",
+     "dura": 1.8,
+     "y": 1100
+    }
+   ]
+  },
+  {
+   "texto": "Recebeu R$ 600. Tirando R$ 200 de ingrediente, lucrou R$ 400.",
+   "voz": "Recebeu seiscentos reais. Tirando duzentos de ingrediente, lucrou quatrocentos.",
+   "destaque": [
+    "600.",
+    "lucrou",
+    "R$",
+    "400."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "0"
+    },
+    {
+     "em": 3.0,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 1.892"
+    }
+   ]
+  },
+  {
+   "texto": "E a professora vai indicar a Rita pra outras escolas.",
+   "destaque": [
+    "indicar",
+    "outras",
+    "escolas."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "balao",
+     "quem": "prof",
+     "texto": "Vou te indicar!",
+     "dura": 2.0,
+     "y": 1100
+    },
+    {
+     "em": 2.4,
+     "tipo": "sai",
+     "quem": "prof"
+    }
+   ]
+  },
+  {
+   "texto": "Nos comentários, foram 110. Só a Bravinha mandou 107!",
+   "voz": "Nos comentários, foram cento e dez. Só a Bravinha mandou cento e sete!",
+   "destaque": [
+    "110.",
+    "Bravinha",
+    "107!"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 1.0,
+     "tipo": "hud",
+     "i": 3,
+     "valor": "+110"
+    },
+    {
+     "em": 1.6,
+     "tipo": "comentario",
+     "usuario": "@bravinha_bloxx",
+     "texto": "Aceitar (x107) 🍫",
+     "dura": 2.8,
+     "y": 1000
+    },
+    {
+     "em": 2.2,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "choque"
+    }
+   ]
+  },
+  {
+   "texto": "A R$ 5 cada, mais R$ 550 no caixa!",
+   "voz": "A cinco reais cada, mais quinhentos e cinquenta reais no caixa!",
+   "destaque": [
+    "R$",
+    "5",
+    "550"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 1.6,
+     "tipo": "hud",
+     "i": 0,
+     "valor": "R$ 2.442"
+    },
+    {
+     "em": 1.8,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "A meta de R$ 2.000... foi batida!",
+   "voz": "A meta de dois mil reais... foi batida!",
+   "destaque": [
+    "meta",
+    "batida!"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.1,
+     "tipo": "meta",
+     "rotulo": "META DA RITA",
+     "total": 2000,
+     "atual": 1492
+    },
+    {
+     "em": 0.8,
+     "tipo": "meta",
+     "rotulo": "META DA RITA",
+     "total": 2000,
+     "atual": 2442
+    },
+    {
+     "em": 1.9,
+     "tipo": "banner",
+     "texto": "META BATIDA!",
+     "dura": 2.4,
+     "y": 760,
+     "cor": "#2fae5c"
+    },
+    {
+     "em": 1.9,
+     "tipo": "acena",
+     "quem": "rita",
+     "dura": 2.0
+    }
+   ]
+  },
+  {
+   "texto": "Agora a Rita pode ter a barraquinha dela.",
+   "destaque": [
+    "barraquinha",
+    "dela."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "cenario",
+     "valor": "feira"
+    }
+   ]
+  },
+  {
+   "texto": "A barraca do lado está vaga: R$ 400 por mês, freguesia certa todo sábado.",
+   "voz": "A barraca do lado está vaga: quatrocentos reais por mês, freguesia certa todo sábado.",
+   "destaque": [
+    "vaga:",
+    "R$",
+    "400",
+    "sábado."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "banner",
+     "texto": "1. BARRACA FIXA: R$ 400/MÊS",
+     "dura": 2.6,
+     "y": 520,
+     "cor": "#e8a23a"
+    }
+   ]
+  },
+  {
+   "texto": "Ou um carrinho próprio de R$ 1.800, pra vender na porta das escolas.",
+   "voz": "Ou um carrinho próprio de mil e oitocentos reais, pra vender na porta das escolas.",
+   "destaque": [
+    "carrinho",
+    "1.800,",
+    "escolas."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "banner",
+     "texto": "2. CARRINHO: R$ 1.800",
+     "dura": 2.6,
+     "y": 520,
+     "cor": "#3b8be0"
+    },
+    {
+     "em": 2.8,
+     "tipo": "expr",
+     "quem": "rita",
+     "expr": "neutro"
+    }
+   ]
+  },
+  {
+   "texto": "Barraca fixa, ou carrinho próprio?",
+   "destaque": [
+    "Barraca",
+    "fixa,",
+    "carrinho"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "painel",
+     "titulo": "O QUE A RITA FAZ?",
+     "opcoes": [
+      "BARRACA FIXA",
+      "CARRINHO"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, e segue o perfil pra ver a Rita crescer!",
+   "voz": "Comenta um ou dois, e segue o perfil pra ver a Rita crescer!",
+   "destaque": [
+    "1",
+    "2,",
+    "perfil",
+    "crescer!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "META BATIDA!",
+     "linha": "VOTA, COMENTA E SEGUE"
+    }
+   ]
+  },
+  {
+   "texto": "E quer um vídeo assim pro seu negócio? Pronto em 48 horas, sem você gravar. Teste de 15 segundos grátis. Link na bio.",
+   "voz": "E quer um vídeo assim pro seu negócio? Pronto em quarenta e oito horas, sem você gravar. Teste de quinze segundos grátis. Link na bio.",
+   "destaque": [
+    "vídeo",
+    "negócio?",
+    "48",
+    "grátis."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "produto",
+     "titulo": "QUER UM VÍDEO ASSIM?",
+     "itens": [
+      "PRONTO EM 48 H",
+      "SEM VOCÊ GRAVAR",
+      "TESTE DE 15 S GRÁTIS"
+     ],
+     "linha": "LINK NA BIO"
+    }
+   ]
+  }
+ ]
+}

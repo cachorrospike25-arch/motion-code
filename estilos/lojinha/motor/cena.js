@@ -205,7 +205,7 @@ function predio(x, y, w, h, cor, nome, toldo) {
 function cenaCalcada(c, t, meio) {
   g.fillStyle = grad(0, 1100, "#69c4ff", "#dff4ff"); g.fillRect(0, 0, W, 1180); circ(900, 360, 70, "#ffe27a", 0);
   [[140, 300, 1], [600, 240, 1.2]].forEach(([x, y, k], i) => { const xx = ((x + t * 12 * (i + 1)) % (W + 360)) - 180; g.fillStyle = "#fff"; [[0, 0, 70], [60, 16, 54], [-60, 18, 52]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(xx + dx * k, y + dy * k, r * k, 0, 7); g.fill(); }); });
-  predio(-30, 520, 360, 620, "#e3b58a", "FARMÁCIA", "#2fae5c"); predio(330, 470, 380, 670, "#a9c0d6", "PADARIA", "#e3343f"); predio(700, 560, 400, 580, "#e8a9a9", "MERCADO", "#3b8be0");
+  const pn = c.predios || ["FARMÁCIA", "PADARIA", "MERCADO"]; predio(-30, 520, 360, 620, "#e3b58a", pn[0], "#2fae5c"); predio(330, 470, 380, 670, "#a9c0d6", pn[1], "#e3343f"); predio(700, 560, 400, 580, "#e8a9a9", pn[2], "#3b8be0");
   g.fillStyle = "#cfc8bb"; g.fillRect(0, 1136, W, H - 1136); g.fillStyle = "#8f887a"; g.fillRect(0, 1136, W, 12); g.fillStyle = INK; g.fillRect(0, 1130, W, 6);
   g.strokeStyle = "rgba(90,80,65,.35)"; g.lineWidth = 3; let yy = 1160, hh = 40; while (yy < H) { g.beginPath(); g.moveTo(0, yy); g.lineTo(W, yy); g.stroke(); yy += hh; hh *= 1.18; }
   for (let j = -6; j <= 6; j++) { g.beginPath(); g.moveTo(W / 2 + j * 70, 1148); g.lineTo(W / 2 + j * 330, H); g.stroke(); }
@@ -221,7 +221,7 @@ function cenaCalcada(c, t, meio) {
   caixa(mx, 1290, mw, 50, 14, "#ffe3ef", 6); caixa(mx, 1290, mw, 150, 14, null, 6);
   caixa(mx + 40, 1245, 360, 46, 12, "#d9d9e2", 5);
   for (let k = 0; k < 9; k++) { const bx = mx + 76 + k * 36; circ(bx, 1235, 17, grad(1218, 1252, "#7a4326", "#4a2713"), 4); for (let q = 0; q < 4; q++) { g.fillStyle = ["#ff5fa0", "#ffd43b", "#fff", "#3b8be0"][q]; g.fillRect(bx - 8 + q * 4, 1225 + (q % 2) * 6, 3, 3); } }
-  caixa(mx + 100, 1340, 240, 80, 8, "#f6e3b4", 5); texto("BRIGADEIRO R$ 4", mx + 220, 1380, 34, "#7a2232", {});
+  caixa(mx + 100, 1340, 240, 80, 8, "#f6e3b4", 5); texto(c.preco || "BRIGADEIRO R$ 4", mx + 220, 1380, 34, "#7a2232", {});
   meio();
 }
 
@@ -248,7 +248,7 @@ function cenaFeira(c, t, meio) {
   barraca(-40, 760, 330, "#3fb560", null, ["#e3343f", "#ffb020", "#7cc142"]);
   // o Antônio foi embora (evento "sai" dele): a barraca vizinha vira "ALUGA-SE" (ou cena.vizinhaDepois)
   const saiAnt = ((L && L.eventos) || []).find(e => e.tipo === "sai" && e.quem === "antonio"), foiAnt = saiAnt && t > saiAnt.t + 0.8;
-  barraca(720, 760, 380, "#e8a23a", foiAnt ? ((L.cena && L.cena.vizinhaDepois) || "ALUGA-SE") : "PÃES DO ANTÔNIO", foiAnt ? ["#d9a066"] : ["#d9934a", "#c27a3a", "#f0c27a"]);
+  const vaga = foiAnt || c.vizinha; barraca(720, 760, 380, "#e8a23a", c.vizinha || (foiAnt ? ((L.cena && L.cena.vizinhaDepois) || "ALUGA-SE") : "PÃES DO ANTÔNIO"), vaga ? ["#d9a066"] : ["#d9934a", "#c27a3a", "#f0c27a"]);
   // chão de paralelepípedo
   g.fillStyle = "#b9b0a2"; g.fillRect(0, 1180, W, H - 1180); g.fillStyle = INK; g.fillRect(0, 1176, W, 6);
   let yy = 1188, hh = 26, lin = 0; while (yy < H) { for (let x = -((lin % 2) * hh); x < W; x += hh * 1.6) { rr(x + 3, yy + 3, hh * 1.6 - 6, hh - 6, 6); g.fillStyle = (Math.floor(x / 37) + lin) % 3 ? "#c9c0b0" : "#ada392"; g.fill(); } yy += hh; hh *= 1.12; lin++; }
@@ -304,6 +304,13 @@ function panetone(x, y, s) {
   caixa(-38, -48, 76, 48, 6, "#f6d36b", 5); g.save(); rr(-38, -48, 76, 48, 6); g.clip(); for (let k = -4; k < 6; k++) { g.fillStyle = "#e8363a"; g.fillRect(-38 + k * 16, -48, 7, 48); } g.restore(); caixa(-38, -48, 76, 48, 6, null, 5);
   caixa(-42, -30, 84, 12, 5, "#2fae5c", 4); g.restore();
 }
+function brigadeiro(x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  caixa(-30, -22, 60, 22, 6, "#ff8cbd", 4);
+  circ(0, -36, 26, grad(-62, -10, "#7a4326", "#4a2713"), 4);
+  for (let q = 0; q < 6; q++) { g.fillStyle = ["#ff5fa0", "#ffd43b", "#fff", "#3b8be0", "#7cc142", "#fff"][q]; g.fillRect(-14 + (q % 3) * 11, -50 + Math.floor(q / 3) * 12 + (q % 2) * 3, 4, 4); }
+  g.restore();
+}
 function mesaPanetones(c, t) {
   // mesa encostada na parede da esquerda; a pilha cresce com o evento "pilha" {valor} (de um total c.pilhaTotal)
   sombraChao(270, 1188, 230, 16, 0.22);
@@ -316,11 +323,11 @@ function mesaPanetones(c, t) {
   linhas.forEach((n, row) => { for (let j = 0; j < n; j++, k++) {
     if (k >= Math.max(nA, nB)) return;
     const novo = k >= nA, ap = novo && ult ? back((t - ult.t - (k - nA) * 0.12) / 0.35) : 1; if (ap <= 0) continue;
-    const x = 270 + (j - (n - 1) / 2) * 84, y = 1002 - row * 52; panetone(x, y - (1 - ap) * 60, 1.02 * ap);
+    const x = 270 + (j - (n - 1) / 2) * 84, y = 1002 - row * 52; (c.pilhaItem === "brigadeiro" ? brigadeiro : panetone)(x, y - (1 - ap) * 60, 1.02 * ap);
   } });
   // faltando: contornos tracejados até o total
   g.save(); g.setLineDash([10, 8]); g.lineWidth = 4; g.strokeStyle = "rgba(42,26,20,.35)"; k = 0;
-  linhas.forEach((n, row) => { for (let j = 0; j < n; j++, k++) { if (k < Math.max(nA, nB)) continue; const x = 270 + (j - (n - 1) / 2) * 84, y = 1002 - row * 52; g.beginPath(); g.ellipse(x, y - 46, 38, 30, 0, Math.PI, 0); g.lineTo(x + 38, y); g.lineTo(x - 38, y); g.closePath(); g.stroke(); } });
+  linhas.forEach((n, row) => { for (let j = 0; j < n; j++, k++) { if (k < Math.max(nA, nB)) continue; const x = 270 + (j - (n - 1) / 2) * 84, y = 1002 - row * 52; g.beginPath(); if (c.pilhaItem === "brigadeiro") g.arc(x, y - 36, 26, 0, 7); else { g.ellipse(x, y - 46, 38, 30, 0, Math.PI, 0); g.lineTo(x + 38, y); g.lineTo(x - 38, y); g.closePath(); } g.stroke(); } });
   g.restore();
 }
 function fumacaForno(desde, t) {

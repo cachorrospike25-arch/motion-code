@@ -26,7 +26,8 @@
    "dura": 4.0,
    "narracao": {
     "texto": "Dinheiro parado na poupança rende menos que o Tesouro Selic.",
-    "em": 0.05
+    "em": 0.05,
+    "voz_texto": "Dinheiro parado na poupança rende menos que o Tesouro Selique."
    },
    "tela": {
     "titulo": "Parado na poupança?",
@@ -70,7 +71,8 @@
    "dura": 1.4,
    "narracao": {
     "texto": "Tesouro, CDB, LCI e LCA.",
-    "em": 0.05
+    "em": 0.05,
+    "voz_texto": "Tesouro, cê dê bê, éle cê i e éle cê a."
    },
    "tela": {
     "titulo": "Renda fixa",
@@ -90,7 +92,8 @@
    "dura": 1.4,
    "narracao": {
     "texto": "Ações, fundos imobiliários e ETFs, sem medo.",
-    "em": 0.05
+    "em": 0.05,
+    "voz_texto": "E também ações, fundos imobiliários e etefes, sem medo."
    },
    "tela": {
     "titulo": "Sem medo",

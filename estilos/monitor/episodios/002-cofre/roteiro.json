@@ -93,7 +93,8 @@
    "dura": 1.4,
    "narracao": {
     "texto": "Sem dica quente. Sem day trade. Só o seu dinheiro trabalhando.",
-    "em": 0.05
+    "em": 0.05,
+    "voz_texto": "Sem dica quente. Sem dêi trêidi. Só o seu dinheiro trabalhando."
    },
    "tela": {
     "texto": "Sem dica quente. Sem day trade. Só o seu dinheiro trabalhando.",

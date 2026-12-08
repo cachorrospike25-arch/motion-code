@@ -25,7 +25,7 @@
    "cena": "barras",
    "entrada": null,
    "t0": 1.474,
-   "t1": 4.949,
+   "t1": 5.474,
    "fala": {
     "t0": 1.524,
     "t1": 4.699,
@@ -55,11 +55,11 @@
   {
    "cena": "frase",
    "entrada": null,
-   "t0": 4.949,
-   "t1": 7.022,
+   "t0": 5.474,
+   "t1": 7.547,
    "fala": {
-    "t0": 4.999,
-    "t1": 6.772,
+    "t0": 5.524,
+    "t1": 7.297,
     "texto": "Aqui é reserva no lugar certo."
    },
    "tela": {
@@ -74,11 +74,11 @@
   {
    "cena": "chips",
    "entrada": null,
-   "t0": 7.022,
-   "t1": 9.158,
+   "t0": 7.547,
+   "t1": 9.683,
    "fala": {
-    "t0": 7.072,
-    "t1": 8.908,
+    "t0": 7.597,
+    "t1": 9.433,
     "texto": "Tesouro, CDB, LCI e LCA."
    },
    "tela": {
@@ -97,11 +97,11 @@
   {
    "cena": "chips",
    "entrada": null,
-   "t0": 9.158,
-   "t1": 11.938,
+   "t0": 9.683,
+   "t1": 12.463,
    "fala": {
-    "t0": 9.208,
-    "t1": 11.688,
+    "t0": 9.733,
+    "t1": 12.213,
     "texto": "Ações, fundos imobiliários e ETFs, sem medo."
    },
    "tela": {
@@ -119,11 +119,11 @@
   {
    "cena": "celular",
    "entrada": null,
-   "t0": 11.938,
-   "t1": 15.264,
+   "t0": 12.463,
+   "t1": 15.789,
    "fala": {
-    "t0": 11.988,
-    "t1": 15.014,
+    "t0": 12.513,
+    "t1": 15.539,
     "texto": "Sete dias. Sete vídeos. Uma carteira de verdade."
    },
    "tela": {
@@ -138,11 +138,11 @@
   {
    "cena": "fim",
    "entrada": "suave",
-   "t0": 15.264,
-   "t1": 19.064,
+   "t0": 15.789,
+   "t1": 19.589,
    "fala": {
-    "t0": 15.414,
-    "t1": 17.584,
+    "t0": 15.939,
+    "t1": 18.108,
     "texto": "Não Perca Mais Tempo. Chama no direct."
    },
    "tela": {
@@ -151,6 +151,6 @@
    }
   }
  ],
- "total": 19.064,
+ "total": 19.589,
  "pov": "POV: você ainda deixa tudo na poupança"
 }

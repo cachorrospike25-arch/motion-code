@@ -101,32 +101,32 @@
    }
   },
   {
-   "cena": "chips",
+   "cena": "frase",
    "entrada": null,
    "t0": 13.95,
-   "t1": 17.734,
+   "t1": 17.834,
    "fala": {
     "t0": 14.0,
-    "t1": 17.484,
+    "t1": 17.584,
     "texto": "Sem dica quente. Sem day trade. Só o seu dinheiro trabalhando."
    },
    "tela": {
-    "titulo": "Sem dica quente. Sem day trade.",
-    "itens": [
-     "seu dinheiro trabalhando"
+    "texto": "Sem dica quente. Sem day trade. Só o seu dinheiro trabalhando.",
+    "destaque": [
+     "trabalhando."
     ],
     "fundo": "laranja",
-    "y": 1180
+    "tamanho": 120
    }
   },
   {
    "cena": "preco",
    "entrada": null,
-   "t0": 17.734,
-   "t1": 21.279,
+   "t0": 17.834,
+   "t1": 21.379,
    "fala": {
-    "t0": 17.784,
-    "t1": 21.029,
+    "t0": 17.884,
+    "t1": 21.129,
     "texto": "Preço de lançamento: duzentos e noventa e sete no Pix."
    },
    "tela": {
@@ -141,11 +141,11 @@
   {
    "cena": "celular",
    "entrada": null,
-   "t0": 21.279,
-   "t1": 24.106,
+   "t0": 21.379,
+   "t1": 24.206,
    "fala": {
-    "t0": 21.329,
-    "t1": 23.856,
+    "t0": 21.429,
+    "t1": 23.956,
     "texto": "Pagou, recebe o código, e o Dia 1 abre na hora."
    },
    "tela": {
@@ -162,11 +162,11 @@
   {
    "cena": "fim",
    "entrada": "suave",
-   "t0": 24.106,
-   "t1": 27.906,
+   "t0": 24.206,
+   "t1": 28.006,
    "fala": {
-    "t0": 24.256,
-    "t1": 26.425,
+    "t0": 24.356,
+    "t1": 26.525,
     "texto": "Não Perca Mais Tempo. Chama no direct."
    },
    "tela": {
@@ -175,6 +175,6 @@
    }
   }
  ],
- "total": 27.906,
+ "total": 28.006,
  "pov": "POV: o curso que abre um vídeo por manhã"
 }

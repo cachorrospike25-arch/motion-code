@@ -1,0 +1,270 @@
+{
+  "titulo": "Rita: a encomenda de 200",
+  "estilo": "vila-acesa",
+  "formato": "9:16",
+  "fps": 30,
+  "voz": "narradora",
+  "serie": "Rita do brigadeiro (Instagram @fora_do_roteiroai)",
+  "tema": "episódio 4 da Rita: vocês votaram ACEITAR; a encomenda da professora, a sexta à noite e a prima Duda",
+  "atos": [
+    {
+      "cena": "rita-noite",
+      "dura": 6.5,
+      "narracao": {
+        "texto": "Na Vila Acesa, a Rita faz brigadeiro de noite. E vocês votaram: aceitar a encomenda!",
+        "direcao": "calorosa, como quem abre um livro, animada no aceitar a encomenda",
+        "em": 0.6
+      },
+      "tela": {
+        "comodo": "salao",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "rita",
+            "dx": -130,
+            "k": 0.62,
+            "gesto": "mexe"
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "pote",
+            "dx": 120,
+            "dy": -20,
+            "em": 1.0,
+            "de": 1492
+          },
+          {
+            "tipo": "texto",
+            "txt": "@bravinha_bloxx +R$ 1.100",
+            "dx": -30,
+            "dy": -200,
+            "tam": 30,
+            "em": 3.0
+          }
+        ]
+      }
+    },
+    {
+      "cena": "rita-contas",
+      "dura": 6,
+      "narracao": {
+        "texto": "Duzentos brigadeiros por seiscentos reais. Tirando os ingredientes, sobram quatrocentos e vinte.",
+        "direcao": "contando nos dedos, satisfeita no quatrocentos e vinte",
+        "em": 0.4
+      },
+      "tela": {
+        "comodo": "salao",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "rita",
+            "dx": -130,
+            "k": 0.62,
+            "gesto": "segura"
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "conta",
+            "linhas": [
+              "R$ 600",
+              "− 180",
+              "= 420"
+            ],
+            "dx": -95,
+            "dy": -60,
+            "em": 0.3
+          },
+          {
+            "tipo": "pote",
+            "dx": 150,
+            "dy": -20,
+            "em": 2.6,
+            "de": 1492,
+            "para": 1912
+          }
+        ]
+      }
+    },
+    {
+      "cena": "professora",
+      "dura": 6.5,
+      "narracao": {
+        "texto": "A professora quer tudo no sábado. Bem na hora da feira.",
+        "direcao": "pausa curta antes do bem na hora da feira, um pouco preocupada",
+        "em": 1.7
+      },
+      "tela": {
+        "comodo": "escola",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "professora",
+            "dx": -120,
+            "k": 0.6,
+            "gesto": "aponta"
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "caixas",
+            "n": 6,
+            "dx": 90,
+            "dy": 100,
+            "em": 0.3,
+            "txt": "200"
+          },
+          {
+            "tipo": "texto",
+            "txt": "SÁBADO",
+            "dx": -40,
+            "dy": -200,
+            "tam": 48,
+            "em": 1.8
+          }
+        ]
+      },
+      "entrada": "zoom"
+    },
+    {
+      "cena": "rita-relogio",
+      "dura": 6.5,
+      "narracao": {
+        "texto": "É sexta, onze da noite. E ainda faltam cento e vinte pra enrolar.",
+        "direcao": "mais lenta, cansada junto com ela",
+        "em": 1.7
+      },
+      "tela": {
+        "comodo": "salao",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "rita",
+            "dx": -130,
+            "k": 0.62,
+            "gesto": "cansada"
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "relogio",
+            "hora": "23h",
+            "dx": 110,
+            "dy": -40,
+            "em": 0.2,
+            "corre": 3
+          },
+          {
+            "tipo": "brigadeiros",
+            "n": 8,
+            "cols": 4,
+            "dx": 80,
+            "dy": 170,
+            "em": 1.8,
+            "txt": "faltam 120"
+          }
+        ]
+      },
+      "entrada": "zoom"
+    },
+    {
+      "cena": "rita-duda",
+      "dura": 6.5,
+      "narracao": {
+        "texto": "Aí a prima Duda aparece na porta: eu ajudo, mas cobro sessenta reais.",
+        "direcao": "divertida, imitando a Duda no eu ajudo",
+        "em": 0.4
+      },
+      "tela": {
+        "comodo": "salao",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "rita",
+            "dx": -150,
+            "k": 0.62,
+            "gesto": "cansada"
+          },
+          {
+            "quem": "duda",
+            "dx": 120,
+            "k": 0.66,
+            "gesto": "acena",
+            "entra": 0,
+            "vira": -1
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "etiqueta",
+            "txt": "R$ 60",
+            "dx": 40,
+            "dy": -110,
+            "em": 2.4
+          }
+        ]
+      }
+    },
+    {
+      "cena": "rita-pergunta",
+      "dura": 8,
+      "narracao": {
+        "texto": "Pagar a prima, ou enrolar tudo sozinha? Comenta um ou dois. Cada comentário vale cinco reais.",
+        "direcao": "convidando quem assiste, clara nos números um e dois",
+        "em": 0.4
+      },
+      "tela": {
+        "comodo": "salao",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "rita",
+            "dx": -170,
+            "k": 0.62,
+            "gesto": "parada",
+            "escala": 0.9
+          },
+          {
+            "quem": "duda",
+            "dx": 190,
+            "k": 0.66,
+            "gesto": "parada",
+            "vira": -1,
+            "escala": 0.9
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "opcoes",
+            "a": "PAGAR",
+            "sa": "− R$ 60",
+            "b": "SOZINHA",
+            "sb": "a noite toda",
+            "dx": 0,
+            "dy": -60,
+            "em": 0.3
+          },
+          {
+            "tipo": "texto",
+            "txt": "faltam R$ 88",
+            "dx": 0,
+            "dy": 110,
+            "tam": 40,
+            "em": 4.5
+          }
+        ]
+      }
+    },
+    {
+      "cena": "final",
+      "dura": 7,
+      "entrada": "zoom",
+      "narracao": {
+        "texto": "E enquanto a vila dorme... a Rita continua enrolando. Até sábado.",
+        "direcao": "quase sussurrando, devagar, como quem fecha o livro",
+        "em": 1.2
+      }
+    }
+  ]
+}

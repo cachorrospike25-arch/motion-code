@@ -1,0 +1,277 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "rita-noite",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 6.503,
+   "fala": {
+    "t0": 0.6,
+    "t1": 5.803,
+    "texto": "Na Vila Acesa, a Rita faz brigadeiro de noite. E vocês votaram: aceitar a encomenda!"
+   },
+   "tela": {
+    "comodo": "salao",
+    "foco": 0.5,
+    "gente": [
+     {
+      "quem": "rita",
+      "dx": -130,
+      "k": 0.62,
+      "gesto": "mexe"
+     }
+    ],
+    "luz": [
+     {
+      "tipo": "pote",
+      "dx": 120,
+      "dy": -20,
+      "em": 1.0,
+      "de": 1492
+     },
+     {
+      "tipo": "texto",
+      "txt": "@bravinha_bloxx +R$ 1.100",
+      "dx": -30,
+      "dy": -200,
+      "tam": 30,
+      "em": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "cena": "rita-contas",
+   "entrada": null,
+   "t0": 6.503,
+   "t1": 13.216,
+   "fala": {
+    "t0": 6.903,
+    "t1": 12.516,
+    "texto": "Duzentos brigadeiros por seiscentos reais. Tirando os ingredientes, sobram quatrocentos e vinte."
+   },
+   "tela": {
+    "comodo": "salao",
+    "foco": 0.5,
+    "gente": [
+     {
+      "quem": "rita",
+      "dx": -130,
+      "k": 0.62,
+      "gesto": "segura"
+     }
+    ],
+    "luz": [
+     {
+      "tipo": "conta",
+      "linhas": [
+       "R$ 600",
+       "− 180",
+       "= 420"
+      ],
+      "dx": -95,
+      "dy": -60,
+      "em": 0.3
+     },
+     {
+      "tipo": "pote",
+      "dx": 150,
+      "dy": -20,
+      "em": 2.6,
+      "de": 1492,
+      "para": 1912
+     }
+    ]
+   }
+  },
+  {
+   "cena": "professora",
+   "entrada": "zoom",
+   "t0": 13.216,
+   "t1": 19.716,
+   "fala": {
+    "t0": 14.916,
+    "t1": 18.128,
+    "texto": "A professora quer tudo no sábado. Bem na hora da feira."
+   },
+   "tela": {
+    "comodo": "escola",
+    "foco": 0.5,
+    "gente": [
+     {
+      "quem": "professora",
+      "dx": -120,
+      "k": 0.6,
+      "gesto": "aponta"
+     }
+    ],
+    "luz": [
+     {
+      "tipo": "caixas",
+      "n": 6,
+      "dx": 90,
+      "dy": 100,
+      "em": 0.3,
+      "txt": "200"
+     },
+     {
+      "tipo": "texto",
+      "txt": "SÁBADO",
+      "dx": -40,
+      "dy": -200,
+      "tam": 48,
+      "em": 1.8
+     }
+    ]
+   }
+  },
+  {
+   "cena": "rita-relogio",
+   "entrada": "zoom",
+   "t0": 19.716,
+   "t1": 26.216,
+   "fala": {
+    "t0": 21.416,
+    "t1": 25.27,
+    "texto": "É sexta, onze da noite. E ainda faltam cento e vinte pra enrolar."
+   },
+   "tela": {
+    "comodo": "salao",
+    "foco": 0.5,
+    "gente": [
+     {
+      "quem": "rita",
+      "dx": -130,
+      "k": 0.62,
+      "gesto": "cansada"
+     }
+    ],
+    "luz": [
+     {
+      "tipo": "relogio",
+      "hora": "23h",
+      "dx": 110,
+      "dy": -40,
+      "em": 0.2,
+      "corre": 3
+     },
+     {
+      "tipo": "brigadeiros",
+      "n": 8,
+      "cols": 4,
+      "dx": 80,
+      "dy": 170,
+      "em": 1.8,
+      "txt": "faltam 120"
+     }
+    ]
+   }
+  },
+  {
+   "cena": "rita-duda",
+   "entrada": null,
+   "t0": 26.216,
+   "t1": 32.716,
+   "fala": {
+    "t0": 26.616,
+    "t1": 30.75,
+    "texto": "Aí a prima Duda aparece na porta: eu ajudo, mas cobro sessenta reais."
+   },
+   "tela": {
+    "comodo": "salao",
+    "foco": 0.5,
+    "gente": [
+     {
+      "quem": "rita",
+      "dx": -150,
+      "k": 0.62,
+      "gesto": "cansada"
+     },
+     {
+      "quem": "duda",
+      "dx": 120,
+      "k": 0.66,
+      "gesto": "acena",
+      "entra": 0,
+      "vira": -1
+     }
+    ],
+    "luz": [
+     {
+      "tipo": "etiqueta",
+      "txt": "R$ 60",
+      "dx": 40,
+      "dy": -110,
+      "em": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "cena": "rita-pergunta",
+   "entrada": null,
+   "t0": 32.716,
+   "t1": 40.716,
+   "fala": {
+    "t0": 33.116,
+    "t1": 38.524,
+    "texto": "Pagar a prima, ou enrolar tudo sozinha? Comenta um ou dois. Cada comentário vale cinco reais."
+   },
+   "tela": {
+    "comodo": "salao",
+    "foco": 0.5,
+    "gente": [
+     {
+      "quem": "rita",
+      "dx": -170,
+      "k": 0.62,
+      "gesto": "parada",
+      "escala": 0.9
+     },
+     {
+      "quem": "duda",
+      "dx": 190,
+      "k": 0.66,
+      "gesto": "parada",
+      "vira": -1,
+      "escala": 0.9
+     }
+    ],
+    "luz": [
+     {
+      "tipo": "opcoes",
+      "a": "PAGAR",
+      "sa": "− R$ 60",
+      "b": "SOZINHA",
+      "sb": "a noite toda",
+      "dx": 0,
+      "dy": -60,
+      "em": 0.3
+     },
+     {
+      "tipo": "texto",
+      "txt": "faltam R$ 88",
+      "dx": 0,
+      "dy": 110,
+      "tam": 40,
+      "em": 4.5
+     }
+    ]
+   }
+  },
+  {
+   "cena": "final",
+   "entrada": "zoom",
+   "t0": 40.716,
+   "t1": 47.716,
+   "fala": {
+    "t0": 41.916,
+    "t1": 45.543,
+    "texto": "E enquanto a vila dorme... a Rita continua enrolando. Até sábado."
+   }
+  }
+ ],
+ "total": 47.716
+}

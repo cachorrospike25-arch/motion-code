@@ -1,0 +1,187 @@
+{
+  "titulo": "Rita: a barraquinha (final da temporada)",
+  "estilo": "vila-acesa",
+  "formato": "9:16",
+  "fps": 30,
+  "voz": "narradora",
+  "serie": "Rita do brigadeiro (Instagram @fora_do_roteiroai)",
+  "tema": "episódio 6 da Rita: a meta de R$ 2.000 batida, a barraquinha com o nome escolhido pelos seguidores, os agradecimentos e o próximo personagem",
+  "atos": [
+    {
+      "cena": "barraquinha",
+      "dura": 7,
+      "narracao": {
+        "texto": "Dois mil reais. A Rita abriu a barraquinha com o nome que vocês escolheram.",
+        "direcao": "emocionada, festa contida, devagar no dois mil reais",
+        "em": 0.6
+      },
+      "tela": {
+        "comodo": "biblioteca",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "rita",
+            "dx": -180,
+            "k": 0.62,
+            "gesto": "festa"
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "barraca",
+            "dx": 20,
+            "dy": 60,
+            "em": 0.2,
+            "n": 18,
+            "placa": "[nome escolhido]"
+          },
+          {
+            "tipo": "confete",
+            "dx": 20,
+            "dy": -200,
+            "em": 1.0
+          },
+          {
+            "tipo": "texto",
+            "txt": "R$ 2.000",
+            "dx": 60,
+            "dy": 300,
+            "tam": 56,
+            "em": 1.6
+          }
+        ]
+      }
+    },
+    {
+      "cena": "caminho",
+      "dura": 7,
+      "narracao": {
+        "texto": "Começou com cento e quarenta reais, um sabor de uva e muita madrugada.",
+        "direcao": "lembrando com carinho, mais lenta",
+        "em": 1.7
+      },
+      "tela": {
+        "comodo": "salao",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "rita",
+            "dx": -170,
+            "k": 0.62,
+            "gesto": "mexe",
+            "escala": 0.9
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "caminho",
+            "marcos": [
+              "R$ 140",
+              "uva",
+              "sozinha",
+              "200",
+              "feira",
+              "R$ 2.000"
+            ],
+            "dx": 0,
+            "dy": -60,
+            "em": 0.2
+          }
+        ]
+      },
+      "entrada": "zoom"
+    },
+    {
+      "cena": "obrigada",
+      "dura": 7,
+      "narracao": {
+        "texto": "Obrigada a cada um que comentou. Vocês construíram isso junto com ela.",
+        "direcao": "agradecida, quente, sorrindo",
+        "em": 0.4
+      },
+      "tela": {
+        "comodo": "salao",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "rita",
+            "dx": -170,
+            "k": 0.62,
+            "gesto": "acena",
+            "escala": 0.9
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "lista",
+            "itens": [
+              "@bravinha_bloxx",
+              "@eloahluanesp",
+              "@yulliara.angel",
+              "@eyshilamourada",
+              "e você"
+            ],
+            "dx": 20,
+            "dy": -200,
+            "tam": 28,
+            "em": 0.6
+          },
+          {
+            "tipo": "coracoes",
+            "n": 6,
+            "dx": 60,
+            "dy": 60,
+            "em": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "cena": "proximo",
+      "dura": 8.5,
+      "narracao": {
+        "texto": "E agora, quem é o próximo? Marta, Beto ou Cida? Comenta um, dois ou três.",
+        "direcao": "curiosa, convidando, clara nos números",
+        "em": 1.7
+      },
+      "tela": {
+        "comodo": "escola",
+        "foco": 0.5,
+        "gente": [],
+        "luz": [
+          {
+            "tipo": "icones",
+            "itens": [
+              [
+                "bolo",
+                "Marta"
+              ],
+              [
+                "chave",
+                "Beto"
+              ],
+              [
+                "agulha",
+                "Cida"
+              ]
+            ],
+            "dx": 0,
+            "dy": -80,
+            "em": 0.6
+          }
+        ]
+      },
+      "entrada": "zoom"
+    },
+    {
+      "cena": "final",
+      "dura": 7,
+      "entrada": "zoom",
+      "narracao": {
+        "texto": "E quando a vila dorme... uma nova história começa. Até a próxima.",
+        "direcao": "quase sussurrando, devagar, como quem fecha o livro",
+        "em": 1.2
+      }
+    }
+  ]
+}

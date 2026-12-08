@@ -1,0 +1,190 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "barraquinha",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 7.0,
+   "fala": {
+    "t0": 0.6,
+    "t1": 4.647,
+    "texto": "Dois mil reais. A Rita abriu a barraquinha com o nome que vocês escolheram."
+   },
+   "tela": {
+    "comodo": "biblioteca",
+    "foco": 0.5,
+    "gente": [
+     {
+      "quem": "rita",
+      "dx": -180,
+      "k": 0.62,
+      "gesto": "festa"
+     }
+    ],
+    "luz": [
+     {
+      "tipo": "barraca",
+      "dx": 20,
+      "dy": 60,
+      "em": 0.2,
+      "n": 18,
+      "placa": "[nome escolhido]"
+     },
+     {
+      "tipo": "confete",
+      "dx": 20,
+      "dy": -200,
+      "em": 1.0
+     },
+     {
+      "tipo": "texto",
+      "txt": "R$ 2.000",
+      "dx": 60,
+      "dy": 300,
+      "tam": 56,
+      "em": 1.6
+     }
+    ]
+   }
+  },
+  {
+   "cena": "caminho",
+   "entrada": "zoom",
+   "t0": 7.0,
+   "t1": 14.0,
+   "fala": {
+    "t0": 8.7,
+    "t1": 12.802,
+    "texto": "Começou com cento e quarenta reais, um sabor de uva e muita madrugada."
+   },
+   "tela": {
+    "comodo": "salao",
+    "foco": 0.5,
+    "gente": [
+     {
+      "quem": "rita",
+      "dx": -170,
+      "k": 0.62,
+      "gesto": "mexe",
+      "escala": 0.9
+     }
+    ],
+    "luz": [
+     {
+      "tipo": "caminho",
+      "marcos": [
+       "R$ 140",
+       "uva",
+       "sozinha",
+       "200",
+       "feira",
+       "R$ 2.000"
+      ],
+      "dx": 0,
+      "dy": -60,
+      "em": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "cena": "obrigada",
+   "entrada": null,
+   "t0": 14.0,
+   "t1": 21.0,
+   "fala": {
+    "t0": 14.4,
+    "t1": 18.351,
+    "texto": "Obrigada a cada um que comentou. Vocês construíram isso junto com ela."
+   },
+   "tela": {
+    "comodo": "salao",
+    "foco": 0.5,
+    "gente": [
+     {
+      "quem": "rita",
+      "dx": -170,
+      "k": 0.62,
+      "gesto": "acena",
+      "escala": 0.9
+     }
+    ],
+    "luz": [
+     {
+      "tipo": "lista",
+      "itens": [
+       "@bravinha_bloxx",
+       "@eloahluanesp",
+       "@yulliara.angel",
+       "@eyshilamourada",
+       "e você"
+      ],
+      "dx": 20,
+      "dy": -200,
+      "tam": 28,
+      "em": 0.6
+     },
+     {
+      "tipo": "coracoes",
+      "n": 6,
+      "dx": 60,
+      "dy": 60,
+      "em": 2.5
+     }
+    ]
+   }
+  },
+  {
+   "cena": "proximo",
+   "entrada": "zoom",
+   "t0": 21.0,
+   "t1": 29.5,
+   "fala": {
+    "t0": 22.7,
+    "t1": 26.959,
+    "texto": "E agora, quem é o próximo? Marta, Beto ou Cida? Comenta um, dois ou três."
+   },
+   "tela": {
+    "comodo": "escola",
+    "foco": 0.5,
+    "gente": [],
+    "luz": [
+     {
+      "tipo": "icones",
+      "itens": [
+       [
+        "bolo",
+        "Marta"
+       ],
+       [
+        "chave",
+        "Beto"
+       ],
+       [
+        "agulha",
+        "Cida"
+       ]
+      ],
+      "dx": 0,
+      "dy": -80,
+      "em": 0.6
+     }
+    ]
+   }
+  },
+  {
+   "cena": "final",
+   "entrada": "zoom",
+   "t0": 29.5,
+   "t1": 36.5,
+   "fala": {
+    "t0": 30.7,
+    "t1": 34.029,
+    "texto": "E quando a vila dorme... uma nova história começa. Até a próxima."
+   }
+  }
+ ],
+ "total": 36.5
+}

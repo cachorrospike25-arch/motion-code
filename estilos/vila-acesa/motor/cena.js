@@ -822,16 +822,23 @@ const mixCam = (A, B, k) => ({ cx: lerp(A.cx, B.cx, k), cy: lerp(A.cy, B.cy, k),
 const uniao = (a, b) => { const x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]); return [x, y, Math.max(a[0] + a[2], b[0] + b[2]) - x, Math.max(a[1] + a[3], b[1] + b[3]) - y]; };
 const PANORAMA = () => enquadrar([0, 0, MUNDO.w, MUNDO.h], 1.04);
 const comodoDo = (cena) => (cena === "abertura" ? "padaria" : cena);
+const comodoAto = (a) => (a.tela && a.tela.comodo) || comodoDo(a.cena); // atos desenhados a partir do roteiro dizem o cômodo em tela.comodo
 const DETALHE = { // o que a narração cita: a câmera chega mais perto (de = segundos depois do começo da fala)
   padaria: { ret: () => { const [x, y] = naParede(caixaQ(COMODO.padaria), 0.5, 0.25); return [x - 240, y - 200, 640, 420]; }, de: 2.0, peso: 0.55 },
   casa: { ret: () => { const [x, y] = naParede(caixaQ(COMODO.casa), 0.12, 0.12); return [x - 80, y - 60, 820, 560]; }, de: 2.2, peso: 0.5 },
   escola: { ret: () => { const [x, y] = naParede(caixaQ(COMODO.escola), 0.42, 0.42); return [x - 360, y - 300, 900, 600]; }, de: 2.0, peso: 0.45 },
 };
 function idx(t) { const i = TEMPO.atos.findIndex((a) => t >= a.t0 && t < a.t1); return i < 0 ? TEMPO.atos.length - 1 : i; }
+function enquadrarAto(a) { // com tela.foco, no quadro em pé a câmera fecha no andar da vez (só este cômodo aparece) e centra no foco
+  const r4 = COMODO[comodoAto(a)], foco = a.tela && a.tela.foco;
+  if (foco == null || H <= W) return enquadrar(r4);
+  const [x, y, w, h] = r4;
+  return { cx: x + w * foco, cy: y + h / 2, s: H / (h * 1.04) };
+}
 function noComodo(i, t) { // dentro do cômodo: respira devagar; atos seguidos no mesmo cômodo emendam sem pulo
   const atos = TEMPO.atos, a = atos[i];
-  let j = i; while (j > 0 && !atos[j].entrada && comodoDo(atos[j - 1].cena) === comodoDo(atos[j].cena)) j--;
-  const t0 = atos[j].t0, d = a.t1 - t0, u = t - t0, base = enquadrar(COMODO[comodoDo(a.cena)]);
+  let j = i; while (j > 0 && !atos[j].entrada && comodoAto(atos[j - 1]) === comodoAto(atos[j])) j--;
+  const t0 = atos[j].t0, d = a.t1 - t0, u = t - t0, base = enquadrarAto(a);
   let cam = { ...base, s: base.s * (1 + 0.035 * Math.min(1, u / d)) };
   const D = DETALHE[a.cena];
   if (D && a.fala) { const f0 = a.fala.t0, w = D.peso * tw("detalhe") * seg(t, f0 + D.de, f0 + D.de + 1.4); if (w > 0) cam = mixCam(cam, enquadrar(D.ret(), 1.0), w); }
@@ -851,11 +858,11 @@ function camera(t) {
 function camera0(t) {
   const atos = TEMPO.atos, i = idx(t), a = atos[i], u = t - a.t0, d = a.t1 - a.t0;
   if (i === 0 || !a.entrada) return noComodo(i, t);
-  const ant = noComodo(i - 1, a.t0 - 1e-3), de = comodoDo(atos[i - 1].cena);
+  const ant = noComodo(i - 1, a.t0 - 1e-3), de = comodoAto(atos[i - 1]);
   if (a.cena === "final") return mixCam(ant, PANORAMA(), seg(u, 0.3, d - 1.6));
   const alvo = noComodo(i, t);
   if (a.entrada === "zoom") { // afasta até ver os dois cômodos juntos, depois mergulha no novo
-    const T = 2.8, U = enquadrar(uniao(COMODO[de], COMODO[a.cena]), 1.15);
+    const T = 2.8, U = enquadrar(uniao(COMODO[de], COMODO[comodoAto(a)]), 1.15);
     if (u < T / 2) return mixCam(ant, U, seg(u, 0, T / 2));
     return mixCam(U, alvo, seg(u, T / 2, T));
   }
@@ -894,9 +901,10 @@ function quadro(t) {
   passaros(ctx, t, 600, 500); passaros(ctx, t + 9, 4200, 380);
   for (const nome of Object.keys(TELAS)) { const [x, y, w, h] = COMODO[nome]; ctx.drawImage(TELAS[nome], x, y, w, h); }
   const vx0 = cam.cx - W / 2 / cam.s, vx1 = cam.cx + W / 2 / cam.s, vy0 = cam.cy - H / 2 / cam.s, vy1 = cam.cy + H / 2 / cam.s;
-  for (const nome of Object.keys(COMODO)) { const [x, y, w, h] = COMODO[nome]; if (x < vx1 && x + w > vx0 && y < vy1 && y + h > vy0) vidaComodo(ctx, nome, t, a.cena); }
+  for (const nome of Object.keys(COMODO)) { const [x, y, w, h] = COMODO[nome]; if (x < vx1 && x + w > vx0 && y < vy1 && y + h > vy0) vidaComodo(ctx, nome, t, (a.tela && a.tela.comodo) || a.cena); }
   for (const nome of Object.keys(PORTAS)) folhaPorta(ctx, nome, 0); // portas fechadas, só cenário
   if (ACAO[a.cena]) ACAO[a.cena](ctx, u, a.t1 - a.t0, a);
+  else if (a.tela && typeof historia === "function") historia(ctx, u, a.t1 - a.t0, a); // atos desenhados a partir do roteiro (historia.js)
   for (const p of PREDIOS) vapor(ctx, p.x + p.w * 0.87, ANDAR.primeiro[0] - 680, t, 6, 260); // fumaça dos telhados
   TRAFEGO.forEach(([cor, tipo, dir], k) => { const x = ((t * 130 * ((k % 3) + 1) + k * 1700) % (MUNDO.w + 800)) - 400; carro(ctx, dir > 0 ? x : MUNDO.w - x, MUNDO.chao + (dir > 0 ? 400 : 260), cor, tipo, t, dir); });
   for (let k = 0; k < 10; k++) { const r = rng(60 + k), dir = r() < 0.5 ? 1 : -1, x = (t * 70 + r() * MUNDO.w) % MUNDO.w; pessoa(ctx, dir > 0 ? x : MUNDO.w - x, MUNDO.chao + 86, 0.55, { pele: COR.pele[k % 4], cabelo: ["curto", "liso", "cacho", "coque"][k % 4], roupa: ["#c94a3a", "#5a7ab8", "#3f7a5a", "#e2a73a", "#8a5a9a"][k % 5], vira: dir, anda: true, seed: k }, t); }

@@ -1,0 +1,243 @@
+{
+  "titulo": "Rita: o sábado da feira (versão PAGAR)",
+  "estilo": "vila-acesa",
+  "formato": "9:16",
+  "fps": 30,
+  "voz": "narradora",
+  "serie": "Rita do brigadeiro (Instagram @fora_do_roteiroai)",
+  "tema": "episódio 5 da Rita, se vencer PAGAR: a Duda ajuda, a professora indica duas amigas, e o cliente da feira pede desconto",
+  "atos": [
+    {
+      "cena": "rita-caixas-duda",
+      "dura": 6.5,
+      "narracao": {
+        "texto": "Vocês mandaram pagar a prima. Às duas da manhã, os duzentos estavam prontos.",
+        "direcao": "aliviada, calorosa, rindo junto com as duas",
+        "em": 0.6
+      },
+      "tela": {
+        "comodo": "salao",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "rita",
+            "dx": -150,
+            "k": 0.62,
+            "gesto": "festa"
+          },
+          {
+            "quem": "duda",
+            "dx": 140,
+            "k": 0.66,
+            "gesto": "festa",
+            "vira": -1
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "caixas",
+            "n": 9,
+            "dx": 0,
+            "dy": -120,
+            "em": 0.6,
+            "txt": "200 prontos"
+          },
+          {
+            "tipo": "etiqueta",
+            "txt": "− R$ 60",
+            "dx": 0,
+            "dy": 120,
+            "em": 3.2
+          }
+        ]
+      }
+    },
+    {
+      "cena": "rita-enfeite",
+      "dura": 6,
+      "narracao": {
+        "texto": "E cada um ganhou no topo o enfeite que vocês escolheram.",
+        "direcao": "encantada com o detalhe",
+        "em": 0.4
+      },
+      "tela": {
+        "comodo": "salao",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "rita",
+            "dx": -130,
+            "k": 0.62,
+            "gesto": "segura"
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "brigadeiros",
+            "n": 12,
+            "cols": 4,
+            "dx": 40,
+            "dy": -160,
+            "em": 0.3,
+            "txt": "[enfeite escolhido]"
+          }
+        ]
+      }
+    },
+    {
+      "cena": "professora-amigas",
+      "dura": 6.5,
+      "narracao": {
+        "texto": "A professora pagou os seiscentos e mandou a foto pra duas amigas.",
+        "direcao": "contente, um sorriso no duas amigas",
+        "em": 1.7
+      },
+      "tela": {
+        "comodo": "escola",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "professora",
+            "dx": -120,
+            "k": 0.6,
+            "gesto": "segura"
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "caixas",
+            "n": 6,
+            "dx": 90,
+            "dy": 100,
+            "em": 0.3
+          },
+          {
+            "tipo": "coracoes",
+            "n": 6,
+            "dx": 120,
+            "dy": -40,
+            "em": 2.4,
+            "txt": "+2 pedidos"
+          },
+          {
+            "tipo": "pote",
+            "dx": -130,
+            "dy": -150,
+            "em": 1.0,
+            "de": 1492,
+            "para": 1852
+          }
+        ]
+      },
+      "entrada": "zoom"
+    },
+    {
+      "cena": "feira-cliente",
+      "dura": 7,
+      "narracao": {
+        "texto": "Na feira, sobraram quarenta. Um cliente quer levar todos, mas por dois reais cada.",
+        "direcao": "manhã de feira, animada, pausa curta antes do mas",
+        "em": 1.7
+      },
+      "tela": {
+        "comodo": "biblioteca",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "rita",
+            "dx": -170,
+            "k": 0.62,
+            "gesto": "parada"
+          },
+          {
+            "quem": "cliente",
+            "dx": 190,
+            "k": 0.7,
+            "gesto": "aponta",
+            "entra": 1.5,
+            "vira": -1
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "barraca",
+            "dx": 0,
+            "dy": 40,
+            "em": 0.2,
+            "n": 18
+          },
+          {
+            "tipo": "etiqueta",
+            "txt": "R$ 3",
+            "dx": 150,
+            "dy": 0,
+            "em": 2.6,
+            "risca": 2.2,
+            "novo": "R$ 2"
+          }
+        ]
+      },
+      "entrada": "zoom"
+    },
+    {
+      "cena": "feira-pergunta",
+      "dura": 8.5,
+      "narracao": {
+        "texto": "Desconto, e oitenta reais agora? Ou segurar o preço e arriscar? Comenta um ou dois. Marcar um amigo vale dez.",
+        "direcao": "convidando quem assiste, clara nos números, sorrindo no vale dez",
+        "em": 0.4
+      },
+      "tela": {
+        "comodo": "biblioteca",
+        "foco": 0.5,
+        "gente": [
+          {
+            "quem": "rita",
+            "dx": -180,
+            "k": 0.62,
+            "gesto": "parada",
+            "escala": 0.9
+          }
+        ],
+        "luz": [
+          {
+            "tipo": "opcoes",
+            "a": "DESCONTO",
+            "sa": "R$ 80 agora",
+            "b": "SEGURAR",
+            "sb": "R$ 120 talvez",
+            "dx": 20,
+            "dy": -60,
+            "em": 0.3
+          },
+          {
+            "tipo": "pote",
+            "dx": 110,
+            "dy": 190,
+            "em": 4.0,
+            "de": 1852,
+            "para": 1852
+          },
+          {
+            "tipo": "texto",
+            "txt": "faltam R$ 148",
+            "dx": 60,
+            "dy": 440,
+            "tam": 38,
+            "em": 4.6
+          }
+        ]
+      }
+    },
+    {
+      "cena": "final",
+      "dura": 7,
+      "entrada": "zoom",
+      "narracao": {
+        "texto": "E na vila, todo mundo torce pela Rita. Até o próximo.",
+        "direcao": "quase sussurrando, devagar, como quem fecha o livro",
+        "em": 1.2
+      }
+    }
+  ]
+}

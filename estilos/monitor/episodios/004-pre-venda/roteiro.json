@@ -1,0 +1,107 @@
+{
+ "formato": "9:16",
+ "fps": 30,
+ "voz": "narrador",
+ "respiro": 0.25,
+ "pov": "POV: você viu o curso antes de todo mundo",
+ "atos": [
+  {
+   "cena": "relogio",
+   "dura": 1.6,
+   "narracao": {
+    "texto": "Hoje, às oito da noite, o curso abre.",
+    "em": 0.15
+   },
+   "tela": {
+    "texto": "Hoje, às 20h, o curso abre.",
+    "destaque": [
+     "20h,"
+    ],
+    "hora": 8,
+    "gira": "oito",
+    "fundo": "laranja"
+   }
+  },
+  {
+   "cena": "frase",
+   "dura": 1.4,
+   "narracao": {
+    "texto": "Mas quem compra antes ganha cinquenta reais de desconto.",
+    "em": 0.05
+   },
+   "tela": {
+    "texto": "Comprou antes? R$ 50 de desconto.",
+    "destaque": [
+     "R$ 50"
+    ],
+    "fundo": "escuro",
+    "tamanho": 150
+   }
+  },
+  {
+   "cena": "chips",
+   "dura": 1.6,
+   "narracao": {
+    "texto": "Sete dias. Um vídeo por manhã. Planilha pronta.",
+    "em": 0.05
+   },
+   "tela": {
+    "itens": [
+     "7 dias",
+     "1 vídeo por manhã",
+     "planilha pronta"
+    ],
+    "sincronizar": false,
+    "passo": 0.75,
+    "fundo": "creme",
+    "y": 880
+   }
+  },
+  {
+   "cena": "celular",
+   "dura": 1.4,
+   "narracao": {
+    "texto": "Do controle de gastos até a primeira compra.",
+    "em": 0.05
+   },
+   "tela": {
+    "texto": "Dos gastos à primeira compra",
+    "destaque": [
+     "primeira",
+     "compra"
+    ],
+    "app": "carteira",
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "preco",
+   "dura": 1.6,
+   "narracao": {
+    "texto": "De duzentos e noventa e sete, por duzentos e quarenta e sete no Pix.",
+    "em": 0.05
+   },
+   "tela": {
+    "de": "R$ 297",
+    "por": "R$ 247",
+    "sub": "até as 20h",
+    "palavraDe": "de",
+    "palavraPor": "por",
+    "fundo": "laranja"
+   }
+  },
+  {
+   "cena": "fim",
+   "dura": 3.8,
+   "narracao": {
+    "texto": "Garante antes. Chama no direct.",
+    "em": 0.05
+   },
+   "tela": {
+    "fundo": "escuro",
+    "botao": "chama"
+   },
+   "entrada": "suave"
+  }
+ ]
+}

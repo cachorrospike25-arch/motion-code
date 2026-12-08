@@ -24,7 +24,7 @@ function suave(t, f, sem) { // ruído suave (soma de senos com fases fixas) para
   let v = 0; for (let k = 1; k <= 3; k++) v += Math.sin(t * f * k * 1.37 + sem * 9.1 + k * 2.3) / k; return v / 1.8;
 }
 function palavrasNoTempo(fala, texto) { // cada palavra ganha um instante, proporcional ao tamanho, dentro da fala
-  const ps = (texto || fala?.texto || "").split(/\s+/).filter(Boolean);
+  const ps = (texto || fala?.texto || "").split(/[ \t\n]+/).filter(Boolean);
   if (!fala) return ps.map((p) => ({ p, t: -1 }));
   const pesos = ps.map((p) => p.length + 2), soma = pesos.reduce((a, b) => a + b, 0);
   let acc = 0;
@@ -203,7 +203,7 @@ const CENAS = {
     g.fillStyle = f === "laranja" ? COR.laranja : COR.noite; g.beginPath(); g.arc(0, 35, 18, 0, 7); g.fill(); g.fillRect(-7, 40, 14, 40);
     g.restore();
     if (tl.conta) { g.fillStyle = corTexto(f); g.globalAlpha = 0.8; g.font = FT(46, 600); g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(tl.conta, W / 2, 1080);
-      const s = 6 * 3600 + 12 * 60 + 40 - u, hh = String(Math.floor(s / 3600)).padStart(2, "0"), mm = String(Math.floor(s % 3600 / 60)).padStart(2, "0"), ss = String(Math.max(0, Math.floor(s % 60))).padStart(2, "0");
+      const s = (tl.segundos ?? 6 * 3600 + 12 * 60 + 40) - u, hh = String(Math.floor(s / 3600)).padStart(2, "0"), mm = String(Math.floor(s % 3600 / 60)).padStart(2, "0"), ss = String(Math.max(0, Math.floor(s % 60))).padStart(2, "0");
       g.globalAlpha = 1; g.fillStyle = corDestaque(f); g.font = F(110, 900); g.fillText(`${hh}:${mm}:${ss}`, W / 2, 1190); g.textAlign = "left"; }
     if (tl.texto) cinetico(g, ato, t, { texto: tl.texto, px: tl.tamanho || 150, cy: tl.conta ? 1480 : 1300, destaque: tl.destaque || [], fundoCor: f });
   },
@@ -234,7 +234,7 @@ const CENAS = {
     g.textAlign = "center"; g.textBaseline = "middle";
     const kd = clamp((t - td) / 0.25); if (kd > 0) { g.globalAlpha = kd; g.fillStyle = corTexto(f); g.font = F(150, 800); g.fillText(tl.de || "R$ 497", W / 2, 620);
       const ks = ease((t - td - 0.5) / 0.35); g.strokeStyle = COR.vermelho; g.lineWidth = 16; g.beginPath(); g.moveTo(W / 2 - 320, 630); g.lineTo(W / 2 - 320 + 640 * ks, 630 - 40 * ks); g.stroke(); g.globalAlpha = 1; }
-    const kp = clamp((t - tp) / 0.3); if (kp > 0) { const e = salto(kp); g.save(); g.translate(W / 2, 900); g.scale(e, e); g.fillStyle = corDestaque(f); g.font = F(330, 900); g.fillText(tl.por || "R$ 297", 0, 0); g.restore();
+    const kp = clamp((t - tp) / 0.3); if (kp > 0) { const e = salto(kp); g.save(); g.translate(W / 2, 900); g.scale(e, e); g.fillStyle = corDestaque(f); g.font = F(330, 900); const lp = g.measureText(tl.por || "R$ 297").width; if (lp > W - 160) g.scale((W - 160) / lp, (W - 160) / lp); g.fillText(tl.por || "R$ 297", 0, 0); g.restore();
       g.globalAlpha = kp; g.fillStyle = corTexto(f); g.font = F(110, 800); g.fillText(tl.sub || "no Pix", W / 2, 1140); g.globalAlpha = 1; }
     if (tl.texto) cinetico(g, ato, t, { texto: tl.texto, px: 80, cy: 1350, fundoCor: f, sempre: true });
     g.textAlign = "left";

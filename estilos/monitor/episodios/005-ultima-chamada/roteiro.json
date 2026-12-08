@@ -1,0 +1,106 @@
+{
+ "formato": "9:16",
+ "fps": 30,
+ "voz": "narrador",
+ "respiro": 0.25,
+ "pov": "POV: faltam poucas horas pro curso abrir",
+ "atos": [
+  {
+   "cena": "cadeado",
+   "dura": 1.6,
+   "narracao": {
+    "texto": "Faltam poucas horas pro curso abrir.",
+    "em": 0.15
+   },
+   "tela": {
+    "conta": "Abre às 20h em",
+    "segundos": 5400,
+    "texto": "Faltam poucas horas.",
+    "destaque": [
+     "horas."
+    ],
+    "fundo": "escuro"
+   }
+  },
+  {
+   "cena": "frase",
+   "dura": 1.4,
+   "narracao": {
+    "texto": "E o desconto de cinquenta reais acaba às oito da noite.",
+    "em": 0.05
+   },
+   "tela": {
+    "texto": "O desconto acaba às 20h.",
+    "destaque": [
+     "20h."
+    ],
+    "fundo": "laranja",
+    "tamanho": 160
+   }
+  },
+  {
+   "cena": "preco",
+   "dura": 1.6,
+   "narracao": {
+    "texto": "Até lá, de duzentos e noventa e sete por duzentos e quarenta e sete.",
+    "em": 0.05
+   },
+   "tela": {
+    "de": "R$ 297",
+    "por": "R$ 247",
+    "sub": "no Pix, até as 20h",
+    "palavraDe": "de",
+    "palavraPor": "por",
+    "fundo": "creme"
+   }
+  },
+  {
+   "cena": "chips",
+   "dura": 1.6,
+   "narracao": {
+    "texto": "Sete vídeos, planilha pronta e uma tarefa por dia.",
+    "em": 0.05
+   },
+   "tela": {
+    "itens": [
+     "7 vídeos",
+     "planilha pronta",
+     "1 tarefa por dia"
+    ],
+    "sincronizar": false,
+    "passo": 0.75,
+    "fundo": "escuro",
+    "y": 880
+   }
+  },
+  {
+   "cena": "frase",
+   "dura": 1.4,
+   "narracao": {
+    "texto": "Depois das oito, volta pro preço cheio.",
+    "em": 0.05
+   },
+   "tela": {
+    "texto": "Depois das 20h, preço cheio.",
+    "destaque": [
+     "cheio."
+    ],
+    "fundo": "creme",
+    "tamanho": 150
+   }
+  },
+  {
+   "cena": "fim",
+   "dura": 3.8,
+   "narracao": {
+    "texto": "Não deixa pra depois. Chama no direct.",
+    "em": 0.05
+   },
+   "tela": {
+    "fundo": "laranja",
+    "botao": "chama"
+   },
+   "entrada": "suave"
+  }
+ ]
+}

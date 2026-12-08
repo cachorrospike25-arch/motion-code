@@ -22,8 +22,8 @@ Três vídeos que o Macks mandou: anúncios refeitos em motion (um app de delive
 | `frase` | `texto`, `destaque` (palavras na cor de destaque), `tamanho` |
 | `celular` | `texto` (em cima), `destaque`, `app` (`extrato`, `trilha` com `abre` = dia de hoje, `planilha`, `carteira`) |
 | `chips` | `titulo` (+ `tituloFixo` para não esperar a fala), `itens` (entram quando são ditos; `sincronizar: false` + `passo` para entrar em sequência), `y` |
-| `cadeado` | `texto`, `abre` (palavra em que o cadeado abre), `conta` (rótulo de uma contagem regressiva) |
-| `relogio` | `texto`, `gira` (palavra em que o ponteiro chega às 7h) |
+| `cadeado` | `texto`, `abre` (palavra em que o cadeado abre), `conta` (rótulo de uma contagem regressiva), `segundos` (de onde a contagem parte; padrão 6h12min40s) |
+| `relogio` | `texto`, `hora` (padrão 7), `gira` (palavra em que o ponteiro chega na hora) |
 | `barras` | `titulo`, `itens` `[nome, 0 a 1, "apagado" ou "laranja"]` (cada barra cresce quando o nome é dito), `nota` |
 | `preco` | `de`, `por`, `sub`, `palavraDe`, `palavraPor` (palavras da fala em que cada um entra) |
 | `fim` | `botao` (palavra em que a chamada entra), `cta`; marca, @ e aviso de conteúdo educacional |
@@ -45,3 +45,5 @@ O fecho precisa de `dura` maior que a fala (3,8) para a chamada ficar na tela an
 | `001-extrato` | anúncio do Não Perca Mais Tempo ("abri o extrato e levei um susto"), 9:16, voz de rascunho Kokoro (08/12/2026) | o Macks ver; trocar a voz pelo Fish quando a chave voltar |
 | `002-cofre` | anúncio ("esse curso tem um cofre": um vídeo abre por manhã), 9:16, voz de rascunho | idem |
 | `003-poupanca` | anúncio ("sem enrolação": poupança × Tesouro Selic, renda fixa, renda variável), 9:16, voz de rascunho | idem |
+| `004-pre-venda` | pré-venda: "hoje às 20h o curso abre", R$ 50 de desconto para quem compra antes (R$ 297 → R$ 247), 9:16, voz de rascunho (08/12/2026) | postar antes das 20h |
+| `005-ultima-chamada` | última chamada: contagem para as 20h, o desconto acaba na abertura, 9:16, voz de rascunho | postar às 18h30 |

@@ -46,4 +46,4 @@ O fecho precisa de `dura` maior que a fala (3,8) para a chamada ficar na tela an
 | `002-cofre` | anúncio ("esse curso tem um cofre": um vídeo abre por manhã), 9:16, voz de rascunho | idem |
 | `003-poupanca` | anúncio ("sem enrolação": poupança × Tesouro Selic, renda fixa, renda variável), 9:16, voz de rascunho | idem |
 | `004-pre-venda` | pré-venda: "hoje às 20h o curso abre", R$ 50 de desconto para quem compra antes (R$ 297 → R$ 247), 9:16, voz de rascunho (08/12/2026) | postar antes das 20h |
-| `005-ultima-chamada` | última chamada: contagem para as 20h, o desconto acaba na abertura, 9:16, voz de rascunho | postar às 18h30 |
+| `005-ultima-chamada` | última chamada: contagem de 2h30 para as 20h, o desconto acaba na abertura, 9:16, voz de rascunho | postar às 17h30 |

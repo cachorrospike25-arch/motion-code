@@ -14,7 +14,7 @@
    },
    "tela": {
     "conta": "Abre às 20h em",
-    "segundos": 5400,
+    "segundos": 9000,
     "texto": "Faltam poucas horas.",
     "destaque": [
      "horas."

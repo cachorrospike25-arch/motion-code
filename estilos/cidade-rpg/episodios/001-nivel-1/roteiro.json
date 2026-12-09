@@ -1,0 +1,729 @@
+{
+ "titulo": "Nível 1",
+ "cena": {
+  "episodio": "EPISÓDIO 1",
+  "subtitulo": "NÍVEL 1",
+  "predios": [
+   {
+    "nome": "BANCO",
+    "telhado": "#3d6fd1",
+    "parede": "#e9dcc0"
+   },
+   {
+    "nome": "TÊNIS",
+    "telhado": "#d8473f",
+    "parede": "#f1e4c6"
+   },
+   {
+    "nome": "MERCADO",
+    "telhado": "#3f9b4f",
+    "parede": "#e9dcc0"
+   }
+  ],
+  "hud": {
+   "quem": "leo",
+   "ouro": 0,
+   "dia": 4,
+   "xp": 0,
+   "xpMax": 100
+  },
+  "personagens": [
+   {
+    "id": "leo",
+    "nome": "LÉO",
+    "nivel": 1,
+    "classe": "GASTADOR",
+    "x": 50,
+    "ap": {
+     "pele": "#e7b48c",
+     "cabelo": "espetado",
+     "cabCor": "#4a2c1a",
+     "roupa": "#2fae5c",
+     "roupa2": "#1f7a3f",
+     "calca": "#2c3e6b",
+     "extra": "moletom"
+    },
+    "batalha": {
+     "barra": "OURO",
+     "cor": "#ffcc33",
+     "max": 2000,
+     "escudo": false
+    }
+   },
+   {
+    "id": "caio",
+    "nome": "CAIO",
+    "nivel": 3,
+    "classe": "PARCELADOR",
+    "x": -20,
+    "ap": {
+     "pele": "#9a6038",
+     "cabelo": "bone",
+     "cabCor": "#1d1d1d",
+     "bone": "#e23b4a",
+     "roupa": "#3b8be0",
+     "roupa2": "#2563b0",
+     "calca": "#33333d",
+     "extra": "sacolas"
+    }
+   },
+   {
+    "id": "neide",
+    "nome": "DONA NEIDE",
+    "nivel": 47,
+    "classe": "INVESTIDORA",
+    "lenda": true,
+    "x": 160,
+    "ap": {
+     "pele": "#f1c49a",
+     "cabelo": "coque",
+     "cabCor": "#d9d9e3",
+     "roupa": "#7a4fd1",
+     "roupa2": "#5a37a3",
+     "calca": "#3a2a5a",
+     "extra": "capa_escudo",
+     "oculos": true
+    },
+    "batalha": {
+     "barra": "RESERVA",
+     "cor": "#4fb6ff",
+     "max": 1,
+     "cheio": true,
+     "escudo": true,
+     "texto": "6 MESES"
+    }
+   },
+   {
+    "id": "npc1",
+    "nome": "BIA",
+    "nivel": 12,
+    "classe": "PADEIRA",
+    "npc": true,
+    "x": 16,
+    "y": 104,
+    "ap": {
+     "pele": "#c98c5e",
+     "cabelo": "trancas",
+     "cabCor": "#2a1a10",
+     "roupa": "#e86a9a",
+     "roupa2": "#b8487a",
+     "calca": "#6b4a2b",
+     "extra": "avental"
+    }
+   },
+   {
+    "id": "npc2",
+    "nome": "TONHO",
+    "nivel": 5,
+    "classe": "ESTUDANTE",
+    "npc": true,
+    "x": 118,
+    "y": 104,
+    "ap": {
+     "pele": "#f0c8a0",
+     "cabelo": "curto",
+     "cabCor": "#c9862f",
+     "roupa": "#f2b632",
+     "roupa2": "#c98e1c",
+     "calca": "#3a5a8a",
+     "extra": "mochila"
+    }
+   }
+  ],
+  "monstros": [
+   {
+    "id": "aluguel",
+    "tipo": "boleto",
+    "nome": "ALUGUEL",
+    "nivel": 9
+   },
+   {
+    "id": "cartao",
+    "tipo": "cartao",
+    "nome": "CARTÃO",
+    "nivel": 15,
+    "chefe": true
+   },
+   {
+    "id": "d1",
+    "tipo": "sacola",
+    "nome": "DELIVERY",
+    "nivel": 2
+   },
+   {
+    "id": "d2",
+    "tipo": "sacola",
+    "nome": "DELIVERY",
+    "nivel": 2
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Imagina uma cidade onde todo mundo tem nível e classe em cima da cabeça.",
+   "destaque": [
+    "nível",
+    "classe"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "titulo"
+    },
+    {
+     "em": 1.5,
+     "tipo": "tela",
+     "valor": "mundo"
+    },
+    {
+     "em": 2.3,
+     "tipo": "placas"
+    }
+   ]
+  },
+  {
+   "texto": "Esse é o Léo. Nível 1, classe: gastador. Reserva de emergência: zero.",
+   "voz": "Esse é o Léo. Nível um, classe: gastador. Reserva de emergência: zero.",
+   "destaque": [
+    "Léo.",
+    "gastador.",
+    "zero."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "emote",
+     "quem": "leo",
+     "emote": "!",
+     "dura": 0.9
+    },
+    {
+     "em": 0.3,
+     "tipo": "ficha",
+     "quem": "leo",
+     "atributos": [
+      [
+       "VONTADE",
+       9
+      ],
+      [
+       "PACIÊNCIA",
+       2
+      ],
+      [
+       "CONTROLE",
+       3
+      ],
+      [
+       "RESERVA",
+       0
+      ]
+     ],
+     "habilidade": "COMPRA POR IMPULSO"
+    },
+    {
+     "em": 2.6,
+     "tipo": "alerta",
+     "linha": 3
+    },
+    {
+     "em": 4.0,
+     "tipo": "fecha"
+    }
+   ]
+  },
+  {
+   "texto": "Dia 5: caiu o salário. 2.000 de ouro!",
+   "voz": "Dia cinco: caiu o salário. Dois mil de ouro!",
+   "destaque": [
+    "salário.",
+    "2.000",
+    "ouro!"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "dia",
+     "valor": 5
+    },
+    {
+     "em": 1.5,
+     "tipo": "ouro",
+     "valor": 2000,
+     "delta": 2000,
+     "quem": "leo"
+    },
+    {
+     "em": 1.6,
+     "tipo": "pula",
+     "quem": "leo",
+     "dura": 1.4
+    },
+    {
+     "em": 1.6,
+     "tipo": "expr",
+     "quem": "leo",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "Mas no dia 6, os monstros acordaram.",
+   "voz": "Mas no dia seis, os monstros acordaram.",
+   "destaque": [
+    "monstros",
+    "acordaram."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "dia",
+     "valor": 6
+    },
+    {
+     "em": 1.1,
+     "tipo": "alarme"
+    },
+    {
+     "em": 1.1,
+     "tipo": "emote",
+     "quem": "leo",
+     "emote": "!",
+     "dura": 1.0
+    },
+    {
+     "em": 1.1,
+     "tipo": "expr",
+     "quem": "leo",
+     "expr": "choque"
+    },
+    {
+     "em": 2.0,
+     "tipo": "tela",
+     "valor": "batalha",
+     "heroi": "leo",
+     "inimigos": [
+      "aluguel",
+      "cartao",
+      "d1",
+      "d2"
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "O Aluguel, nível 9, levou 900. O Cartão, nível 15, levou 600.",
+   "voz": "O Aluguel, nível nove, levou novecentos. O Cartão, nível quinze, levou seiscentos.",
+   "destaque": [
+    "Aluguel,",
+    "900.",
+    "Cartão,",
+    "600."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "cursor",
+     "opcao": 1,
+     "nega": true
+    },
+    {
+     "em": 1.1,
+     "tipo": "ataque",
+     "quem": "aluguel",
+     "dano": 900,
+     "valor": 1100
+    },
+    {
+     "em": 3.2,
+     "tipo": "ataque",
+     "quem": "cartao",
+     "dano": 600,
+     "valor": 500
+    }
+   ]
+  },
+  {
+   "texto": "E o Delivery, de pouquinho em pouquinho, levou 200.",
+   "voz": "E o Delivery, de pouquinho em pouquinho, levou duzentos.",
+   "destaque": [
+    "Delivery,",
+    "pouquinho",
+    "200."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.8,
+     "tipo": "ataque",
+     "quem": "d1",
+     "dano": 100,
+     "valor": 400
+    },
+    {
+     "em": 1.7,
+     "tipo": "ataque",
+     "quem": "d2",
+     "dano": 100,
+     "valor": 300
+    },
+    {
+     "em": 2.9,
+     "tipo": "foge",
+     "quem": "todos"
+    }
+   ]
+  },
+  {
+   "texto": "Sobrou R$ 300. E o Caio, nível 3, parcelador, já tem um plano.",
+   "voz": "Sobrou trezentos reais. E o Caio, nível três, parcelador, já tem um plano.",
+   "destaque": [
+    "R$",
+    "300.",
+    "Caio,",
+    "parcelador,"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "mundo"
+    },
+    {
+     "em": 0.0,
+     "tipo": "expr",
+     "quem": "leo",
+     "expr": "cansado"
+    },
+    {
+     "em": 0.3,
+     "tipo": "emote",
+     "quem": "leo",
+     "emote": "...",
+     "dura": 1.6
+    },
+    {
+     "em": 1.6,
+     "tipo": "anda",
+     "quem": "caio",
+     "x": 92,
+     "dura": 1.4
+    }
+   ]
+  },
+  {
+   "quem": "caio",
+   "locutor": "pm_alex",
+   "texto": "Ô Léo! Bora comprar um tênis em 10 vezes?",
+   "voz": "Ô Léo! Bora comprar um tênis em dez vezes?",
+   "destaque": [
+    "tênis",
+    "10",
+    "vezes?"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "expr",
+     "quem": "caio",
+     "expr": "feliz"
+    },
+    {
+     "em": 0.0,
+     "tipo": "pula",
+     "quem": "caio",
+     "dura": 0.8
+    },
+    {
+     "em": 1.0,
+     "tipo": "emote",
+     "quem": "caio",
+     "emote": "nota",
+     "dura": 1.6
+    }
+   ]
+  },
+  {
+   "texto": "Aí passou a Dona Neide. Nível 47, classe: investidora.",
+   "voz": "Aí passou a Dona Neide. Nível quarenta e sete, classe: investidora.",
+   "destaque": [
+    "Neide.",
+    "47,",
+    "investidora."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "anda",
+     "quem": "caio",
+     "x": -24,
+     "dura": 1.2
+    },
+    {
+     "em": 0.5,
+     "tipo": "anda",
+     "quem": "neide",
+     "x": 98,
+     "dura": 1.6
+    },
+    {
+     "em": 2.1,
+     "tipo": "brilho",
+     "quem": "neide"
+    },
+    {
+     "em": 2.1,
+     "tipo": "expr",
+     "quem": "leo",
+     "expr": "neutro"
+    }
+   ]
+  },
+  {
+   "texto": "O Cartão foi atacar a Dona Neide... e bateu no escudo!",
+   "destaque": [
+    "Cartão",
+    "Neide...",
+    "escudo!"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "batalha",
+     "heroi": "neide",
+     "inimigos": [
+      "cartao"
+     ]
+    },
+    {
+     "em": 1.2,
+     "tipo": "cursor",
+     "opcao": 1
+    },
+    {
+     "em": 1.6,
+     "tipo": "escudo",
+     "dura": 2.6
+    },
+    {
+     "em": 2.3,
+     "tipo": "ataque",
+     "quem": "cartao",
+     "bloqueado": true
+    },
+    {
+     "em": 2.9,
+     "tipo": "foge",
+     "quem": "cartao"
+    }
+   ]
+  },
+  {
+   "texto": "O escudo dela tem nome: reserva de emergência.",
+   "voz": "O escudo dela tem nome: reserva de emergência.",
+   "destaque": [
+    "escudo",
+    "reserva",
+    "emergência."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "mundo"
+    },
+    {
+     "em": 0.6,
+     "tipo": "item",
+     "nome": "ESCUDO DA RESERVA",
+     "linhas": [
+      "BLOQUEIA IMPREVISTOS",
+      "3 A 6 MESES DE GASTOS"
+     ],
+     "dura": 3.0
+    }
+   ]
+  },
+  {
+   "quem": "neide",
+   "texto": "Primeiro o escudo, Léo. Depois o resto.",
+   "destaque": [
+    "Primeiro",
+    "escudo,"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "expr",
+     "quem": "neide",
+     "expr": "feliz"
+    },
+    {
+     "em": 0.2,
+     "tipo": "emote",
+     "quem": "leo",
+     "emote": "?",
+     "dura": 1.2
+    },
+    {
+     "em": 1.6,
+     "tipo": "emote",
+     "quem": "leo",
+     "emote": "!",
+     "dura": 1.0
+    },
+    {
+     "em": 1.6,
+     "tipo": "expr",
+     "quem": "leo",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "Só de entender isso, o Léo subiu pro nível 2!",
+   "voz": "Só de entender isso, o Léo subiu pro nível dois!",
+   "destaque": [
+    "entender",
+    "nível",
+    "2!"
+   ],
+   "pausa": 1.0,
+   "eventos": [
+    {
+     "em": 1.0,
+     "tipo": "tela",
+     "valor": "levelup",
+     "quem": "leo",
+     "de": 1,
+     "para": 2,
+     "ganhos": [
+      [
+       "CONTROLE",
+       3,
+       5
+      ],
+      [
+       "PACIÊNCIA",
+       2,
+       4
+      ]
+     ],
+     "habilidade": "ESCUDO"
+    },
+    {
+     "em": 1.4,
+     "tipo": "nivel",
+     "valor": 2
+    },
+    {
+     "em": 1.4,
+     "tipo": "xp",
+     "valor": 100
+    }
+   ]
+  },
+  {
+   "texto": "Agora, com R$ 300, ele escolhe. Um: o tênis em 10 vezes. Dois: começar o escudo.",
+   "voz": "Agora, com trezentos reais, ele escolhe. Um: o tênis em dez vezes. Dois: começar o escudo.",
+   "destaque": [
+    "escolhe.",
+    "Um:",
+    "tênis",
+    "Dois:",
+    "escudo."
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "escolha",
+     "titulo": "O QUE O LÉO FAZ?",
+     "opcoes": [
+      {
+       "texto": "TÊNIS EM 10X",
+       "sub": "+5 DE ESTILO  -R$ 30/MÊS",
+       "icone": "tenis"
+      },
+      {
+       "texto": "COMEÇAR O ESCUDO",
+       "sub": "GUARDAR OS R$ 300",
+       "icone": "escudo"
+      }
+     ]
+    },
+    {
+     "em": 2.9,
+     "tipo": "marca",
+     "opcao": 0
+    },
+    {
+     "em": 4.6,
+     "tipo": "marca",
+     "opcao": 1
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2! O que vocês escolherem, o Léo faz.",
+   "voz": "Comenta um ou dois! O que vocês escolherem, o Léo faz.",
+   "destaque": [
+    "1",
+    "2!",
+    "Léo",
+    "faz."
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "fim",
+     "titulo": "QUAL O CAMINHO DO LÉO?",
+     "linha": "COMENTA 1 OU 2 E SEGUE"
+    }
+   ]
+  },
+  {
+   "texto": "Na vida real também: ninguém nasce investidor, é nível que se sobe. O curso Não Perca Mais Tempo (investimentos + mentoria) abre neste sábado, e quem está na lista de espera entra primeiro. Link na bio.",
+   "voz": "Na vida real também: ninguém nasce investidor, é nível que se sobe. O curso Não Perca Mais Tempo, investimentos mais mentoria, abre neste sábado, e quem está na lista de espera entra primeiro. Link na bio.",
+   "destaque": [
+    "investidor,",
+    "nível",
+    "Perca",
+    "Tempo",
+    "sábado,",
+    "primeiro."
+   ],
+   "pausa": 0.6,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "produto",
+     "titulo": "E O SEU NÍVEL?",
+     "itens": [
+      "CURSO NÃO PERCA MAIS TEMPO",
+      "INVESTIMENTOS + MENTORIA",
+      "LISTA DE ESPERA ENTRA 1º"
+     ],
+     "linha": "LINK NA BIO"
+    }
+   ]
+  }
+ ]
+}

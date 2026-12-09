@@ -59,21 +59,25 @@ def whoosh(d=0.35):
 def narrar(pasta, mixar):
     pasta = Path(pasta); rot = json.loads((pasta / "roteiro.json").read_text())
     audio = pasta / "audio"; audio.mkdir(exist_ok=True)
-    prov = get_provider("kokoro", voice=rot.get("voz", VOZ))
+    provs = {}  # um provedor por voz: a fala pode ter "locutor" (outra voz do Kokoro, ex.: pm_alex)
+    def prov(v):
+        if v not in provs: provs[v] = get_provider("kokoro", voice=v)
+        return provs[v]
     t, trilha, falas, legendas, eventos = 0.3, [np.zeros(int(0.3 * SR))], [], [], []
     rng = np.random.default_rng(1)
     for i, f in enumerate(rot["falas"]):
         txt = f.get("voz") or f["texto"]
-        tag = hashlib.sha1(json.dumps([rot.get("voz", VOZ), txt]).encode()).hexdigest()[:8]
+        locutor = f.get("locutor") or rot.get("voz", VOZ)
+        tag = hashlib.sha1(json.dumps([locutor, txt]).encode()).hexdigest()[:8]
         mp3 = audio / f"{i:02d}_{tag}.mp3"
         if not mp3.exists():
             print(f"  gerando {i:02d}: {txt}")
             for velho in audio.glob(f"{i:02d}_*.mp3"): velho.unlink()
-            if not prov.synthesize(txt, mp3): sys.exit(f"Kokoro falhou na fala {i}")
+            if not prov(locutor).synthesize(txt, mp3): sys.exit(f"Kokoro falhou na fala {i}")
         wav = mp3.with_suffix(".wav")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp3, "-ar", str(SR), "-ac", "1", wav], check=True)
         y, _ = sf.read(wav); a, b = duracao_voz(y); y = y[int(max(0, a - 0.04) * SR):int((b + 0.08) * SR)]
-        d = len(y) / SR; t0 = t; falas.append({"i": i, "t0": round(t0, 3), "t1": round(t0 + d, 3)})
+        d = len(y) / SR; t0 = t; fala = {"i": i, "t0": round(t0, 3), "t1": round(t0 + d, 3)}; falas.append(fala)
         # palavras da legenda, tempo proporcional ao tamanho (+ meia sílaba após pontuação)
         dest = {re.sub(r"\W", "", x.lower()) for ph in f.get("destaque", []) for x in ph.split()}
         pal = [{"w": w.upper(), "hl": re.sub(r"\W", "", w.lower()) in dest} for w in f["texto"].split()]
@@ -81,6 +85,9 @@ def narrar(pasta, mixar):
         acc = 0.0
         for p, w in zip(pal, peso):
             p["t0"] = t0 + d * acc / sum(peso); acc += w; p["t1"] = t0 + d * acc / sum(peso)
+        # a fala inteira, palavra por palavra (caixa de diálogo dos estilos de jogo); quem fala, se o roteiro disser
+        fala["palavras"] = [{"w": w, "hl": p["hl"], "t0": round(p["t0"], 3), "t1": round(p["t1"], 3)} for w, p in zip(f["texto"].split(), pal)]
+        if f.get("quem"): fala["quem"] = f["quem"]
         for bl in blocos(pal):
             legendas.append({"t0": round(bl[0]["t0"], 3), "t1": round(bl[-1]["t1"], 3),
                              "palavras": [{"w": p["w"], "hl": p["hl"]} for p in bl]})

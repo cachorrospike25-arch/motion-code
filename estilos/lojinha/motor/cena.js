@@ -546,7 +546,7 @@ function produto(e, t) {
     g.save(); g.translate(W / 2, 760 + i * 150); g.scale(k, k);
     caixa(-396, -54, 800, 124, 62, "rgba(20,5,15,.45)", 0);
     caixa(-400, -62, 800, 124, 62, grad(-62, 62, cores[i % 3][0], cores[i % 3][1]), 8); brilho(-400, -62, 800, 124, 56, 0.25);
-    texto(it, 0, 4, 60, "#fff", { stroke: "#1b1210", lw: 10, sombra: 3 }); g.restore();
+    const fi = Math.min(1, 720 / largura(it, 60)); g.scale(fi, fi); texto(it, 0, 4, 60, "#fff", { stroke: "#1b1210", lw: 10, sombra: 3 }); g.restore();
   });
   const k4 = back((a - 1.3) / 0.4); g.save(); g.translate(W / 2, 1290); g.scale(k4, k4);
   const lw = largura(e.linha || "", 74) + 120; caixa(-lw / 2 - 30, -62, lw + 60, 124, 62, "#ffffff", 7); texto(e.linha || "", -30, 2, 74, "#1b1210");

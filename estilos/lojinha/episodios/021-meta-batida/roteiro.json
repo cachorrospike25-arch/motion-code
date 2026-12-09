@@ -436,24 +436,27 @@
    ]
   },
   {
-   "texto": "E quer um vídeo assim pro seu negócio? Pronto em 48 horas, sem você gravar. Teste de 15 segundos grátis. Link na bio.",
-   "voz": "E quer um vídeo assim pro seu negócio? Pronto em quarenta e oito horas, sem você gravar. Teste de quinze segundos grátis. Link na bio.",
+   "texto": "A Rita está aprendendo que dinheiro pequeno, bem decidido, vira barraquinha. E o seu? O curso Não Perca Mais Tempo (investimentos + mentoria) abre em breve, e quem está na lista de espera entra primeiro. Link na bio.",
+   "voz": "A Rita está aprendendo que dinheiro pequeno, bem decidido, vira barraquinha. E o seu? O curso Não Perca Mais Tempo, investimentos mais mentoria, abre em breve, e quem está na lista de espera entra primeiro. Link na bio.",
    "destaque": [
-    "vídeo",
-    "negócio?",
-    "48",
-    "grátis."
+    "dinheiro",
+    "barraquinha.",
+    "seu?",
+    "Perca",
+    "Tempo",
+    "espera",
+    "primeiro."
    ],
-   "pausa": 0.5,
+   "pausa": 0.6,
    "eventos": [
     {
      "em": 0.2,
      "tipo": "produto",
-     "titulo": "QUER UM VÍDEO ASSIM?",
+     "titulo": "E O SEU DINHEIRO?",
      "itens": [
-      "PRONTO EM 48 H",
-      "SEM VOCÊ GRAVAR",
-      "TESTE DE 15 S GRÁTIS"
+      "CURSO NÃO PERCA MAIS TEMPO",
+      "INVESTIMENTOS + MENTORIA",
+      "LISTA DE ESPERA ENTRA 1º"
      ],
      "linha": "LINK NA BIO"
     }

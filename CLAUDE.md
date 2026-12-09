@@ -17,7 +17,7 @@ Este arquivo só cuida do estúdio: o que é comum e como tudo se organiza. Cada
 - **Vídeos já postados** não mudam. Vale daqui para a frente (o Contador 002 e o Lojinha 015 já saem com ela).
 - **O produto agora é o curso (ordem do Macks, 09/12/2026):** **Não Perca Mais Tempo** (investimentos + mentoria), lançamento no sábado 12/12/2026. O final fala da lista de espera: quem está nela entra primeiro. Sempre "link na bio", nunca a URL.
 - **Fala final (modelo do Macks, variar ligando à história do episódio):** "A Rita está aprendendo que dinheiro pequeno, bem decidido, vira barraquinha. E o seu? O curso Não Perca Mais Tempo (investimentos + mentoria) abre em breve, e quem está na lista de espera entra primeiro. Link na bio." Cartão `produto` da Lojinha: título "E O SEU DINHEIRO?", itens "CURSO NÃO PERCA MAIS TEMPO", "INVESTIMENTOS + MENTORIA", "LISTA DE ESPERA ENTRA 1º", linha "LINK NA BIO" (o 021 é o primeiro).
-- **Legenda do post** (vai em `prontos/<estilo>/<NNN-slug>/legenda.txt`): o mesmo texto da fala final e as hashtags `#empreendedorismo #simulador #negocios #reels` mais uma do episódio (ex.: `#brigadeiro`).
+- **Legenda do post** (vai em `prontos/<estilo>/<NNN-slug>/legenda.txt`): o mesmo texto da fala final e as hashtags `#empreendedorismo #simulador #negocios #reels` mais uma do episódio (ex.: `#brigadeiro`). **Hashtags só na legenda do post, nunca na tela nem na fala** (ordem do Macks, 09/12/2026).
 - **Antes (até 08/12/2026), o serviço de vídeos animados:** "Quer um vídeo assim pro seu negócio? Pronto em 48 h, sem você gravar. Teste de 15 s grátis: link na bio." Vídeos já postados com ele não mudam.
 
 ## Começo de cada sessão

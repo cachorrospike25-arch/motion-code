@@ -22,6 +22,48 @@ def jingle():
     return out * 0.8
 
 
+def chip(f, d=0.12, vol=1.0):
+    """onda quadrada suave (harmônicos ímpares), som de videogame."""
+    x = np.arange(int(d * SR)) / SR
+    y = sum(np.sin(2 * np.pi * f * k * x) / k for k in (1, 3, 5, 7))
+    return y * np.minimum(1, x / 0.004) * np.exp(-3.5 * x) * vol * 0.8
+
+
+def arpejo(notas, passo, d=0.16):
+    out = np.zeros(int((len(notas) * passo + d + 0.1) * SR))
+    for k, f in enumerate(notas):
+        m = chip(f, d); i = int(k * passo * SR); out[i:i + len(m)] += m
+    return out
+
+
+def levelup():
+    a = arpejo([523.25, 659.25, 783.99, 1046.5, 1318.5, 1568.0], 0.07)
+    x = np.arange(int(1.3 * SR)) / SR; vib = 1 + 0.004 * np.sin(2 * np.pi * 6 * x)
+    acorde = sum(sum(np.sin(2 * np.pi * f * k * vib * x) / k for k in (1, 3, 5)) for f in (1046.5, 1318.5, 1568.0)) * np.exp(-1.6 * x) * np.minimum(1, x / 0.01) * 0.35
+    out = np.zeros(len(a) + len(acorde)); out[:len(a)] += a; i = int(0.42 * SR); out[i:i + len(acorde)] += acorde
+    for k, f in enumerate([2093, 2637, 3136, 4186]):
+        m = marimba(f, 0.4) * 0.5; j = int((0.5 + k * 0.09) * SR); out[j:j + len(m)] += m
+    return out
+
+
+def brilho_item():
+    out = np.zeros(int(1.6 * SR))
+    for k, f in enumerate([3136, 2637, 2093, 2637, 3136, 4186, 3520, 4186]):
+        m = marimba(f, 0.5) * 0.6; i = int(k * 0.08 * SR); out[i:i + len(m)] += m
+    x = np.arange(len(out)) / SR; out += np.sin(2 * np.pi * 220 * x) * np.exp(-2 * x) * 0.3
+    return out
+
+
+def chefao():
+    x = np.arange(int(1.8 * SR)) / SR
+    boom = np.sin(2 * np.pi * (48 + 40 * np.exp(-8 * x)) * x) * np.exp(-2.2 * x) * 1.4
+    r = np.convolve(np.random.default_rng(5).normal(0, 1, len(x)), np.ones(60) / 60, mode="same") * np.exp(-5 * x) * 2
+    out = boom + r
+    for k, f in enumerate([146.83, 138.59]):
+        m = chip(f, 0.45, 0.9); i = int((0.25 + k * 0.42) * SR); out[i:i + len(m)] += m
+    return out
+
+
 def musica(dur):
     bpm = 108; beat = 60 / bpm; acordes = [(261.63, 329.63, 392.0), (220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (196.0, 246.94, 293.66)]
     out = np.zeros(int((dur + 2) * SR)); passo = beat / 2; n = 0
@@ -52,6 +94,14 @@ def mixar(voz, eventos, dur):
         elif k == "meta": poe(cash(), t, 0.5)
         elif k == "comentario": poe(pop(0.14), t, 0.6)
         elif k in ("fim", "produto"): poe(jingle(), t, 0.7)
+        elif k == "rpg": poe(arpejo([261.63, 329.63, 392.0, 523.25, 392.0, 523.25, 659.25, 1046.5], 0.055, 0.12), t, 1.4)
+        elif k == "levelup": poe(levelup(), t, 1.6)
+        elif k == "item": poe(whoosh(0.4), t, 0.6); poe(brilho_item(), t + 0.3, 1.3)
+        elif k == "chefao": poe(chefao(), t, 1.6)
+        elif k == "flutua": poe(chip(880 if "+" in e.get("texto", "") else 220, 0.18), t, 0.7)
+        elif k in ("ficha", "fecha"): poe(whoosh(0.35), t, 0.6)
+        elif k == "alerta": poe(chip(196, 0.14), t, 0.8); poe(chip(196, 0.14), t + 0.18, 0.8)
+        elif k == "nivel": poe(chip(1568, 0.1), t, 0.6)
         elif k == "chuva":
             r = np.convolve(np.random.default_rng(3).normal(0, 1, n), np.ones(6) / 6, mode="same"); env = np.zeros(n); env[int(t * SR):] = 1
             bus += r * env * 0.05

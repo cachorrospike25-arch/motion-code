@@ -31,6 +31,15 @@ HUD: `nivel` {valor}, `xp` {valor}; ouro e dia vêm de `ouro`, `ataque.valor` e 
 
 `narrar.py`: voz, legenda e linha do tempo no núcleo (`nucleo/reels/narrar.py`, Kokoro `pf_dora`); aqui a música chiptune composta em código (tema da cidade em Dó maior, tema de batalha em Lá menor, trocados pela `tela`; versão suave nas telas de menu; pausa no level up) e os efeitos (encontro, golpe, moedas, escudo, passos, cursor). Os sons de videogame comuns ficam em `nucleo/reels/chip.py` (a Lojinha também usa).
 
+## Série Sem Classe (motor `masmorra`)
+
+Fantasia medieval no mesmo pixel art: em Bralhem todo mundo desperta uma classe aos 16 no cristal da guilda; o Kael não desperta nenhuma, fica com Força 3 e Sorte 1 e evolui devagar, missão por missão (continuidade, consequência, rival, mistério, gancho, voto em 3 opções). Narrador masculino (Kokoro `pm_alex`); falas de personagem em `pm_santa` (Dante, Kael, a Máscara) e `pf_dora` (Lia). O `roteiro.json` com `"motor": "masmorra"` faz o `fazer.sh` usar `motor/masmorra.html`, que carrega `cena.js` e depois `masmorra.js` (só troca `iniciar` e `quadro`; reaproveita texto, janelas, bonecos, caixa de diálogo, placas, `levelup` e `produto`).
+
+- **HUD de RPG** (`cena.hud` {quem, hp, hpMax, mp, mpMax, xp, xpMax}): retrato, LV, "CLASSE ???" com falha, barras de HP (vermelha e piscando abaixo de 20%), XP e MP.
+- **Roupas novas** (`extra`): `tunica`, `armadura` (capa vermelha, ombreiras, leão), `aljava`, `capuz` (manto e máscara de prata com olhos acesos; `cabelo: "nenhum"`). Ícones `faca`, `adaga`, `caveira`. O `levelup` aceita `item` (linha ITEM com a adaga).
+- **Telas:** `salao` (cristal no pedestal, estandartes, tochas; `rebobina` mostra "<< 12 HORAS ANTES" e o logo SEM CLASSE) · `balcao` (quadro de missões, Lia atrás do balcão) · `porao` (barris, sacos de farinha, goblin; `gancho` = Kael caído com o goblin no ar, em vermelho; `depois` = a fumaça que fica) · `escada` (a figura mascarada contra a porta acesa) · `escolha3` {opcoes [{texto, sub, icone, cor}]} · `levelup` · `produto`.
+- **Eventos:** `musica` {valor `tensao|epico|batalha|drone|nenhuma`} (com eles a música segue a `musica`, não a `tela`) · `hp` {valor, max} · `xp` {valor, max} · `nivel` · `desperta` {quem, classe, cor | falha} · `sistema` {titulo, linhas, cor, glitch, dura, y} · `ficha` {quem, atributos, compara {nome, linha, valor}, arma, atq} + `alerta` {linha} + `fecha` · `missao` {rank, titulo, recompensa, dura} · `monstro` {id} (carta com HP) · `golpe` {de, em_quem, dano} · `farinha` (deixa o monstro CEGO) · `critico` {de, em_quem, dano} (barras de cinema, CRÍTICO! x3, CHANCE 0,5%) · `derrota` {quem} · `ganho` {texto, sub, secreta} · `alma` {quem, dura} (a fumaça entra na sombra) · `emote` {quem, emote: "riso"}.
+
 ## Como roda (de dentro desta pasta)
 
 `./fazer.sh episodios/<slug>` -> `../../prontos/cidade-rpg/<slug>/`. Quadro solto: `node ../../nucleo/reels/render.mjs motor/pagina.html episodios/<slug> <pasta> --still 1,8,20`.
@@ -40,3 +49,4 @@ HUD: `nivel` {valor}, `xp` {valor}; ouro e dia vêm de `ouro`, `ataque.valor` e 
 | Episódio | Etapa |
 |---|---|
 | `001-nivel-1` (o Léo, LV 1 GASTADOR, ganha R$ 2.000 no dia 5; no dia 6 o Aluguel LV 9, o Cartão LV 15 (chefe) e os Deliverys LV 2 levam R$ 1.700 numa batalha em que ele não tem escudo; o Caio LV 3 PARCELADOR chama para um tênis em 10x; a Dona Neide LV 47 INVESTIDORA bloqueia o Cartão com o escudo, que é a reserva de emergência; o Léo sobe para o nível 2 e ganha a habilidade ESCUDO; voto 1 TÊNIS EM 10X ou 2 COMEÇAR O ESCUDO; final do curso; 70,5 s) | renderizado (09/12/2026), aguardando o Macks ver |
+| `002-sem-classe-1` (série **Sem Classe**, ep. 1 "Força 3, Sorte 1": gancho com o Kael caído a 3 HP; o cristal não dá classe a ele; o Dante LV 12 GUERREIRO zomba; ficha FOR 3, SORTE 1, faca de cozinha; a Lia dá a missão rank F do porão; o Goblin Ferrugem quase mata; farinha nos olhos e crítico de 0,5%; nível 2 e a Adaga Enferrujada; a alma do goblin entra na sombra dele; a figura mascarada: "Achei você, herdeiro."; voto 1 GUERREIRO, 2 ASSASSINO, 3 NECROMANTE; final do curso; 55 s) | renderizado (09/12/2026), aguardando o Macks ver |

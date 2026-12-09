@@ -86,8 +86,63 @@ def tema_batalha(dur):
     return out[:int(dur * SR)]
 
 
+def tema_epico(dur):
+    """Ré menor, 96 bpm, marcha de guilda (série Sem Classe): tímpano em semínimas, baixo em oitavas, metais em pulso largo."""
+    beat = 60 / 96; e = beat / 2; out = np.zeros(int((dur + 1) * SR))
+    acordes = [("D", "F", "A"), ("A#", "D", "F"), ("C", "E", "G"), ("A", "C#", "E")]
+    mel = [[0, None, 0, 1, 2, None, 1, 0], [1, None, 2, None, 3, 2, 1, None], [2, 1, 0, None, 1, 2, 3, None], [2, None, 1, None, 0, None, None, None]]
+    n = 0
+    while n * e < dur:
+        c = (n // 8) % 4; ac = acordes[c]; k = n % 8; t = n * e
+        if k % 2 == 0: poe(out, triangulo(f(ac[0], 2 if k % 4 == 0 else 3), beat * 0.95), t, 0.5)
+        if k in (0, 4) or (k == 7 and c == 3):
+            tom = triangulo(f(ac[0], 1) * 2, 0.22) * np.exp(-np.arange(int(0.22 * SR)) / SR * 14)
+            poe(out, tom + chiado(0.22, 25, n) * 0.4, t, 0.55)
+        m = mel[c][k]
+        if m is not None:
+            nome = ac[m % 3]; oit = 5 + (1 if m == 3 else 0)
+            poe(out, quadrada(f(nome, oit), e * 1.8, 0.5, 2.5), t, 0.16)
+            poe(out, quadrada(f(nome, oit - 1), e * 1.8, 0.25, 2.5), t, 0.08)
+        if k in (2, 6): poe(out, chiado(0.08, 40, n), t, 0.12)
+        n += 1
+    return out[:int(dur * SR)]
+
+
+def tema_tensao(dur):
+    """batida de coração (duas pancadas graves) sobre um zumbido baixo que sobe."""
+    n = int((dur + 1) * SR); out = np.zeros(n); x = np.arange(n) / SR
+    out += (np.sin(2 * np.pi * 55 * x) + 0.5 * np.sin(2 * np.pi * 55.6 * x * 2)) * 0.25 * np.clip(x / 1.0, 0, 1)
+    pulso = lambda: np.sin(2 * np.pi * 48 * np.arange(int(0.18 * SR)) / SR) * np.exp(-np.arange(int(0.18 * SR)) / SR * 22)
+    t = 0.05
+    while t < dur: poe(out, pulso(), t, 1.4); poe(out, pulso(), t + 0.22, 1.0); t += 0.82
+    return out[:int(dur * SR)]
+
+
+def tema_drone(dur):
+    """mistério: dois triângulos graves batendo devagar e um sino de pulso espaçado."""
+    n = int((dur + 1) * SR); out = np.zeros(n); x = np.arange(n) / SR
+    out += (np.sin(2 * np.pi * f("D", 2) * x) + np.sin(2 * np.pi * f("D#", 2) * x * 1.002)) * 0.22 * np.clip(x / 0.8, 0, 1)
+    t = 0.3
+    for j, nome in enumerate(["D", "A", "D#", "A", "D", "C#"] * 4):
+        if t > dur: break
+        poe(out, quadrada(f(nome, 5), 0.9, 0.125, 3.5), t, 0.12); t += 0.95
+    return out[:int(dur * SR)]
+
+
 def trilha(eventos, dur):
-    """um tema por trecho de tela; corte com fade curto."""
+    """um tema por trecho; com eventos `musica` {valor} a música segue eles, senão a `tela`. Corte com fade curto."""
+    mus = [(e["t"], e["valor"]) for e in eventos if e["tipo"] == "musica"]
+    if mus:
+        mus.sort(); n = int(dur * SR); out = np.zeros(n)
+        TEMA = {"epico": tema_epico, "tensao": tema_tensao, "drone": tema_drone, "batalha": tema_batalha}
+        for j, (t0, v) in enumerate(mus):
+            t1 = mus[j + 1][0] if j + 1 < len(mus) else dur
+            d = t1 - t0
+            if d <= 0.05 or v not in TEMA: continue
+            seg = TEMA[v](d); x = np.arange(len(seg)) / SR
+            seg = seg * np.clip(x / 0.12, 0, 1) * np.clip((d - x) / 0.2, 0, 1)
+            poe(out, seg, t0, 0.9 if v == "batalha" else 1.0)
+        return out
     telas = [(0.0, "titulo")] + [(e["t"], e["valor"]) for e in eventos if e["tipo"] == "tela"]
     telas.sort(); n = int(dur * SR); out = np.zeros(n)
     for j, (t0, v) in enumerate(telas):
@@ -126,20 +181,64 @@ def moedas(k=8):
     return out
 
 
+def coro(notas, d=1.4):
+    """acorde de órgão/coro em pulso largo, com ataque lento: o cristal despertando."""
+    x = np.arange(int(d * SR)) / SR; y = np.zeros(len(x))
+    for fr in notas: y += np.sign(np.sin(2 * np.pi * fr * x)) * 0.5 + np.sin(2 * np.pi * fr * 2 * x) * 0.3
+    return y / len(notas) * np.clip(x / 0.15, 0, 1) * np.exp(-x * 1.6)
+
+
+def falha():
+    """o cristal falha: arpejo descendo e um estalo."""
+    out = arpejo([f("E", 6), f("C", 6), f("G#", 5), f("E", 5), f("C", 5), f("G#", 4)], 0.06, 0.1)
+    out = np.concatenate([out, np.zeros(int(0.6 * SR))]); poe(out, chiado(0.3, 14, 5), 0.38, 1.2); poe(out, chip(80, 0.3), 0.38, 1.0)
+    return out
+
+
+def glitch(seed=0):
+    r = np.random.default_rng(seed); out = np.zeros(int(0.5 * SR))
+    for j in range(7): poe(out, chip(float(r.choice([110, 220, 880, 1760, 3520])), 0.035), j * 0.055, 0.6)
+    return out
+
+
+def tambor():
+    x = np.arange(int(0.6 * SR)) / SR
+    return np.sin(2 * np.pi * (70 - 30 * x) * x) * np.exp(-x * 7) * 1.4 + chiado(0.6, 9, 4) * 0.3
+
+
+def sussurro(d):
+    r = np.random.default_rng(7); n = int(d * SR); x = np.arange(n) / SR
+    y = r.uniform(-1, 1, n); y = np.convolve(y, np.ones(9) / 9, mode="same")
+    return y * np.sin(np.pi * np.clip(x / d, 0, 1)) * (0.6 + 0.4 * np.sin(2 * np.pi * 5 * x))
+
+
+def risada():
+    out = np.zeros(int(0.7 * SR))
+    for j in range(4): poe(out, quadrada(330 - j * 20, 0.09, 0.5, 18), j * 0.13, 0.8)
+    return out
+
+
 def jingle_chip():
     return arpejo([f("C", 5), f("E", 5), f("G", 5), f("C", 6), f("G", 5), f("C", 6), f("E", 6)], 0.09, 0.2)
 
 
 def mixar(voz, eventos, dur):
     n = len(voz); bus = np.zeros(n)
+    medieval = any(e["tipo"] == "musica" for e in eventos)  # série Sem Classe (motor masmorra)
     for e in eventos:
         t, k = e.get("t", 0), e["tipo"]
         if k == "tela":
             v = e["valor"]
             if v == "batalha": poe(bus, encontro(), t - 0.3, 1.0)
-            elif v == "levelup": poe(bus, levelup(), t + 0.2, 1.6)
+            elif v == "levelup":
+                poe(bus, levelup(), t + 0.2, 1.6)
+                if medieval: poe(bus, coro([f("D", 4), f("F#", 4), f("A", 4), f("D", 5)], 3.2), t + 1.0, 1.1)  # segura o fim do level up
             elif v in ("fim", "produto"): poe(bus, jingle_chip(), t, 0.9)
             elif v == "titulo": poe(bus, arpejo([f("C", 5), f("G", 5), f("C", 6), f("E", 6), f("G", 6)], 0.07, 0.2), t + 0.1, 0.9)
+            elif v == "escada": poe(bus, tambor(), t + 0.45, 1.2)
+            elif v == "escolha3": poe(bus, arpejo([f("D", 5), f("F", 5), f("A", 5), f("D", 6)], 0.06, 0.12), t, 0.8)
+            elif e.get("rebobina"): poe(bus, arpejo([f("C", 7), f("A", 6), f("F", 6), f("D", 6)] * 3, 0.05, 0.05), t, 0.4)
+            elif e.get("gancho"): poe(bus, chiado(0.8, 4, 2), t, 0.25)
             else: poe(bus, whoosh(0.4), t - 0.25, 0.5)
         elif k == "placas":
             for j in range(5): poe(bus, chip(1320 + 110 * j, 0.06), t + 0.12 * j, 0.5)
@@ -151,7 +250,8 @@ def mixar(voz, eventos, dur):
         elif k == "ouro": poe(bus, moedas(10), t, 1.0)
         elif k == "emote":
             em = e.get("emote")
-            if em == "!": poe(bus, chip(1568, 0.08), t, 0.7); poe(bus, chip(2093, 0.1), t + 0.06, 0.7)
+            if em == "riso": poe(bus, risada(), t, 0.7)
+            elif em == "!": poe(bus, chip(1568, 0.08), t, 0.7); poe(bus, chip(2093, 0.1), t + 0.06, 0.7)
             elif em == "?": poe(bus, arpejo([f("C", 5), f("G", 5)], 0.08, 0.1), t, 0.6)
             elif em == "...":
                 for j in range(3): poe(bus, chip(392, 0.06), t + 0.25 * j, 0.5)
@@ -173,8 +273,28 @@ def mixar(voz, eventos, dur):
             while j < d - 0.2: poe(bus, chip(660, 0.06), t + j, 0.4); poe(bus, chip(990, 0.06), t + j + 0.05, 0.4); j += 0.45
         elif k == "brilho": poe(bus, brilho_item(), t, 0.7)
         elif k in ("nivel", "xp"): poe(bus, chip(1568, 0.08), t, 0.4)
+        # série Sem Classe (motor masmorra)
+        elif k == "desperta":
+            if e.get("falha"): poe(bus, falha(), t, 1.0)
+            else: poe(bus, coro([f("D", 4), f("A", 4), f("D", 5), f("F#", 5)]), t, 1.0); poe(bus, brilho_item(), t + 0.1, 0.5)
+        elif k == "sistema": poe(bus, glitch(int(t * 10)) if e.get("glitch") else chefao(), t, 0.8 if e.get("glitch") else 0.9)
+        elif k == "missao": poe(bus, whoosh(0.3), t, 0.5); poe(bus, golpe(), t + 2.1, 0.8)
+        elif k == "monstro": poe(bus, encontro(), t - 0.1, 1.0)
+        elif k == "golpe":
+            poe(bus, whoosh(0.2), t, 0.6)
+            if e.get("de") == "kael": poe(bus, chip(1200, 0.05), t + 0.3, 0.7); poe(bus, risada(), t + 0.5, 0.8)
+            else: poe(bus, golpe(), t + 0.3, 1.3); poe(bus, chip(98, 0.2), t + 0.32, 0.8)
+        elif k == "farinha": poe(bus, whoosh(0.4), t, 0.8); poe(bus, chiado(0.5, 8, 6), t + 0.45, 0.9)
+        elif k == "critico":
+            poe(bus, whoosh(0.5), t, 1.0); poe(bus, golpe(), t + 0.5, 1.8); poe(bus, clang(), t + 0.5, 1.2)
+            poe(bus, arpejo([f("A", 5), f("C#", 6), f("E", 6), f("A", 6)], 0.05, 0.12), t + 0.75, 0.9)
+        elif k == "derrota": poe(bus, arpejo([f("E", 5), f("D#", 5), f("D", 5), f("C#", 5)], 0.08, 0.1), t, 0.8); poe(bus, chiado(0.7, 5, 8), t + 0.4, 0.5)
+        elif k == "ganho":
+            if e.get("secreta"): poe(bus, brilho_item(), t, 1.0); poe(bus, jingle_chip(), t + 0.1, 0.6)
+            else: poe(bus, moedas(6), t, 0.7)
+        elif k == "alma": poe(bus, sussurro(e.get("dura", 1.5)), t, 1.1)
     mus = trilha(eventos, n / SR + 0.01)[:n]
-    mus = mus * 0.11 * np.clip((n / SR - np.arange(n) / SR) / 1.5, 0, 1)
+    mus = mus * (0.09 if any(e["tipo"] == "musica" for e in eventos) else 0.11) * np.clip((n / SR - np.arange(n) / SR) / 1.5, 0, 1)
     return voz + bus * 0.25 + mus
 
 

@@ -63,8 +63,8 @@ def narrar(pasta, mixar):
     def prov(v):
         if v not in provs: provs[v] = get_provider("kokoro", voice=v)
         return provs[v]
-    t, trilha, falas, legendas, eventos = 0.3, [np.zeros(int(0.3 * SR))], [], [], []
     rng = np.random.default_rng(1)
+    t, trilha, falas, legendas, eventos = 0.3, [rng.normal(0, 3e-4, int(0.3 * SR))], [], [], []  # nem no começo: nunca silêncio digital
     for i, f in enumerate(rot["falas"]):
         txt = f.get("voz") or f["texto"]
         locutor = f.get("locutor") or rot.get("voz", VOZ)

@@ -1,0 +1,680 @@
+{
+ "titulo": "Sem Classe, episódio 1: Força 3, Sorte 1",
+ "motor": "masmorra",
+ "voz": "pm_alex",
+ "cauda": 2.0,
+ "cena": {
+  "serie": "SEM CLASSE",
+  "episodio": "EPISÓDIO 1",
+  "subtitulo": "FORÇA 3, SORTE 1",
+  "hud": {
+   "quem": "kael",
+   "hp": 3,
+   "hpMax": 30,
+   "mp": 0,
+   "mpMax": 0,
+   "xp": 0,
+   "xpMax": 100
+  },
+  "personagens": [
+   {
+    "id": "kael",
+    "nome": "KAEL",
+    "nivel": 1,
+    "classe": "???",
+    "x": 56,
+    "ap": {
+     "pele": "#e7b48c",
+     "cabelo": "espetado",
+     "cabCor": "#6b3a1e",
+     "roupa": "#a8743e",
+     "roupa2": "#7a4a2a",
+     "calca": "#4a3a2a",
+     "sapato": "#3a2418",
+     "extra": "tunica"
+    }
+   },
+   {
+    "id": "dante",
+    "nome": "DANTE",
+    "nivel": 12,
+    "classe": "GUERREIRO",
+    "x": 150,
+    "ap": {
+     "pele": "#f0c8a0",
+     "cabelo": "espetado",
+     "cabCor": "#e8c060",
+     "roupa": "#c9d0de",
+     "roupa2": "#8a94b0",
+     "calca": "#3a3f5a",
+     "sapato": "#2a2230",
+     "extra": "armadura"
+    }
+   },
+   {
+    "id": "lia",
+    "nome": "LIA",
+    "nivel": 9,
+    "classe": "ARQUEIRA",
+    "ap": {
+     "pele": "#f1c49a",
+     "cabelo": "trancas",
+     "cabCor": "#d0502a",
+     "roupa": "#3f9b4f",
+     "roupa2": "#1f7a3f",
+     "calca": "#4a3a2a",
+     "extra": "aljava"
+    }
+   },
+   {
+    "id": "j1",
+    "nome": "TOMÁS",
+    "nivel": 1,
+    "classe": "",
+    "npc": true,
+    "x": 24,
+    "ap": {
+     "pele": "#9a6038",
+     "cabelo": "curto",
+     "cabCor": "#1d1d1d",
+     "roupa": "#5a6a8a",
+     "roupa2": "#3a4a6a",
+     "calca": "#3a2f2a",
+     "extra": "tunica"
+    }
+   },
+   {
+    "id": "j2",
+    "nome": "NINA",
+    "nivel": 1,
+    "classe": "",
+    "npc": true,
+    "x": 108,
+    "ap": {
+     "pele": "#f0c8a0",
+     "cabelo": "coque",
+     "cabCor": "#2a1a10",
+     "roupa": "#7a4fd1",
+     "roupa2": "#5a37a3",
+     "calca": "#3a2a5a",
+     "extra": "tunica"
+    }
+   },
+   {
+    "id": "mascara",
+    "nome": "???",
+    "nivel": "??",
+    "classe": "???",
+    "ap": {
+     "pele": "#c9d0de",
+     "cabelo": "nenhum",
+     "roupa": "#2a2238",
+     "roupa2": "#1a1426",
+     "calca": "#1a1426",
+     "sapato": "#120e1a",
+     "extra": "capuz"
+    }
+   }
+  ],
+  "monstros": [
+   {
+    "id": "goblin",
+    "tipo": "goblin",
+    "nome": "GOBLIN FERRUGEM",
+    "nivel": 2,
+    "raridade": "COMUM",
+    "hp": 40
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "Três pontos de vida. E o Kael nem tem uma classe.",
+   "destaque": [
+    "Três",
+    "vida.",
+    "classe."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "porao",
+     "gancho": true
+    },
+    {
+     "em": 0.0,
+     "tipo": "musica",
+     "valor": "tensao"
+    },
+    {
+     "em": 0.15,
+     "tipo": "sistema",
+     "titulo": "PERIGO DE MORTE",
+     "cor": "#ff4d5e",
+     "linhas": [],
+     "dura": 2.6,
+     "y": 360
+    }
+   ]
+  },
+  {
+   "texto": "Em Bralhem, todo mundo desperta uma classe aos dezesseis. O cristal escolheu guerreiros, magos... e pro Kael, nada.",
+   "voz": "Em Bralém, todo mundo desperta uma classe aos dezesseis. O cristal escolheu guerreiros, magos... e pro Kael, nada.",
+   "destaque": [
+    "Bralhem,",
+    "classe",
+    "guerreiros,",
+    "magos...",
+    "nada."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "salao",
+     "rebobina": true
+    },
+    {
+     "em": 0.0,
+     "tipo": "hp",
+     "valor": 30
+    },
+    {
+     "em": 0.0,
+     "tipo": "musica",
+     "valor": "epico"
+    },
+    {
+     "em": 4.0,
+     "tipo": "desperta",
+     "quem": "j1",
+     "classe": "GUERREIRO",
+     "cor": "#e23b4a"
+    },
+    {
+     "em": 4.65,
+     "tipo": "desperta",
+     "quem": "j2",
+     "classe": "MAGA",
+     "cor": "#4fb6ff"
+    },
+    {
+     "em": 5.4,
+     "tipo": "desperta",
+     "quem": "kael",
+     "falha": true
+    },
+    {
+     "em": 5.8,
+     "tipo": "sistema",
+     "titulo": "CLASSE: ???",
+     "cor": "#b46be0",
+     "linhas": [
+      "ERRO: NENHUMA CLASSE ENCONTRADA"
+     ],
+     "dura": 2.4,
+     "y": 380,
+     "glitch": true
+    },
+    {
+     "em": 5.6,
+     "tipo": "expr",
+     "quem": "kael",
+     "expr": "choque"
+    }
+   ]
+  },
+  {
+   "texto": "Sem classe? Volta pra fazenda, Kael.",
+   "quem": "dante",
+   "locutor": "pm_santa",
+   "destaque": [
+    "fazenda,"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "anda",
+     "quem": "dante",
+     "x": 84,
+     "dura": 0.6
+    },
+    {
+     "em": 0.9,
+     "tipo": "emote",
+     "quem": "j1",
+     "emote": "riso",
+     "dura": 1.4
+    },
+    {
+     "em": 1.0,
+     "tipo": "emote",
+     "quem": "j2",
+     "emote": "riso",
+     "dura": 1.3
+    },
+    {
+     "em": 0.5,
+     "tipo": "expr",
+     "quem": "kael",
+     "expr": "cansado"
+    }
+   ]
+  },
+  {
+   "texto": "Força três. Sorte um. Uma faca de cozinha.",
+   "destaque": [
+    "três.",
+    "um.",
+    "faca"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "ficha",
+     "quem": "kael",
+     "atributos": [
+      [
+       "FOR",
+       3
+      ],
+      [
+       "AGI",
+       4
+      ],
+      [
+       "INT",
+       2
+      ],
+      [
+       "SORTE",
+       1
+      ]
+     ],
+     "compara": {
+      "nome": "DANTE",
+      "linha": 0,
+      "valor": 28
+     },
+     "arma": "FACA DE COZINHA",
+     "atq": 2
+    },
+    {
+     "em": 0.25,
+     "tipo": "alerta",
+     "linha": 0
+    },
+    {
+     "em": 0.95,
+     "tipo": "alerta",
+     "linha": 3
+    },
+    {
+     "em": 1.45,
+     "tipo": "alerta",
+     "linha": 4
+    },
+    {
+     "em": -0.05,
+     "tipo": "fecha"
+    }
+   ]
+  },
+  {
+   "texto": "É a única missão pra quem não tem classe. Volta vivo.",
+   "quem": "lia",
+   "locutor": "pf_dora",
+   "destaque": [
+    "única",
+    "vivo."
+   ],
+   "pausa": 0.35,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "balcao"
+    },
+    {
+     "em": 0.25,
+     "tipo": "missao",
+     "rank": "F",
+     "titulo": "LIMPAR O PORÃO DA TAVERNA",
+     "recompensa": "5 MOEDAS",
+     "dura": 3.3
+    }
+   ]
+  },
+  {
+   "texto": "Um goblin. O monstro mais fraco da lista.",
+   "destaque": [
+    "goblin.",
+    "fraco"
+   ],
+   "pausa": 0.25,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "porao"
+    },
+    {
+     "em": 0.0,
+     "tipo": "musica",
+     "valor": "batalha"
+    },
+    {
+     "em": 0.55,
+     "tipo": "monstro",
+     "id": "goblin"
+    }
+   ]
+  },
+  {
+   "texto": "Pra ele, é um chefe.",
+   "destaque": [
+    "chefe."
+   ],
+   "pausa": 1.7,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "golpe",
+     "de": "kael",
+     "em_quem": "goblin",
+     "dano": 2
+    },
+    {
+     "em": 0.75,
+     "tipo": "golpe",
+     "de": "goblin",
+     "em_quem": "kael",
+     "dano": 12
+    },
+    {
+     "em": 1.05,
+     "tipo": "hp",
+     "valor": 18
+    },
+    {
+     "em": 1.55,
+     "tipo": "golpe",
+     "de": "goblin",
+     "em_quem": "kael",
+     "dano": 15
+    },
+    {
+     "em": 1.85,
+     "tipo": "hp",
+     "valor": 3
+    },
+    {
+     "em": 1.7,
+     "tipo": "expr",
+     "quem": "kael",
+     "expr": "choque"
+    }
+   ]
+  },
+  {
+   "texto": "Agora!",
+   "quem": "kael",
+   "locutor": "pm_santa",
+   "pausa": 0.9,
+   "eventos": [
+    {
+     "em": 0.05,
+     "tipo": "farinha"
+    },
+    {
+     "em": 0.0,
+     "tipo": "expr",
+     "quem": "kael",
+     "expr": "neutro"
+    },
+    {
+     "em": 0.75,
+     "tipo": "critico",
+     "de": "kael",
+     "em_quem": "goblin",
+     "dano": 40
+    }
+   ]
+  },
+  {
+   "texto": "Meio por cento de chance de crítico.",
+   "destaque": [
+    "Meio",
+    "cento",
+    "crítico."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": -0.6,
+     "tipo": "derrota",
+     "quem": "goblin"
+    }
+   ]
+  },
+  {
+   "texto": "Cem de XP. Nível dois. Ainda o mais fraco da guilda... mas vivo.",
+   "destaque": [
+    "XP.",
+    "dois.",
+    "vivo."
+   ],
+   "pausa": 1.0,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "ganho",
+     "texto": "+60 XP",
+     "sub": "GOBLIN FERRUGEM"
+    },
+    {
+     "em": 0.0,
+     "tipo": "xp",
+     "valor": 60
+    },
+    {
+     "em": 0.7,
+     "tipo": "ganho",
+     "texto": "+40 XP",
+     "sub": "PRIMEIRA VITÓRIA SEM CLASSE",
+     "secreta": true
+    },
+    {
+     "em": 0.7,
+     "tipo": "xp",
+     "valor": 100
+    },
+    {
+     "em": 1.6,
+     "tipo": "tela",
+     "valor": "levelup",
+     "quem": "kael",
+     "de": 1,
+     "para": 2,
+     "ganhos": [
+      [
+       "HP",
+       30,
+       36
+      ],
+      [
+       "FOR",
+       3,
+       4
+      ],
+      [
+       "AGI",
+       4,
+       5
+      ]
+     ],
+     "item": "ADAGA ENFERRUJADA"
+    },
+    {
+     "em": 1.6,
+     "tipo": "musica",
+     "valor": "nenhuma"
+    },
+    {
+     "em": 1.9,
+     "tipo": "nivel",
+     "valor": 2
+    },
+    {
+     "em": 1.9,
+     "tipo": "hp",
+     "valor": 36,
+     "max": 36
+    },
+    {
+     "em": 1.9,
+     "tipo": "xp",
+     "valor": 0,
+     "max": 200
+    }
+   ]
+  },
+  {
+   "texto": "Mas a fumaça do goblin não sumiu. Ela entrou na sombra dele.",
+   "destaque": [
+    "fumaça",
+    "sombra"
+   ],
+   "pausa": 1.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "porao",
+     "depois": true
+    },
+    {
+     "em": 0.0,
+     "tipo": "musica",
+     "valor": "drone"
+    },
+    {
+     "em": 1.9,
+     "tipo": "alma",
+     "quem": "kael",
+     "dura": 1.5
+    },
+    {
+     "em": 2.7,
+     "tipo": "sistema",
+     "titulo": "1 ALMA ABSORVIDA",
+     "cor": "#b46be0",
+     "glitch": true,
+     "dura": 2.2,
+     "y": 330,
+     "linhas": [
+      "3 AFINIDADES DETECTADAS",
+      "HP MÁX 36 -> 34  (CUSTO: ???)"
+     ]
+    },
+    {
+     "em": 0.3,
+     "tipo": "hp",
+     "valor": 34,
+     "max": 34
+    }
+   ]
+  },
+  {
+   "texto": "Achei você, herdeiro.",
+   "quem": "mascara",
+   "locutor": "pm_santa",
+   "destaque": [
+    "herdeiro."
+   ],
+   "pausa": 0.7,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "escada"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1, 2 ou 3: qual classe o Kael desperta?",
+   "voz": "Comenta um, dois ou três: qual classe o Kael desperta?",
+   "destaque": [
+    "1,",
+    "2",
+    "3:",
+    "classe"
+   ],
+   "pausa": 0.35,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "escolha3",
+     "titulo": "QUAL CLASSE O KAEL DESPERTA?",
+     "opcoes": [
+      {
+       "texto": "GUERREIRO",
+       "sub": "+FOR, AGUENTA PANCADA",
+       "icone": "espada",
+       "cor": "#e23b4a"
+      },
+      {
+       "texto": "ASSASSINO",
+       "sub": "+AGI, MAIS CRÍTICO",
+       "icone": "adaga",
+       "cor": "#3fbf5f"
+      },
+      {
+       "texto": "NECROMANTE",
+       "sub": "USA AS ALMAS... E COBRA HP",
+       "icone": "caveira",
+       "cor": "#b46be0"
+      }
+     ]
+    },
+    {
+     "em": 0.0,
+     "tipo": "musica",
+     "valor": "epico"
+    }
+   ]
+  },
+  {
+   "texto": "E o seu dinheiro, tá em que nível? O curso Não Perca Mais Tempo (investimentos + mentoria) abre neste sábado, e quem está na lista de espera entra primeiro. Link na bio.",
+   "voz": "E o seu dinheiro, tá em que nível? O curso Não Perca Mais Tempo, investimentos mais mentoria, abre neste sábado, e quem está na lista de espera entra primeiro. Link na bio.",
+   "destaque": [
+    "nível?",
+    "Perca",
+    "Tempo",
+    "sábado,",
+    "primeiro."
+   ],
+   "pausa": 0.6,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "produto",
+     "titulo": "E O SEU NÍVEL?",
+     "itens": [
+      "CURSO NÃO PERCA MAIS TEMPO",
+      "INVESTIMENTOS + MENTORIA",
+      "LISTA DE ESPERA ENTRA 1º"
+     ],
+     "linha": "LINK NA BIO"
+    }
+   ]
+  }
+ ]
+}

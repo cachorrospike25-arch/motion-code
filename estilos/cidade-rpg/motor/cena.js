@@ -81,6 +81,9 @@ const ICONES = {
   espada: [".......kk", "......kck", ".....kck.", "....kck..", ".k.kck...", "..kmk....", "..kmmk...", ".kmk.kk..", "kmk......", "kk......."],
   pocao: ["..kkk..", "..kck..", "..kck..", ".kpppk.", "kpwpppk", "kpppppk", "kppppdk", ".kkkkk."],
   bau: [".kkkkkkkk.", "kmmmmmmmmk", "kmyyyyyymk", "kkkkyykkkk", "kmmmyymmmk", "kmmmmmmmmk", "kkkkkkkkkk"],
+  faca: ["......kk", ".....kck", "....kck.", "...kck..", "..kck...", ".kmk....", "kmmk....", "kkk....."],
+  adaga: [".......kk", "......kck", ".....kck.", "....kck..", ".k.kck...", "..kyk....", "..kmyk...", ".kmk.kk..", "kmk......", "kk......."],
+  caveira: ["..kkkkk..", ".kwwwwwk.", "kwwwwwwwk", "kwkkwkkwk", "kwkkwkkwk", "kwwwkwwwk", ".kwwwwwk.", "..kwkwk..", "..kkkkk.."],
   check: ["......kk", ".....kgk", "kk..kgk.", "kgkkgk..", ".kggk...", "..kk...."],
   caixa: ["kkkkkkkk", "kccccccк", "kc....ck", "kc....ck", "kc....ck", "kc....ck", "kccccccк", "kkkkkkkk"].map(s => s.replace(/к/g, "k"))
 };
@@ -105,8 +108,11 @@ function bonecoPartes(ap, o) {
   const pele = ap.pele, ps = escurece(pele, 0.82), cab = ap.cabCor || "#3a2416", cl = escurece(cab, 1.6);
   const roupa = ap.roupa, r2 = ap.roupa2 || escurece(roupa, 0.75), calca = ap.calca || "#2c3e6b", sap = ap.sapato || "#2a2230";
   const L = [];
+  if (ap.extra === "capuz") return capuzPartes(ap, roupa, r2);
   // capa atrás do corpo
   if (ap.extra === "capa_escudo") L.push([r2, 1, 11, 12, 10], [OURO, 1, 20, 12, 1]);
+  if (ap.extra === "armadura") L.push(["#b52a3a", 1, 11, 12, 11], ["#7a1a26", 1, 21, 12, 1, 1]);
+  if (ap.extra === "aljava") L.push(["#7a4a2a", 10, 7, 3, 10], ["#f4f1e6", 10, 5, 1, 2], ["#e23b4a", 12, 5, 1, 2], ["#f4f1e6", 11, 4, 1, 3]);
   // pernas e sapatos (andar: uma perna sobe)
   const f = o.anda ? o.frame : -1;
   L.push([calca, 4, 18, 2, f === 0 ? 3 : 4], [calca, 8, 18, 2, f === 1 ? 3 : 4]);
@@ -117,6 +123,9 @@ function bonecoPartes(ap, o) {
   L.push([roupa, 3, 11, 8, 7], [r2, 3, 16, 8, 2], bracoE, [roupa, 11, 12, 2, 5], maoE, [pele, 11, 17, 2, 1], [ps, 5, 11, 4, 1]);
   if (ap.extra === "moletom") L.push(["#ffffff", 5, 12, 1, 3, 1], ["#ffffff", 8, 12, 1, 3, 1], [r2, 4, 15, 6, 1, 1]);
   if (ap.extra === "avental") L.push(["#ffffff", 4, 13, 6, 5, 1], ["#e0e0e0", 4, 17, 6, 1, 1]);
+  if (ap.extra === "tunica") L.push(["#d8b48a", 6, 11, 2, 2, 1], ["#c9a865", 3, 15, 8, 1, 1], ["#e0c080", 6, 15, 2, 1, 1]);
+  if (ap.extra === "armadura") L.push(["#eef2f8", 1, 11, 3, 2], ["#eef2f8", 10, 11, 3, 2], ["#ffffff", 4, 12, 1, 3, 1], [OURO, 6, 13, 2, 2, 1], ["#8a94b0", 3, 15, 8, 1, 1]);
+  if (ap.extra === "aljava") L.push(["#5a3a1a", 9, 11, 1, 1, 1], ["#5a3a1a", 8, 12, 1, 1, 1], ["#5a3a1a", 7, 13, 1, 1, 1], ["#5a3a1a", 6, 14, 1, 1, 1], ["#5a3a1a", 5, 15, 1, 1, 1]);
   if (ap.extra === "mochila") L.push(["#7a4a2a", 3, 11, 1, 6, 1], ["#7a4a2a", 10, 11, 1, 6, 1]);
   if (ap.extra === "capa_escudo") L.push([OURO, 6, 11, 2, 1, 1], [OURO, 3, 17, 8, 1, 1]);
   if (ap.extra === "sacolas") L.push(["#f4f1e6", -2, 16, 4, 5], ["#e23b4a", -2, 16, 4, 1], [OURO, 12, 16, 4, 5], ["#e8962a", 12, 16, 4, 1]);
@@ -145,6 +154,14 @@ function bonecoPartes(ap, o) {
   else if (e === "feliz") L.push([OL, 5, 8, 4, 1, 1], ["#c0392b", 6, 9, 2, 1, 1]);
   else L.push([escurece(pele, 0.55), 6, 8, 2, 1, 1]);
   return L;
+}
+// encapuzado: manto inteiro e máscara de prata com olhos acesos (sem rosto, sem cabelo)
+function capuzPartes(ap, roupa, r2) {
+  const masc = ap.pele, ms = escurece(masc, 0.75), olho = "#e6b8ff";
+  return [[roupa, 1, 11, 12, 11], [r2, 2, 19, 10, 3, 1], [roupa, 0, 12, 2, 8], [roupa, 12, 12, 2, 8], [r2, 4, 12, 1, 9, 1], [r2, 9, 12, 1, 9, 1],
+    [roupa, 0, -1, 14, 13], [roupa, 2, -3, 10, 2], [roupa, 4, -4, 6, 1],
+    ["#0c0a12", 2, 2, 10, 9, 1], [masc, 3, 3, 8, 7, 1], [ms, 3, 9, 8, 1, 1], [ms, 7, 3, 1, 4, 1], ["#ffffff", 4, 3, 2, 1, 1],
+    ["#140a1e", 4, 5, 2, 2, 1], ["#140a1e", 8, 5, 2, 2, 1], [olho, 4, 6, 2, 1, 1], [olho, 8, 6, 2, 1, 1], [ms, 5, 8, 4, 1, 1]];
 }
 function boneco(ap, x, y, o, ctx = g) {
   const sombra = o.sombra !== false;
@@ -738,7 +755,9 @@ function levelup(t, te) {
   brilhos(67, 130, k, 16, "#ffffff", 6); brilhos(67, 110, k + 0.5, 10, OURO, 9);
   cx.imageSmoothingEnabled = false; cx.drawImage(low, 0, 0, W, H);
   const pulo = Math.round(Math.abs(Math.sin(k * Math.PI / 0.5)) * 6) * 4;
-  spriteGrande(p.ap, W / 2, 905 - pulo, 14, { t, expr: "feliz", acena: Math.floor(k * 4) % 2 === 0, seed: 1 });
+  const linhas = [["NÍVEL", te.de, te.para], ...(te.ganhos || [])];
+  const hj = 40 + linhas.length * 60 + (te.habilidade ? 80 : 0) + (te.item ? 80 : 0), y0 = Math.min(905, 1212 - hj);
+  spriteGrande(p.ap, W / 2, y0 - pulo, y0 < 905 ? 11 : 14, { t, expr: "feliz", acena: Math.floor(k * 4) % 2 === 0, seed: 1 });
   // LEVEL UP! em onda
   const s = "LEVEL UP!", tam = 92; cx.font = fonte({ f: "P2", tam }); const tw = cx.measureText(s).width; let x = W / 2 - tw / 2;
   for (let i = 0; i < s.length; i++) {
@@ -747,8 +766,6 @@ function levelup(t, te) {
     x += wch;
   }
   // ganhos
-  const linhas = [["NÍVEL", te.de, te.para], ...(te.ganhos || [])];
-  const y0 = 905, hj = 40 + linhas.length * 60 + (te.habilidade ? 80 : 0);
   if (k > 0.25) {
     janela(110, y0, 860, hj);
     linhas.forEach(([nome, a, b], i) => {
@@ -765,6 +782,12 @@ function levelup(t, te) {
       cx.fillStyle = Math.floor(k * 4) % 2 ? "rgba(79,182,255,.3)" : "rgba(79,182,255,.18)"; cx.fillRect(140, y - 46, 800, 68);
       icone("escudo", 160, y - 40, 5);
       txt("NOVA HABILIDADE: " + te.habilidade, 230, y, { f: "P2", tam: 26, cor: "#9fe0ff", sd: 3 });
+    }
+    if (te.item && k > 0.35 + linhas.length * 0.25 + (te.habilidade ? 0.3 : 0)) {
+      const y = y0 + 70 + linhas.length * 60 + (te.habilidade ? 80 : 0) + 14;
+      cx.fillStyle = "rgba(255,204,51,.18)"; cx.fillRect(140, y - 46, 800, 68);
+      icone("adaga", 158, y - 42, 6);
+      txt("ITEM: " + te.item, 236, y, { f: "P2", tam: 26, cor: OURO, sd: 3 });
     }
   }
 }

@@ -64,6 +64,18 @@ def chefao():
     return out
 
 
+def rosnado():
+    x = np.arange(int(0.6 * SR)) / SR
+    f = 90 + 30 * np.sin(2 * np.pi * 7 * x)
+    y = sum(np.sin(2 * np.pi * f * k * x) / k for k in (1, 2, 3, 5)) * np.minimum(1, x / 0.03) * np.exp(-3 * x)
+    return y * 0.9
+
+
+def clang():
+    x = np.arange(int(0.8 * SR)) / SR
+    return sum(np.sin(2 * np.pi * f * x) for f in (880, 1320, 2217, 3100)) * np.exp(-5 * x) * 0.4
+
+
 def musica(dur):
     bpm = 108; beat = 60 / bpm; acordes = [(261.63, 329.63, 392.0), (220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (196.0, 246.94, 293.66)]
     out = np.zeros(int((dur + 2) * SR)); passo = beat / 2; n = 0
@@ -102,6 +114,14 @@ def mixar(voz, eventos, dur):
         elif k in ("ficha", "fecha"): poe(whoosh(0.35), t, 0.6)
         elif k == "alerta": poe(chip(196, 0.14), t, 0.8); poe(chip(196, 0.14), t + 0.18, 0.8)
         elif k == "nivel": poe(chip(1568, 0.1), t, 0.6)
+        elif k == "monstro": poe(rosnado(), t, 1.0)
+        elif k == "ataque":
+            if e.get("bloqueado"): poe(whoosh(0.3), t, 0.6); poe(clang(), t + 0.35, 1.2)
+            else:
+                poe(whoosh(0.3), t, 0.6); poe(chip(330, 0.1), t + 0.3, 0.8)
+                for j in range(6): poe(marimba(2093 + 220 * (j % 3), 0.2), t + 0.3 + j * 0.07, 0.5)
+        elif k == "foge": poe(arpejo([523.25, 392.0, 329.63, 261.63], 0.06, 0.1), t, 0.7)
+        elif k == "escudo": poe(brilho_item(), t, 0.8)
         elif k == "chuva":
             r = np.convolve(np.random.default_rng(3).normal(0, 1, n), np.ones(6) / 6, mode="same"); env = np.zeros(n); env[int(t * SR):] = 1
             bus += r * env * 0.05

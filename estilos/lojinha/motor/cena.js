@@ -213,6 +213,7 @@ function cenaCalcada(c, t, meio) {
   // poste
   caixa(1030, 560, 22, 580, 6, "#4b5160", 5); caixa(960, 530, 120, 36, 16, "#4b5160", 5); circ(980, 570, 14, "#ffe27a", 4);
   // mesa dobrável com toalha e guarda-sol
+  if (c.mesa === false) { meio(); return; }
   const mx = 40, mw = 440; sombraChao(mx + mw / 2, 1480, 250, 28, 0.28);
   [mx + 30, mx + mw - 30].forEach(x => { g.lineWidth = 12; g.strokeStyle = INK; g.beginPath(); g.moveTo(x, 1300); g.lineTo(x + (x < mx + mw / 2 ? -26 : 26), 1480); g.stroke(); g.lineWidth = 6; g.strokeStyle = "#9aa1ad"; g.beginPath(); g.moveTo(x, 1300); g.lineTo(x + (x < mx + mw / 2 ? -26 : 26), 1480); g.stroke(); });
   g.lineWidth = 12; g.strokeStyle = INK; g.beginPath(); g.moveTo(mx + mw / 2, 1300); g.lineTo(mx + mw / 2, 760); g.stroke(); g.lineWidth = 6; g.strokeStyle = "#cfd5df"; g.beginPath(); g.moveTo(mx + mw / 2, 1300); g.lineTo(mx + mw / 2, 760); g.stroke();
@@ -421,6 +422,7 @@ function icone(tipo, x, y) {
   else if (tipo === "estrela") { g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 9 : 21, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); forma("#ffd43b", 3.5); }
   else if (tipo === "nivel") { g.beginPath(); g.moveTo(0, -22); g.lineTo(20, -14); g.lineTo(18, 6); g.quadraticCurveTo(12, 18, 0, 24); g.quadraticCurveTo(-12, 18, -18, 6); g.lineTo(-20, -14); g.closePath(); forma("#9b6be0", 3.5); g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 4 : 10, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(Math.cos(a) * r, 1 + Math.sin(a) * r); } g.closePath(); forma("#ffd43b", 2); }
   else if (tipo === "xp") { g.beginPath(); g.moveTo(0, -22); g.lineTo(18, -4); g.lineTo(0, 22); g.lineTo(-18, -4); g.closePath(); forma("#5ee6c8", 3.5); g.beginPath(); g.moveTo(-18, -4); g.lineTo(18, -4); g.moveTo(-7, -4); g.lineTo(0, 22); g.lineTo(7, -4); g.stroke(); }
+  else if (tipo === "dia") { caixa(-20, -16, 40, 36, 6, "#fff", 3.5); caixa(-20, -16, 40, 12, 5, "#e3343f", 3.5); g.fillStyle = INK; g.font = fonte(16); g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("•••", 0, 8); }
   else if (tipo === "bau") { caixa(-22, -6, 44, 26, 4, "#b56c32", 3.5); g.beginPath(); g.moveTo(-22, -6); g.quadraticCurveTo(-22, -22, 0, -22); g.quadraticCurveTo(22, -22, 22, -6); g.closePath(); forma("#d08a4a", 3.5); caixa(-6, -10, 12, 14, 3, "#ffd43b", 3); }
   else { g.lineCap = "round"; g.strokeStyle = "#5ee6a4"; g.lineWidth = 6; g.beginPath(); g.moveTo(-20, 12); g.lineTo(-6, -2); g.lineTo(4, 6); g.lineTo(20, -14); g.stroke(); }
   g.restore();
@@ -578,7 +580,8 @@ function simbolo(tipo, x, y, s, t) {
     caixa(-8, -40, 16, 16, 3, "#c9a87a", 4); g.beginPath(); g.moveTo(-8, -26); g.lineTo(-8, -18); g.bezierCurveTo(-34, -8, -34, 38, 0, 38); g.bezierCurveTo(34, 38, 34, -8, 8, -18); g.lineTo(8, -26); g.closePath(); forma("#e8f6ff", 4);
     g.save(); g.clip(); g.fillStyle = "#ff5fa0"; g.fillRect(-40, 2 + Math.sin(t * 4) * 3, 80, 40); g.restore(); g.beginPath(); g.moveTo(-8, -26); g.lineTo(-8, -18); g.bezierCurveTo(-34, -8, -34, 38, 0, 38); g.bezierCurveTo(34, 38, 34, -8, 8, -18); g.lineTo(8, -26); forma(null, 4);
     circ(-6, 16, 4, "rgba(255,255,255,.8)", 0); circ(8, 24, 3, "rgba(255,255,255,.8)", 0);
-  } else if (tipo === "estrela") { g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 14 : 34, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); forma("#ffd43b", 4); }
+  } else if (tipo === "escudo") { g.beginPath(); g.moveTo(0, -42); g.lineTo(34, -28); g.lineTo(30, 10); g.quadraticCurveTo(22, 32, 0, 44); g.quadraticCurveTo(-22, 32, -30, 10); g.lineTo(-34, -28); g.closePath(); forma(grad(-42, 44, "#7cc6ff", "#2f7de0"), 4); g.beginPath(); g.moveTo(0, -30); g.lineTo(0, 32); g.moveTo(-22, -6); g.lineTo(22, -6); g.lineWidth = 5; g.strokeStyle = "#fff"; g.stroke(); }
+  else if (tipo === "estrela") { g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 14 : 34, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); } g.closePath(); forma("#ffd43b", 4); }
   g.restore();
 }
 function carrinho(x, y, s, gourmet, t) {
@@ -616,17 +619,22 @@ function placasRPG(t, quadroP) {
     const t0 = Math.max(on.t + 0.3, p.t0 + 0.4), a = t - t0; if (a < 0) return;
     const k = back(a / 0.4) * p.vis, s = p.s, y = p.y - (p.v.cabelo === "coque" ? 360 : 330) * s - (p.v.coroa ? 40 : 0) - 30, boss = p.rpg.chefe;
     const nv = nivelDe(p, t), up = evs("nivel").find(e => e.quem === p.id && e.t <= t && t - e.t < 0.6);
-    const nome = p.rpg.nome, cls = p.rpg.classe || "", wN = largura(nome, 40), wC = largura(cls, 26, "Fredoka", 700), w = Math.max(wN, wC) + 150, h = boss ? 112 : 92;
-    g.save(); g.translate(clamp(p.x, w / 2 + 20, W - w / 2 - 20), y + Math.sin(t * 2.4 + p.x) * 4); g.scale(k, k);
+    placaRPG(p.x, y + Math.sin(t * 2.4 + p.x) * 4, p.rpg.nome, p.rpg.classe || "", nv, boss, k, up ? t - up.t : null, p.rpg.lenda);
+  });
+}
+function placaRPG(px, py, nome, cls, nv, boss, k, upA, lenda, esc = 1) {
+  {
+    const wN = largura(nome, 40), wC = largura(cls, 26, "Fredoka", 700), w = Math.max(wN, wC) + 150, h = boss ? 112 : 92, up = upA != null;
+    g.save(); g.translate(clamp(px, w * esc / 2 + 20, W - w * esc / 2 - 20), py); g.scale(k * esc, k * esc);
     caixa(-w / 2 + 5, -h / 2 + 7, w, h, 26, "rgba(10,5,25,.45)", 0);
-    caixa(-w / 2, -h / 2, w, h, 26, grad(-h / 2, h / 2, boss ? "#7a1426" : "#2a1760", boss ? "#3d0710" : "#140a35"), 5, boss ? "#ff4d5e" : "#ffd43b");
-    const bx = -w / 2 + 50; circ(bx, boss ? -10 : 0, 34 * (up ? 1 + 0.3 * Math.sin((t - up.t) / 0.6 * Math.PI) : 1), grad(-34, 34, boss ? "#ff6b6b" : "#ffe066", boss ? "#c81e3a" : "#e89a0c"), 4);
+    caixa(-w / 2, -h / 2, w, h, 26, grad(-h / 2, h / 2, boss ? "#7a1426" : lenda ? "#0f6e5c" : "#2a1760", boss ? "#3d0710" : lenda ? "#063a30" : "#140a35"), 5, boss ? "#ff4d5e" : lenda ? "#7dffd8" : "#ffd43b");
+    const bx = -w / 2 + 50; circ(bx, boss ? -10 : 0, 34 * (up ? 1 + 0.3 * Math.sin(upA / 0.6 * Math.PI) : 1), grad(-34, 34, boss ? "#ff6b6b" : "#ffe066", boss ? "#c81e3a" : "#e89a0c"), 4);
     texto("LV", bx, (boss ? -10 : 0) - 15, 16, boss ? "#fff" : "#6a3a00", { fam: "Fredoka", peso: 700 }); texto(String(nv), bx, (boss ? -10 : 0) + 9, nv > 99 ? 22 : 30, boss ? "#fff" : INK);
     texto(nome, bx + 46, boss ? -26 : -14, 40, "#fff", { align: "left", stroke: "#0a0518", lw: 7 });
     texto(cls, bx + 46, boss ? 10 : 22, 26, boss ? "#ffb3bc" : "#ffd43b", { fam: "Fredoka", peso: 700, align: "left" });
     if (boss) { caixa(bx + 46, 30, w - 130, 16, 8, "#1a0408", 3, "#ff4d5e"); caixa(bx + 48, 32, (w - 134), 12, 6, grad(32, 44, "#ff6b6b", "#c81e3a"), 0); texto("HP", bx, 38, 20, "#ff6b6b", { fam: "Fredoka", peso: 700 }); }
     g.restore();
-  });
+  }
 }
 function mosaico(t) {
   const e = evs("rpg")[0]; if (!e) return; const a = t - e.t; if (a < 0 || a > 1.1) return;
@@ -726,7 +734,7 @@ function ficha(e, t) {
     texto(nome, rx, y, 34, alerta ? `rgb(255,${180 - 100 * pis},${180 - 100 * pis})` : "#e6ddff", { fam: "Fredoka", peso: 700, align: "left" });
     const bx = rx + 200, bw = rw - 200 - 70; caixa(bx, y - 16, bw, 32, 16, "#0d0624", 3, "rgba(255,255,255,.2)");
     const cor = alerta ? ["#ff6b6b", "#c81e3a"] : [["#ff8cbd", "#e0508e"], ["#7dffb6", "#22b866"], ["#ffe066", "#e89a0c"], ["#7cc6ff", "#2f7de0"]][i % 4];
-    if (kk > 0) { caixa(bx + 3, y - 13, Math.max(26, (bw - 6) * val / max * kk), 26, 13, grad(y - 13, y + 13, cor[0], cor[1]), 0); brilho(bx + 3, y - 13, Math.max(26, (bw - 6) * val / max * kk), 26, 10, 0.4); }
+    if (kk > 0 && val > 0) { caixa(bx + 3, y - 13, Math.max(26, (bw - 6) * val / max * kk), 26, 13, grad(y - 13, y + 13, cor[0], cor[1]), 0); brilho(bx + 3, y - 13, Math.max(26, (bw - 6) * val / max * kk), 26, 10, 0.4); }
     texto(String(Math.round(val * kk)), bx + bw + 40, y + 2, 44, alerta ? "#ff6b6b" : "#fff", { stroke: "#0a0518", lw: 8 });
     if (alerta) caixa(rx - 14, y - 34, rw + 20, 68, 16, null, 4, `rgba(255,90,90,${0.5 + 0.5 * pis})`);
   });
@@ -775,6 +783,93 @@ function chefaoFx(t) {
 }
 function tremor(t) { const e = evs("chefao")[0]; if (!e) return [0, 0]; const a = t - e.t; if (a < 0 || a > 0.8) return [0, 0]; const m = 22 * (1 - a / 0.8); return [Math.sin(a * 90) * m, Math.cos(a * 77) * m * 0.6]; }
 
+// ---------- monstros de conta (boleto, cartão, delivery), escudo e moedas ----------
+function rostoMonstro(x, y, s, t, k, bravo = 1) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  [-22, 22].forEach(dx => { elip(dx, 0, 15, 17, "#fff", 4); circ(dx + (dx < 0 ? 4 : -4), 4, 7, INK, 0); circ(dx + (dx < 0 ? 6 : -2), 0, 2.5, "#fff", 0); });
+  g.lineWidth = 6; g.lineCap = "round"; g.strokeStyle = INK; g.beginPath(); g.moveTo(-40, -26 - 4 * bravo); g.lineTo(-10, -14); g.moveTo(40, -26 - 4 * bravo); g.lineTo(10, -14); g.stroke();
+  const ab = 8 + 8 * Math.abs(Math.sin(t * 6 + k)); g.beginPath(); g.moveTo(-26, 30); g.lineTo(26, 30); g.lineTo(20, 30 + ab); g.lineTo(-20, 30 + ab); g.closePath(); forma("#5a0a1e", 4);
+  g.fillStyle = "#fff"; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-22 + i * 12, 30); g.lineTo(-16 + i * 12, 40); g.lineTo(-10 + i * 12, 30); g.fill(); }
+  g.restore();
+}
+function asinha(x, y, lado, t, cor) {
+  g.save(); g.translate(x, y); g.scale(lado, 1); g.rotate(Math.sin(t * 18) * 0.5);
+  g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(40, -50, 70, -20); g.quadraticCurveTo(50, -10, 56, 6); g.quadraticCurveTo(30, 0, 24, 18); g.closePath(); forma(cor, 4); g.restore();
+}
+function monstro(m, t, k) {
+  const seed = m.x * 0.01;
+  g.save(); g.translate(m._x, m._y); g.scale(m.s * (m._inch || 1), m.s / (m._inch || 1)); g.rotate(Math.sin(t * 2.5 + seed) * 0.08 + (m._tilt || 0));
+  if (m.tipo === "cartao") {
+    asinha(-120, -10, -1, t + seed, "#3a0a14"); asinha(120, -10, 1, t + seed, "#3a0a14");
+    caixa(-130, -84, 260, 168, 20, grad(-84, 84, m.cor || "#ff4d5e", sombrear(m.cor || "#ff4d5e")), 6); brilho(-130, -84, 260, 168, 16, 0.25);
+    caixa(-104, -58, 46, 36, 8, grad(-58, -22, "#ffe066", "#d4a017"), 4); g.lineWidth = 2; g.beginPath(); g.moveTo(-104, -40); g.lineTo(-58, -40); g.moveTo(-81, -58); g.lineTo(-81, -22); g.stroke();
+    texto("•••• 4242", 0, 62, 26, "rgba(255,255,255,.85)", { fam: "Fredoka", peso: 700 });
+    rostoMonstro(28, -8, 1, t, seed);
+  } else if (m.tipo === "sacola") {
+    asinha(-60, -10, -1, t * 1.3 + seed, "#fff"); asinha(60, -10, 1, t * 1.3 + seed, "#fff");
+    g.beginPath(); g.moveTo(-62, -64); g.lineTo(62, -64); g.lineTo(72, 80); g.lineTo(-72, 80); g.closePath(); forma(grad(-64, 80, "#e0b57a", "#b9884a"), 6);
+    g.beginPath(); g.moveTo(-62, -64); g.lineTo(-52, -84); g.lineTo(52, -84); g.lineTo(62, -64); forma("#cfa266", 5);
+    g.lineWidth = 6; g.strokeStyle = INK; g.beginPath(); g.arc(0, -84, 26, Math.PI, 0); g.stroke();
+    caixa(-40, 44, 80, 24, 8, "#e3343f", 3); texto("DELIVERY", 0, 57, 15, "#fff", { fam: "Fredoka", peso: 700 });
+    rostoMonstro(0, -6, 0.8, t, seed);
+  } else {
+    // boleto: papel com canto dobrado e código de barras
+    [-1, 1].forEach(l => { g.lineWidth = 10; g.strokeStyle = INK; g.beginPath(); g.moveTo(l * 92, 0); g.lineTo(l * 126, 30 + Math.sin(t * 5 + l) * 10); g.stroke(); circ(l * 130, 34 + Math.sin(t * 5 + l) * 10, 14, m.cor || "#e8a23a", 4); });
+    g.beginPath(); g.moveTo(-92, -124); g.lineTo(56, -124); g.lineTo(92, -88); g.lineTo(92, 124); g.lineTo(-92, 124); g.closePath(); forma("#fffdf5", 6);
+    g.beginPath(); g.moveTo(56, -124); g.lineTo(56, -88); g.lineTo(92, -88); g.closePath(); forma("#e6e0d0", 4);
+    caixa(-78, -112, 120, 30, 6, m.cor || "#e8a23a", 3); texto(m.rotulo || "BOLETO", -18, -96, 20, "#fff", { fam: "Fredoka", peso: 700 });
+    g.fillStyle = INK; for (let i = 0; i < 26; i++) { const w = [3, 6, 2, 4][(i * 7) % 4]; g.fillRect(-74 + i * 5.8, 78, w, 32); }
+    rostoMonstro(0, -18, 1.05, t, seed);
+    [-36, 36].forEach(dx => { g.lineWidth = 8; g.strokeStyle = INK; g.beginPath(); g.moveTo(dx, 124); g.lineTo(dx + Math.sin(t * 6 + dx) * 8, 158); g.stroke(); });
+  }
+  g.restore();
+}
+function estadoMonstro(m, t, pos) {
+  // nasce no evento "monstro", ataca no "ataque" (avança no alvo e volta), sai no "foge"
+  const nasc = evs("monstro").filter(e => e.quem === m.id && e.t <= t).pop(); if (!nasc) return null;
+  const foge = evs("foge").find(e => e.quem === m.id && e.t > nasc.t && e.t <= t), a = t - nasc.t;
+  const k = easeOut(a / 0.7), bob = Math.sin(t * 3 + m.x * 0.01) * 14;
+  let x = mix(m.x + (m.de === "esq" ? -700 : 700), m.x, k), y = mix(m.y - 500, m.y, k) + bob + Math.sin(clamp(a / 0.7) * Math.PI) * -60, tilt = 0, inch = 1;
+  evs("ataque").filter(e => e.quem === m.id && e.t <= t && t < e.t + 0.9).forEach(e => {
+    const b = clamp((t - e.t) / 0.7), f = Math.sin(b * Math.PI), al = pos[e.alvo] || { x: 540, topo: 1200 };
+    const bloq = e.bloqueado, ir = bloq ? 0.42 : 0.7; x = mix(x, al.x, ir * f); y = mix(y, al.topo + 120, ir * f); tilt = (al.x < m.x ? -0.35 : 0.35) * f;
+  });
+  const comeu = evs("ataque").filter(e => e.quem === m.id && e.t + 0.9 <= t && !e.bloqueado).length; inch = 1 + 0.08 * comeu + 0.05 * Math.sin(t * 4);
+  let vis = 1; if (foge) { const b = clamp((t - foge.t) / 0.7); x = mix(x, m.x + (m.x < 540 ? -800 : 800), easeOut(b)); y -= 600 * easeOut(b); vis = 1 - b; if (b >= 1) return null; }
+  return { ...m, _x: x, _y: y, _tilt: tilt, _inch: inch, vis };
+}
+function monstros(t, pos, parte) {
+  (L.cena.monstros || []).forEach(m => {
+    const st = estadoMonstro(m, t, pos); if (!st) return;
+    if (parte === "corpo") { g.save(); g.globalAlpha = st.vis; sombraChao(st._x, 1600, 90 * st.s, 12, 0.12); monstro(st, t, 1); g.restore(); }
+    else if (m.nome && rpgLigado(t)) { const nasc = evs("monstro").filter(e => e.quem === m.id && e.t <= t).pop(); placaRPG(st._x, st._y - (m.tipo === "cartao" ? 130 : 180) * m.s - 40, m.nome, m.classe || "MONSTRO", m.nivel, true, back((t - nasc.t - 0.5) / 0.4) * st.vis, null, false, m.placa || 0.85); }
+  });
+}
+function moedas(t, pos) {
+  evs("ataque").filter(e => !e.bloqueado).forEach(e => {
+    const m = (L.cena.monstros || []).find(q => q.id === e.quem); if (!m) return; const al = pos[e.alvo]; if (!al) return;
+    for (let i = 0; i < 9; i++) {
+      const b = (t - e.t - 0.25 - i * 0.05) / 0.7; if (b <= 0 || b >= 1) continue;
+      const x0 = al.x + Math.sin(i * 2.1) * 40, y0 = al.topo + 160, x1 = m.x, y1 = m.y, x = mix(x0, x1, b), y = mix(y0, y1, b) - Math.sin(b * Math.PI) * 220;
+      g.save(); g.translate(x, y); g.scale(Math.cos(t * 14 + i), 1); circ(0, 0, 20, grad(-20, 20, "#ffe066", "#e0a00c"), 4); texto("$", 0, 2, 22, "#a5730c"); g.restore();
+    }
+  });
+}
+function escudos(t, pos) {
+  evs("escudo").forEach(e => {
+    const a = t - e.t, d = e.dura || 4; if (a < 0 || a > d) return; const p = pos[e.quem]; if (!p) return;
+    const k = back(a / 0.4) * (a > d - 0.4 ? clamp((d - a) / 0.4) : 1), cx = p.x, cy = p.topo + 200, r = 230 * k;
+    const hit = evs("ataque").find(x => x.alvo === e.quem && x.bloqueado && t >= x.t + 0.3 && t < x.t + 0.8), fl = hit ? 1 - (t - hit.t - 0.3) / 0.5 : 0;
+    g.save(); const rg = g.createRadialGradient(cx, cy, r * 0.6, cx, cy, r); rg.addColorStop(0, `rgba(124,198,255,${0.05 + 0.2 * fl})`); rg.addColorStop(1, `rgba(124,198,255,${0.45 + 0.4 * fl})`); g.fillStyle = rg; g.beginPath(); g.ellipse(cx, cy, r * 0.8, r, 0, 0, 7); g.fill();
+    g.lineWidth = 6 + 6 * fl; g.strokeStyle = `rgba(200,235,255,${0.8})`; g.stroke();
+    g.save(); g.beginPath(); g.ellipse(cx, cy, r * 0.8, r, 0, 0, 7); g.clip(); g.strokeStyle = "rgba(255,255,255,.28)"; g.lineWidth = 3;
+    for (let yy = -r; yy < r; yy += 46) for (let xx = -r; xx < r; xx += 54) { const ox = (Math.round(yy / 46) % 2) * 27; g.beginPath(); for (let q = 0; q < 6; q++) { const an = q * Math.PI / 3 + Math.PI / 6; g.lineTo(cx + xx + ox + Math.cos(an) * 26, cy + yy + Math.sin(an) * 26); } g.closePath(); g.stroke(); }
+    g.restore();
+    brilhinhos(cx, cy, r * 0.7, r * 0.8, 6, t, "#e6f6ff");
+    g.restore();
+  });
+}
+
 // ---------- quadro ----------
 function iniciar(linha) { L = linha; }
 function quadro(t) {
@@ -805,12 +900,16 @@ function quadro(t) {
   });
   (({ rua: cenaRua, calcada: cenaCalcada, cozinha: cenaCozinha, feira: cenaFeira })[tipoAtual] || cenaLoja)(cc, t, () => desenha(true));
   desenha(false);
+  monstros(t, pos, "corpo");
   if (chuva) { g.strokeStyle = "rgba(200,222,255,.55)"; g.lineWidth = 4; g.lineCap = "round"; g.beginPath(); for (let i = 0; i < 90; i++) { const x = (i * 97 + t * 420) % (W + 200) - 100, y = ((i * 211) + t * 1500) % (H + 100) - 50; g.moveTo(x, y); g.lineTo(x - 22, y + 70); } g.stroke(); }
   g.restore();
   luz();
   chefaoFx(t);
   evs("levelup").forEach(e => levelUp(e, t, pos));
+  escudos(t, pos);
   placasRPG(t, vistos);
+  monstros(t, pos, "placa");
+  moedas(t, pos);
   const tr = trocas[trocas.length - 1]; if (tr && t - tr.t < 0.3) { g.fillStyle = `rgba(255,255,255,${0.9 * (1 - (t - tr.t) / 0.3)})`; g.fillRect(0, 0, W, H); }
   hud(t); meta(t);
   flutuantes(t, pos);

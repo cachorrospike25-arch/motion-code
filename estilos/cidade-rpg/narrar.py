@@ -149,7 +149,7 @@ def trilha(eventos, dur):
         t1 = telas[j + 1][0] if j + 1 < len(telas) else dur
         d = t1 - t0
         if d <= 0.05 or v == "levelup": continue
-        seg = tema_batalha(d) if v == "batalha" else tema_cidade(d, suave=v in ("escolha", "fim", "produto", "titulo"))
+        seg = tema_batalha(d) if v == "batalha" else tema_cidade(d, suave=v in ("escolha", "fim", "produto", "titulo", "mapa", "vota3"))
         g = 0.9 if v == "batalha" else 1.0
         x = np.arange(len(seg)) / SR
         seg = seg * np.clip(x / 0.12, 0, 1) * np.clip((d - x) / 0.2, 0, 1)
@@ -236,7 +236,7 @@ def mixar(voz, eventos, dur):
             elif v in ("fim", "produto"): poe(bus, jingle_chip(), t, 0.9)
             elif v == "titulo": poe(bus, arpejo([f("C", 5), f("G", 5), f("C", 6), f("E", 6), f("G", 6)], 0.07, 0.2), t + 0.1, 0.9)
             elif v == "escada": poe(bus, tambor(), t + 0.45, 1.2)
-            elif v == "escolha3": poe(bus, arpejo([f("D", 5), f("F", 5), f("A", 5), f("D", 6)], 0.06, 0.12), t, 0.8)
+            elif v in ("escolha3", "vota3"): poe(bus, arpejo([f("D", 5), f("F", 5), f("A", 5), f("D", 6)], 0.06, 0.12), t, 0.8)
             elif e.get("rebobina"): poe(bus, arpejo([f("C", 7), f("A", 6), f("F", 6), f("D", 6)] * 3, 0.05, 0.05), t, 0.4)
             elif e.get("gancho"): poe(bus, chiado(0.8, 4, 2), t, 0.25)
             else: poe(bus, whoosh(0.4), t - 0.25, 0.5)
@@ -293,6 +293,23 @@ def mixar(voz, eventos, dur):
             if e.get("secreta"): poe(bus, brilho_item(), t, 1.0); poe(bus, jingle_chip(), t + 0.1, 0.6)
             else: poe(bus, moedas(6), t, 0.7)
         elif k == "alma": poe(bus, sussurro(e.get("dura", 1.5)), t, 1.1)
+        # A Vila dos Seguidores (motor vila)
+        elif k == "luzes":
+            d = e.get("dura", 3.0); notas = [f(n_, o) for o in (5, 6) for n_ in ("C", "E", "G", "A")]
+            for j in range(14): poe(bus, marimba(notas[j % len(notas)] * (1 + (j // 8)), 0.35), t + d * (j / 14) ** 1.25, 0.55)
+        elif k == "pop":
+            d = e.get("dura", 0.5)
+            if d < 1: poe(bus, chip(1568, 0.07), t + d, 0.6); poe(bus, chip(2093, 0.12), t + d + 0.07, 0.6)
+        elif k == "zoom": poe(bus, whoosh(0.5), t, 0.7)
+        elif k == "lote": poe(bus, arpejo([f("G", 5), f("C", 6)], 0.08, 0.1), t, 0.7)
+        elif k == "camera":
+            if e.get("dura", 0) > 0.3: poe(bus, passos(e["dura"]), t, 0.35)
+        elif k == "chute": poe(bus, chiado(0.05, 80, int(t * 7)), t, 0.8); poe(bus, chip(220, 0.06), t, 0.6)
+        elif k == "terreno": poe(bus, chip(880 + 220 * e.get("i", 0), 0.07), t, 0.6); poe(bus, chiado(0.06, 60, 2), t, 0.4)
+        elif k == "constroi":
+            d = e.get("dura", 3.0); j = 0.0
+            while j < d * 0.8: poe(bus, clang() * 0.5, t + j, 0.6); poe(bus, chip(165, 0.05), t + j, 0.5); j += 0.32
+            poe(bus, jingle_chip(), t + d, 0.9); poe(bus, brilho_item(), t + d, 0.6)
     mus = trilha(eventos, n / SR + 0.01)[:n]
     mus = mus * (0.09 if any(e["tipo"] == "musica" for e in eventos) else 0.11) * np.clip((n / SR - np.arange(n) / SR) / 1.5, 0, 1)
     return voz + bus * 0.25 + mus

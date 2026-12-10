@@ -8,59 +8,452 @@
   "dia": 1,
   "populacao": 214,
   "meta": 250,
-  "hud": {"quem": "prefeito"},
+  "hud": {
+   "quem": "prefeito"
+  },
   "personagens": [
-   {"id": "prefeito", "nome": "SEU BENTO", "classe": "PREFEITO", "x": 40,
-    "ap": {"pele": "#e0ac80", "cabelo": "curto", "cabCor": "#e6e6ee", "roupa": "#3a4a8a", "roupa2": "#2a3468", "calca": "#2a2a3a", "oculos": true}},
-   {"id": "manu", "nome": "@manuzinha12114", "classe": "MORADORA", "x": 88,
-    "ap": {"pele": "#f1c49a", "cabelo": "trancas", "cabCor": "#4a2a1a", "roupa": "#ff7aa8", "roupa2": "#d14a7a", "calca": "#5a3a6a"}},
-   {"id": "kailz", "nome": "@kailz_w182", "classe": "MORADOR", "x": 131,
-    "ap": {"pele": "#c98a5a", "cabelo": "espetado", "cabCor": "#1d1d1d", "roupa": "#2fb8a8", "roupa2": "#1f8a7e", "calca": "#2c3e6b"}},
-   {"id": "maria", "nome": "@bydemaria_", "classe": "MORADORA", "x": 168,
-    "ap": {"pele": "#9a6038", "cabelo": "coque", "cabCor": "#1a120c", "roupa": "#ffd84a", "roupa2": "#e8a23a", "calca": "#3a2f5a"}},
-   {"id": "craque", "nome": "@011_mtfe01", "classe": "JOGADOR DE FUTEBOL", "x": 206,
-    "ap": {"pele": "#e7b48c", "cabelo": "curto", "cabCor": "#2a1a10", "roupa": "#3fbf5f", "roupa2": "#ffffff", "calca": "#ffffff", "sapato": "#1a1a1a"}},
-   {"id": "bravinha", "nome": "@bravinha_bloxx", "classe": "VOTOU 219 VEZES", "x": 246,
-    "ap": {"pele": "#f0c8a0", "cabelo": "bone", "bone": "#b46be0", "cabCor": "#8a4a1a", "roupa": "#e23b4a", "roupa2": "#a8202e", "calca": "#2c3e6b"}}
+   {
+    "id": "prefeito",
+    "nome": "SEU BENTO",
+    "classe": "PREFEITO",
+    "x": 40,
+    "ap": {
+     "pele": "#e0ac80",
+     "cabelo": "curto",
+     "cabCor": "#e6e6ee",
+     "roupa": "#3a4a8a",
+     "roupa2": "#2a3468",
+     "calca": "#2a2a3a",
+     "oculos": true
+    }
+   },
+   {
+    "id": "manu",
+    "nome": "@manuzinha12114",
+    "classe": "MORADORA",
+    "x": 88,
+    "ap": {
+     "pele": "#f1c49a",
+     "cabelo": "trancas",
+     "cabCor": "#4a2a1a",
+     "roupa": "#ff7aa8",
+     "roupa2": "#d14a7a",
+     "calca": "#5a3a6a"
+    }
+   },
+   {
+    "id": "kailz",
+    "nome": "@kailz_w182",
+    "classe": "MORADOR",
+    "x": 131,
+    "ap": {
+     "pele": "#c98a5a",
+     "cabelo": "espetado",
+     "cabCor": "#1d1d1d",
+     "roupa": "#2fb8a8",
+     "roupa2": "#1f8a7e",
+     "calca": "#2c3e6b"
+    }
+   },
+   {
+    "id": "maria",
+    "nome": "@bydemaria_",
+    "classe": "MORADORA",
+    "x": 168,
+    "ap": {
+     "pele": "#9a6038",
+     "cabelo": "coque",
+     "cabCor": "#1a120c",
+     "roupa": "#ffd84a",
+     "roupa2": "#e8a23a",
+     "calca": "#3a2f5a"
+    }
+   },
+   {
+    "id": "craque",
+    "nome": "@011_mtfe01",
+    "classe": "JOGADOR DE FUTEBOL",
+    "x": 206,
+    "ap": {
+     "pele": "#e7b48c",
+     "cabelo": "curto",
+     "cabCor": "#2a1a10",
+     "roupa": "#3fbf5f",
+     "roupa2": "#ffffff",
+     "calca": "#ffffff",
+     "sapato": "#1a1a1a"
+    }
+   },
+   {
+    "id": "bravinha",
+    "nome": "@bravinha_bloxx",
+    "classe": "VOTOU 219 VEZES",
+    "x": 246,
+    "ap": {
+     "pele": "#f0c8a0",
+     "cabelo": "bone",
+     "bone": "#b46be0",
+     "cabCor": "#8a4a1a",
+     "roupa": "#e23b4a",
+     "roupa2": "#a8202e",
+     "calca": "#2c3e6b"
+    }
+   }
   ],
   "monstros": []
  },
  "falas": [
-  {"texto": "Cada luzinha dessa vila é uma pessoa que segue esse perfil.", "destaque": ["luzinha", "segue"], "pausa": 0.3,
-   "eventos": [{"em": 0.0, "tipo": "tela", "valor": "mapa"}, {"em": 0.15, "tipo": "luzes", "dura": 3.0}, {"em": 0.15, "tipo": "pop", "valor": 214, "dura": 3.0}]},
-  {"texto": "Hoje são 214 casas. E tem um lote vazio, esperando você.", "voz": "Hoje são duzentas e catorze casas. E tem um lote vazio, esperando você.",
-   "destaque": ["214", "você."], "pausa": 0.35,
-   "eventos": [{"em": 1.3, "tipo": "zoom", "dura": 1.4}, {"em": 2.0, "tipo": "lote"}]},
-  {"quem": "prefeito", "locutor": "pm_alex", "texto": "Bem-vindo à Vila dos Seguidores! Aqui, quem segue ganha casa.", "destaque": ["Vila", "Seguidores!", "casa."], "pausa": 0.25,
-   "eventos": [{"em": 0.0, "tipo": "tela", "valor": "rua"}, {"em": 0.0, "tipo": "camera", "x": 52}, {"em": 0.3, "tipo": "emote", "quem": "prefeito", "emote": "!", "dura": 1.0}]},
-  {"quem": "prefeito", "locutor": "pm_alex", "texto": "E quem comenta ganha o nome na porta.", "destaque": ["comenta", "nome"], "pausa": 0.25,
-   "eventos": [{"em": 0.2, "tipo": "camera", "x": 92, "dura": 1.3}]},
-  {"texto": "A Manu comentou: coloca eu, por favor. Pronto: agora ela mora aqui.", "destaque": ["Manu", "mora"], "pausa": 0.25,
-   "eventos": [{"em": 0.4, "tipo": "comentario", "quem": "manu", "texto": "Coloca eu pfvr", "dura": 3.4}, {"em": -1.6, "tipo": "pula", "quem": "manu", "dura": 1.2}, {"em": -1.5, "tipo": "emote", "quem": "manu", "emote": "nota", "dura": 1.4}]},
-  {"texto": "O Kailz e a Maria comentaram a mesma coisa. Viraram vizinhos.", "destaque": ["Kailz", "Maria", "vizinhos."], "pausa": 0.25,
-   "eventos": [{"em": 0.0, "tipo": "camera", "x": 150, "dura": 1.1}, {"em": 0.4, "tipo": "comentario", "quem": "kailz", "texto": "Coloca euuuuu", "dura": 1.7}, {"em": 2.15, "tipo": "comentario", "quem": "maria", "texto": "Coloca eu aíiii", "dura": 1.9}, {"em": -1.0, "tipo": "emote", "quem": "kailz", "emote": "!", "dura": 1.0}, {"em": -0.8, "tipo": "emote", "quem": "maria", "emote": "nota", "dura": 1.0}]},
-  {"texto": "O 011 comentou: bota eu de jogador de futebol. Virou o craque da vila.", "voz": "O zero onze comentou: bota eu de jogador de futebol. Virou o craque da vila.",
-   "destaque": ["jogador", "futebol.", "craque"], "pausa": 0.25,
-   "eventos": [{"em": 0.0, "tipo": "camera", "x": 206, "dura": 1.0}, {"em": 0.5, "tipo": "comentario", "quem": "craque", "texto": "Bota eu de jogador de futebol", "dura": 3.0}, {"em": -1.8, "tipo": "chute", "quem": "craque"}, {"em": -0.8, "tipo": "chute", "quem": "craque"}]},
-  {"texto": "E a Bravinha votou 219 vezes no mesmo episódio.", "voz": "E a Bravinha votou duzentas e dezenove vezes no mesmo episódio.", "destaque": ["Bravinha", "219"], "pausa": 0.3,
-   "eventos": [{"em": 0.0, "tipo": "camera", "x": 246, "dura": 0.9}, {"em": 0.8, "tipo": "comentario", "quem": "bravinha", "texto": "Ficar sozinha", "vezes": 219, "dura": 2.8}, {"em": 1.0, "tipo": "pula", "quem": "bravinha", "dura": 2.4}]},
-  {"texto": "Mas a vila ainda não tem padaria, nem campo, nem biblioteca.", "destaque": ["padaria,", "campo,", "biblioteca."], "pausa": 0.25,
-   "eventos": [{"em": 0.0, "tipo": "camera", "x": 314, "dura": 1.1}, {"em": 1.55, "tipo": "terreno", "i": 0}, {"em": 2.25, "tipo": "terreno", "i": 1}, {"em": 2.9, "tipo": "terreno", "i": 2}]},
-  {"quem": "prefeito", "locutor": "pm_alex", "texto": "Quem decide o que a gente constrói é você.", "destaque": ["você."], "pausa": 0.3,
-   "eventos": [{"em": 0.0, "tipo": "anda", "quem": "prefeito", "x": 300, "dura": 0.01}, {"em": 0.6, "tipo": "pula", "quem": "prefeito", "dura": 0.9}]},
-  {"texto": "Comenta 1, 2 ou 3. O mais votado começa a ser construído amanhã.", "voz": "Comenta um, dois ou três. O mais votado começa a ser construído amanhã.",
-   "destaque": ["1,", "2", "3.", "amanhã."], "pausa": 0.35,
-   "eventos": [{"em": 0.0, "tipo": "tela", "valor": "vota3", "titulo": "O QUE A VILA CONSTRÓI?",
-     "opcoes": [{"texto": "PADARIA", "sub": "pão quentinho toda manhã", "icone": "pao", "cor": "#e8962a"},
-                {"texto": "CAMPO DE FUTEBOL", "sub": "o craque precisa de um time", "icone": "bola", "cor": "#3fbf5f"},
-                {"texto": "BIBLIOTECA", "sub": "a vila que lê cresce", "icone": "livro", "cor": "#2f7de0"}]}]},
-  {"texto": "E segue o perfil e comenta seu nome e profissão: a casa 215 pode ser sua.", "voz": "E segue o perfil e comenta seu nome e profissão: a casa duzentos e quinze pode ser sua.",
-   "destaque": ["segue", "nome", "profissão:", "sua."], "pausa": 0.5,
-   "eventos": [{"em": 0.0, "tipo": "tela", "valor": "rua"}, {"em": 0.0, "tipo": "camera", "x": 372}, {"em": 0.3, "tipo": "constroi", "x": 376, "dura": 3.0}, {"em": 3.3, "tipo": "pop", "valor": 215, "dura": 0.5}]},
-  {"texto": "Na vila, quem planeja constrói. E você? O curso Não Perca Mais Tempo (investimentos + mentoria) abre neste sábado, e quem está na lista de espera entra primeiro. Link na bio.",
+  {
+   "texto": "Essa vila tem 214 casas. Cada uma é uma pessoa que segue esse perfil.",
+   "voz": "Essa vila tem duzentas e catorze casas. Cada uma é uma pessoa que segue esse perfil.",
+   "destaque": [
+    "214",
+    "segue"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "mapa"
+    },
+    {
+     "em": 0.0,
+     "tipo": "luzes",
+     "dura": 1.6
+    },
+    {
+     "em": 0.0,
+     "tipo": "pop",
+     "valor": 214,
+     "dura": 1.6
+    },
+    {
+     "em": 0.0,
+     "tipo": "manchete",
+     "linhas": [
+      "214 CASAS",
+      "1 PARA CADA SEGUIDOR"
+     ],
+     "dura": 2.8
+    }
+   ]
+  },
+  {
+   "texto": "E esse lote vazio, o 215, pode ser seu.",
+   "voz": "E esse lote vazio, o duzentos e quinze, pode ser seu.",
+   "destaque": [
+    "215,",
+    "seu."
+   ],
+   "pausa": 0.25,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "zoom",
+     "dura": 1.2
+    },
+    {
+     "em": 0.6,
+     "tipo": "lote"
+    }
+   ]
+  },
+  {
+   "quem": "prefeito",
+   "locutor": "pm_alex",
+   "texto": "Aqui, quem comenta ganha casa com o nome na porta.",
+   "destaque": [
+    "comenta",
+    "casa",
+    "nome"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "rua"
+    },
+    {
+     "em": 0.0,
+     "tipo": "camera",
+     "x": 52
+    },
+    {
+     "em": 0.2,
+     "tipo": "emote",
+     "quem": "prefeito",
+     "emote": "!",
+     "dura": 0.9
+    },
+    {
+     "em": 1.2,
+     "tipo": "camera",
+     "x": 92,
+     "dura": 1.2
+    }
+   ]
+  },
+  {
+   "texto": "A Manu, o Kailz e a Maria comentaram: coloca eu. E agora moram aqui.",
+   "destaque": [
+    "Manu,",
+    "Kailz",
+    "Maria",
+    "moram"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.1,
+     "tipo": "comentario",
+     "quem": "manu",
+     "texto": "Coloca eu pfvr",
+     "dura": 1.5
+    },
+    {
+     "em": 0.9,
+     "tipo": "camera",
+     "x": 150,
+     "dura": 1.0
+    },
+    {
+     "em": 1.6,
+     "tipo": "comentario",
+     "quem": "kailz",
+     "texto": "Coloca euuuuu",
+     "dura": 1.3
+    },
+    {
+     "em": 2.9,
+     "tipo": "comentario",
+     "quem": "maria",
+     "texto": "Coloca eu aíiii",
+     "dura": 1.6
+    },
+    {
+     "em": -0.9,
+     "tipo": "pula",
+     "quem": "maria",
+     "dura": 0.9
+    },
+    {
+     "em": -0.9,
+     "tipo": "emote",
+     "quem": "kailz",
+     "emote": "nota",
+     "dura": 0.9
+    }
+   ]
+  },
+  {
+   "texto": "O 011 pediu pra ser jogador de futebol. Virou o craque da vila.",
+   "voz": "O zero onze pediu pra ser jogador de futebol. Virou o craque da vila.",
+   "destaque": [
+    "jogador",
+    "futebol.",
+    "craque"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "camera",
+     "x": 206,
+     "dura": 0.8
+    },
+    {
+     "em": 0.4,
+     "tipo": "comentario",
+     "quem": "craque",
+     "texto": "Bota eu de jogador de futebol",
+     "dura": 2.6
+    },
+    {
+     "em": -1.6,
+     "tipo": "chute",
+     "quem": "craque"
+    },
+    {
+     "em": -0.7,
+     "tipo": "chute",
+     "quem": "craque"
+    }
+   ]
+  },
+  {
+   "texto": "E a Bravinha votou 219 vezes no mesmo episódio.",
+   "voz": "E a Bravinha votou duzentas e dezenove vezes no mesmo episódio.",
+   "destaque": [
+    "Bravinha",
+    "219"
+   ],
+   "pausa": 0.25,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "camera",
+     "x": 246,
+     "dura": 0.8
+    },
+    {
+     "em": 0.6,
+     "tipo": "comentario",
+     "quem": "bravinha",
+     "texto": "Ficar sozinha",
+     "vezes": 219,
+     "dura": 2.7
+    },
+    {
+     "em": 0.9,
+     "tipo": "pula",
+     "quem": "bravinha",
+     "dura": 2.2
+    }
+   ]
+  },
+  {
+   "texto": "Só que a vila não tem padaria, nem campo, nem biblioteca.",
+   "destaque": [
+    "padaria,",
+    "campo,",
+    "biblioteca."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "camera",
+     "x": 314,
+     "dura": 1.0
+    },
+    {
+     "em": 1.2,
+     "tipo": "terreno",
+     "i": 0
+    },
+    {
+     "em": 1.9,
+     "tipo": "terreno",
+     "i": 1
+    },
+    {
+     "em": 2.5,
+     "tipo": "terreno",
+     "i": 2
+    },
+    {
+     "em": 0.0,
+     "tipo": "anda",
+     "quem": "prefeito",
+     "x": 300,
+     "dura": 0.01
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1, 2 ou 3 com o seu nome. O mais votado vira obra amanhã, e você vira morador.",
+   "voz": "Comenta um, dois ou três com o seu nome. O mais votado vira obra amanhã, e você vira morador.",
+   "destaque": [
+    "1,",
+    "2",
+    "3",
+    "nome.",
+    "amanhã,",
+    "morador."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "vota3",
+     "titulo": "O QUE A VILA CONSTRÓI?",
+     "opcoes": [
+      {
+       "texto": "PADARIA",
+       "sub": "pão quentinho toda manhã",
+       "icone": "pao",
+       "cor": "#e8962a"
+      },
+      {
+       "texto": "CAMPO DE FUTEBOL",
+       "sub": "o craque precisa de um time",
+       "icone": "bola",
+       "cor": "#3fbf5f"
+      },
+      {
+       "texto": "BIBLIOTECA",
+       "sub": "a vila que lê cresce",
+       "icone": "livro",
+       "cor": "#2f7de0"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "texto": "E manda esse vídeo pra alguém que merece uma casa aqui.",
+   "destaque": [
+    "manda",
+    "casa"
+   ],
+   "pausa": 1.1,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "rua"
+    },
+    {
+     "em": 0.0,
+     "tipo": "camera",
+     "x": 372
+    },
+    {
+     "em": 0.0,
+     "tipo": "constroi",
+     "x": 376,
+     "dura": 1.8
+    },
+    {
+     "em": 1.9,
+     "tipo": "pop",
+     "valor": 215,
+     "dura": 0.5
+    }
+   ]
+  },
+  {
+   "texto": "Na vila, quem planeja constrói. E você? O curso Não Perca Mais Tempo (investimentos + mentoria) abre neste sábado, e quem está na lista de espera entra primeiro. Link na bio.",
    "voz": "Na vila, quem planeja constrói. E você? O curso Não Perca Mais Tempo, investimentos mais mentoria, abre neste sábado, e quem está na lista de espera entra primeiro. Link na bio.",
-   "destaque": ["planeja", "constrói.", "lista", "espera"], "pausa": 0.6,
-   "eventos": [{"em": 0.0, "tipo": "tela", "valor": "produto", "titulo": "E O SEU PLANO?",
-     "itens": ["CURSO NÃO PERCA MAIS TEMPO", "INVESTIMENTOS + MENTORIA", "LISTA DE ESPERA ENTRA 1º"], "linha": "LINK NA BIO"}]}
+   "destaque": [
+    "planeja",
+    "constrói.",
+    "Não",
+    "Perca",
+    "Mais",
+    "Tempo",
+    "lista",
+    "espera",
+    "bio."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.0,
+     "tipo": "tela",
+     "valor": "produto",
+     "titulo": "E O SEU PLANO?",
+     "itens": [
+      "CURSO NÃO PERCA MAIS TEMPO",
+      "INVESTIMENTOS + MENTORIA",
+      "LISTA DE ESPERA ENTRA 1º"
+     ],
+     "linha": "LINK NA BIO"
+    }
+   ]
+  }
  ]
 }

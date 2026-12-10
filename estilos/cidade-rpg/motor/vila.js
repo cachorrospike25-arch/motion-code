@@ -14,7 +14,8 @@ Object.assign(ICONES, {
 // ---------- estado no tempo ----------
 function vTela(t) { return ult("tela", t) || EV.find(e => e.tipo === "tela"); }
 function vPop(t) {
-  let v = 0, ant = 0;
+  // a primeira contagem parte de 30% (as luzes já começam com 30% acesas: o primeiro quadro não mostra uma vila vazia)
+  const p0 = EV.find(e => e.tipo === "pop"); let v = p0 ? Math.round(p0.valor * 0.3) : 0, ant = v;
   for (const e of EV) {
     if (e.t > t) break; if (e.tipo !== "pop") continue;
     ant = v; v = e.valor; const d = e.dura || 0.5;
@@ -113,7 +114,7 @@ function desenhaMapaV() {
 // ---------- telas ----------
 function vMapa(t, te) {
   g.drawImage(VMAPA.fundo, 0, 0);
-  const lz = ult("luzes", t), k = lz ? clamp((t - lz.t) / (lz.dura || 3)) : 0, acesas = Math.round(Math.pow(k, 0.8) * C.populacao);
+  const lz = ult("luzes", t), k = lz ? clamp((t - lz.t) / (lz.dura || 3)) : 0, acesas = Math.round((0.3 + 0.7 * Math.pow(k, 0.8)) * C.populacao);
   for (const h of VMAPA.casas) {
     if (h.n >= C.populacao) continue;
     if (h.n < acesas) { R("#ffd84a", h.x + 1, h.y + 3, 1, 1); R("#ffe7a0", h.x + 3, h.y + 3, 1, 1); }
@@ -142,7 +143,16 @@ function vMapa(t, te) {
     txt("LOTE " + (C.populacao + 1), JX, Y - 236 + b, { f: "P2", tam: 34, al: "center", cor: AMARELO, sd: 3 });
     txt("VAZIO: PODE SER SEU", JX, Y - 186 + b, { f: "P2", tam: 22, al: "center", sd: 2 });
   }
-  if (!zm || t < zm.t) {
+  // manchete de abertura: o primeiro quadro já diz o que é (quem vê de fora decide em 1 a 2 s)
+  const mc = ult("manchete", t) || (t < 1 && EV.find(e => e.tipo === "manchete")), k0 = mc ? Math.max(0, t - mc.t) : 0;
+  if (mc && t < mc.t + (mc.dura || 2.5)) {
+    const k = k0, a = clamp(((mc.dura || 2.5) - k) / 0.3), s = 1;
+    cx.globalAlpha = a; cx.fillStyle = "rgba(6,8,20,.72)"; cx.fillRect(0, 560, W, 340);
+    cx.save(); cx.translate(W / 2, 730); cx.scale(s, s);
+    txt(mc.linhas[0], 0, -10, { f: "P2", tam: 92, al: "center", cor: AMARELO, contorno: OL, sd: 8 });
+    if (mc.linhas[1]) txt(mc.linhas[1], 0, 90, { f: "P2", tam: 38, al: "center", cor: "#ffffff", contorno: OL, sd: 4 });
+    cx.restore(); cx.globalAlpha = 1;
+  } else if (!zm || t < zm.t) {
     const a = clamp((t - (lz ? lz.t : 0)) / 0.4);
     cx.globalAlpha = a; txt("CADA LUZ = 1 SEGUIDOR", W / 2, 1196, { f: "P2", tam: 34, al: "center", cor: "#ffe7a0", contorno: OL, sd: 4 }); cx.globalAlpha = 1;
   }
@@ -210,7 +220,7 @@ function vRua(t, te) {
       if (kk > 0.4) {
         const pis = Math.floor(t * 2.5) % 2 === 0;
         janela(100, 360, 880, 140, { borda: pis ? "#ffffff" : AMARELO, fundo: "#e8962a", fundo2: "#b85a10" });
-        txt("SEGUIU = GANHOU CASA", W / 2, 446, { f: "P2", tam: 34, al: "center", cor: "#ffffff", sd: 4 });
+        txt("COMENTOU = GANHOU CASA", W / 2, 446, { f: "P2", tam: 32, al: "center", cor: "#ffffff", sd: 4 });
       }
     }
   }

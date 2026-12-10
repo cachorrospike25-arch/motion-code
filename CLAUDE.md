@@ -30,6 +30,30 @@ Este arquivo só cuida do estúdio: o que é comum e como tudo se organiza. Cada
 - **Promessa feita no vídeo é cumprida.** "O mais votado é construído amanhã", "a casa 215 pode ser sua": se o vídeo promete, o próximo episódio entrega (com o voto real e quem comentou de verdade).
 - **Antes de postar**, conferir de novo os números do roteiro com os dados do dia (o número de seguidores muda).
 
+## Como escrever roteiro de reels (o que os nossos números mostraram)
+
+Pedido do Macks (10/12/2026): "melhore nossos roteiros e as suas ideias, pode pesquisar". Base: as métricas dos 30 reels do @fora_do_roteiroai (Windsor, 10/12/2026) e o que o Instagram diz que pesa (Adam Mosseri, jan/2025: tempo assistido, curtidas por alcance e **envios por alcance**). Antes de escrever um roteiro novo, passar por esta lista.
+
+| O que vimos | Número |
+|---|---|
+| Melhores: Contador (o número de seguidores na cabeça) | Tito 2.306 views, 28% pulam nos 3 s, 21,5 s assistidos; Beto 1.795 (26%); Ônibus 1.749 (35%) |
+| Lojinha com dilema concreto | Seu Zé 1.634 (37%); Influenciadora 1.577 (38%); Chaveiros ep. 1 1.564 (30%, 25,7 s) |
+| Comentário que muda algo (Rita: cada comentário = R$ 5) | 226 e 112 comentários; voto simples: 0 a 21 |
+| Abertura abstrata ou fora do tema | "De um terreno vazio a um império" 53% pulam; Sem Classe (fantasia) 49% e 62 views |
+| Propaganda pura | 55% a 98% pulam, 60 a 200 views |
+| Envios (o sinal que leva a quem não segue) | quase zero em todos (máx. 6) |
+
+1. **Primeiro quadro e primeira frase: número concreto + o que está em jogo**, escrito na tela desde o quadro 0 ("O Tito tinha zero", "214 casas, 1 para cada seguidor"). Nada de céu, logo ou tela vazia no começo.
+2. **Ficar perto do que trouxe o público:** seguidores e dinheiro pequeno do dia a dia. Série nova a um passo disso (a Vila é o Contador com casas); tema distante (fantasia medieval) precisa de outro gancho ou fica de lado.
+3. **O comentário tem de mudar alguma coisa de verdade** (vira dinheiro no caixa, tijolo na obra, casa com o nome). Voto sozinho rende pouco.
+4. **Um pedido só, que faz tudo:** "comenta 1, 2 ou 3 com o seu nome" vale voto e casa. Não empilhar vota + segue + comenta + marca.
+5. **30 a 45 s.** O público assiste 10 a 16 s em média: cada fala tem de andar a história; o que é só explicação sai.
+6. **Um motivo para mandar a alguém** ("manda pra quem merece uma casa aqui"), ligado ao episódio, sem forçar.
+7. **Continuação funciona sozinha:** quem chega agora entende em uma frase; nada de "como vimos no episódio 3".
+8. **Produto só no fim, como saída da história** (regra de ouro); reel que é só anúncio não passa dos 3 s.
+9. **Tudo autêntico** (regra acima): número, @ e comentário conferidos no dia.
+10. **Testar a abertura**: quando o Instagram oferecer, os "reels de teste" (trial reels) mostram o vídeo primeiro só para quem não segue; duas aberturas, fica a que segura mais.
+
 ## Começo de cada sessão
 
 Antes de tudo (menos no estilo **Studio**, que não usa voz nem chave), conferir se o `.env` da raiz tem `FISH_API_KEY=` ou `OPENROUTER_API_KEY=` preenchida (sem imprimir o valor: `grep -q '^\(FISH\|OPENROUTER\)_API_KEY=.' .env`). Se não tiver, parar e pedir para a pessoa rodar `./configurar.sh` no terminal (cola a chave, Enter; gerar em https://fish.audio/app/developers ou https://openrouter.ai/keys). Nunca pedir a chave no chat.
@@ -69,7 +93,7 @@ Se o Macks não disser no pedido, perguntar com **AskUserQuestion** (uma chamada
 | **Ficha Técnica** | produto no centro de um simulador: painéis creme/grafite, um acento laranja, modos de operação, vista explodida; produto da Higgsfield ou em código | 16:9 | `estilos/ficha-tecnica/` | amostra 000 renderizada (05/11/2026), aguardando aprovação |
 | **Lojinha** | reels de dilema de negócio: loja em cartum 2D, HUD de jogo, legenda palavra a palavra com destaque amarelo, painel de enquete e cartão "segue o perfil" (visual do perfil @fora_do_roteiroai); narração Kokoro local do tts-video-pipeline; render e narração comuns em `nucleo/reels/` | só 9:16 | `estilos/lojinha/` | 005 a 014 postados (03/12 a 05/12/2026); 015 (A influenciadora) postado; 019 (Panetones entregues) postado (06/12/2026); 020 (A Rita sozinha) postado (07/12/2026); 021 (Meta batida, 63 s, primeiro com o final do curso) postado (09/12/2026); o 022 (Nível 1) foi refeito como o estilo Cidade RPG |
 | **Contador** | fábula de reels: cidade onde todo mundo tem o número de seguidores na cabeça, quem tem 0 é cinza e o caminhão do Apagador passa no fim do dia; o número sobe para 1 (alguém seguiu), a cor volta e vem o apelo; cartum 2D, Kokoro local | só 9:16 | `estilos/contador/` | 001 (O zero, 47 s) postado (05/12/2026); 002 (O Beto volta, 44,5 s, com cartão final do produto) postado (05/12/2026); 003 (Os catorze) postado; 004 (Cento e noventa, 44,3 s) postado (06/12/2026); 005 (O ônibus, 46,5 s) postado (07/12/2026) |
-| **Cidade RPG** | reels com cara de jogo de RPG em pixel art 16 bits (original): cidade onde todo mundo tem nível e classe, contas viram monstros numa batalha por turnos, reserva de emergência é escudo; HUD, caixa de diálogo letra a letra, level up e voto como menu; chiptune em código; Kokoro local | só 9:16 | `estilos/cidade-rpg/` | 001 (Nível 1, 70,5 s) renderizado (09/12/2026), aguardando ver; série Sem Classe (fantasia medieval, motor `masmorra`): 002 (ep. 1, Força 3, Sorte 1, 55 s) postado (09/12/2026); série A Vila dos Seguidores (interativa, motor `vila`: população = seguidores reais, comentaristas viram moradores, voto decide a construção): 003 (dia 1, 60 s, comentários reais na tela) renderizado (10/12/2026), aguardando ver |
+| **Cidade RPG** | reels com cara de jogo de RPG em pixel art 16 bits (original): cidade onde todo mundo tem nível e classe, contas viram monstros numa batalha por turnos, reserva de emergência é escudo; HUD, caixa de diálogo letra a letra, level up e voto como menu; chiptune em código; Kokoro local | só 9:16 | `estilos/cidade-rpg/` | 001 (Nível 1, 70,5 s) renderizado (09/12/2026), aguardando ver; série Sem Classe (fantasia medieval, motor `masmorra`): 002 (ep. 1, Força 3, Sorte 1, 55 s) postado (09/12/2026); série A Vila dos Seguidores (interativa, motor `vila`: população = seguidores reais, comentaristas viram moradores, voto decide a construção): 003 (dia 1, 49 s, comentários reais na tela, roteiro refeito pelo manual de reels) renderizado (10/12/2026), aguardando ver |
 
 O estado detalhado de cada episódio fica na tabela do `CLAUDE.md` do estilo. Ao mudar um episódio de etapa, atualizar lá e, se mudar o resumo, a coluna "Estado" acima.
 

@@ -6,7 +6,7 @@
  "cena": {
   "serie": "A VILA DOS SEGUIDORES",
   "dia": 1,
-  "populacao": 214,
+  "populacao": 213,
   "meta": 250,
   "hud": {
    "quem": "prefeito"
@@ -104,10 +104,10 @@
  },
  "falas": [
   {
-   "texto": "Essa vila tem 214 casas. Cada uma é uma pessoa que segue esse perfil.",
-   "voz": "Essa vila tem duzentas e catorze casas. Cada uma é uma pessoa que segue esse perfil.",
+   "texto": "Essa vila tem 213 casas. Cada uma é uma pessoa que segue esse perfil.",
+   "voz": "Essa vila tem duzentas e treze casas. Cada uma é uma pessoa que segue esse perfil.",
    "destaque": [
-    "214",
+    "213",
     "segue"
    ],
    "pausa": 0.2,
@@ -125,14 +125,14 @@
     {
      "em": 0.0,
      "tipo": "pop",
-     "valor": 214,
+     "valor": 213,
      "dura": 1.6
     },
     {
      "em": 0.0,
      "tipo": "manchete",
      "linhas": [
-      "214 CASAS",
+      "213 CASAS",
       "1 PARA CADA SEGUIDOR"
      ],
      "dura": 2.8
@@ -140,10 +140,10 @@
    ]
   },
   {
-   "texto": "E esse lote vazio, o 215, pode ser seu.",
-   "voz": "E esse lote vazio, o duzentos e quinze, pode ser seu.",
+   "texto": "E esse lote vazio, o 214, pode ser seu.",
+   "voz": "E esse lote vazio, o duzentos e catorze, pode ser seu.",
    "destaque": [
-    "215,",
+    "214,",
     "seu."
    ],
    "pausa": 0.25,
@@ -420,7 +420,7 @@
     {
      "em": 1.9,
      "tipo": "pop",
-     "valor": 215,
+     "valor": 214,
      "dura": 0.5
     }
    ]

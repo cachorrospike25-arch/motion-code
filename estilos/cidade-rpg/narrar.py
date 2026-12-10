@@ -300,6 +300,10 @@ def mixar(voz, eventos, dur):
         elif k == "pop":
             d = e.get("dura", 0.5)
             if d < 1: poe(bus, chip(1568, 0.07), t + d, 0.6); poe(bus, chip(2093, 0.12), t + d + 0.07, 0.6)
+        elif k == "comentario":
+            poe(bus, chip(1318.5, 0.07), t, 0.6); poe(bus, chip(1760, 0.1), t + 0.08, 0.6)
+            if e.get("vezes"):
+                for j in range(12): poe(bus, chip(1200 + 60 * j, 0.03), t + 0.3 + j * 0.115, 0.35)
         elif k == "zoom": poe(bus, whoosh(0.5), t, 0.7)
         elif k == "lote": poe(bus, arpejo([f("G", 5), f("C", 6)], 0.08, 0.1), t, 0.7)
         elif k == "camera":

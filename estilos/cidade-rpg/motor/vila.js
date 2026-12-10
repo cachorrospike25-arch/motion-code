@@ -195,6 +195,10 @@ function vRua(t, te) {
     placaPorta(X, 610, p.nome, p.classe, t);
   }
   placaPorta((33 - left) * P, 604, "PREFEITURA", null, t, true);
+  // comentários reais, com as palavras exatas de quem comentou (o vídeo só mostra o que a pessoa escreveu)
+  for (const e of evs("comentario", e => t >= e.t && t < e.t + (e.dura || 3))) {
+    const p = PERS[e.quem]; balaoComentario((p.x + 5 - left) * P, e, t - e.t);
+  }
   const nomes = ["PADARIA?", "CAMPO?", "BIBLIOTECA?"];
   for (const e of ter) { const X = (VLOTES[e.i] - left) * P, k = clamp((t - e.t) / 0.25); if (k > 0.6) txt(nomes[e.i], X + 8, 866, { f: "P2", tam: 16, al: "center", cor: OL, sombra: false }); }
   if (co) {
@@ -210,6 +214,28 @@ function vRua(t, te) {
       }
     }
   }
+}
+function balaoComentario(X, e, k) {
+  // balão de comentário: o @ e o texto entre aspas, exatamente como a pessoa escreveu; `vezes` conta quantas vezes
+  const d = e.dura || 3, s = back(clamp(k / 0.25)), a = clamp((d - k) / 0.25), nome = PERS[e.quem].nome;
+  const fala = "“" + e.texto + "”", tf = e.texto.length > 22 ? 36 : 42;
+  const w = Math.max(larg(fala, { tam: tf, peso: 700 }), larg(nome + " comentou", { f: "P2", tam: 18 })) + 64 + (e.vezes ? 150 : 0), h = 128;
+  const cxk = clamp(X, w / 2 + 24, W - w / 2 - 24), y0 = 338;
+  cx.save(); cx.globalAlpha = a; cx.translate(cxk, y0 + h); cx.scale(s, s); cx.translate(-cxk, -(y0 + h));
+  cx.fillStyle = "rgba(0,0,0,.35)"; chanfro(cxk - w / 2 + 8, y0 + 10, w, h, 10);
+  cx.fillStyle = OL; chanfro(cxk - w / 2, y0, w, h, 10);
+  cx.fillStyle = "#ffffff"; chanfro(cxk - w / 2 + 6, y0 + 6, w - 12, h - 12, 8);
+  const tx = clamp(X, cxk - w / 2 + 40, cxk + w / 2 - 40);
+  for (let i = 0; i < 5; i++) { cx.fillStyle = OL; cx.fillRect(tx - 24 + i * 6, y0 + h - 2 + i * 6, 48 - i * 12, 8); cx.fillStyle = "#ffffff"; if (i < 4) cx.fillRect(tx - 18 + i * 6, y0 + h - 8 + i * 6, 36 - i * 12, 8); }
+  const x0 = cxk - w / 2 + 32;
+  txt(nome + " comentou", x0, y0 + 44, { f: "P2", tam: 18, cor: "#5a6aa8", sombra: false });
+  txt(fala, x0, y0 + 100, { tam: tf, peso: 700, cor: OL, sombra: false });
+  if (e.vezes) {
+    const n = Math.round(e.vezes * clamp((k - 0.3) / 1.4)), bx = cxk + w / 2 - 92, pis = n === e.vezes && Math.floor(k * 6) % 2 === 0;
+    cx.fillStyle = pis ? AMARELO : "#e23b4a"; chanfro(bx - 66, y0 + 30, 132, 70, 6);
+    txt("x" + n, bx, y0 + 80, { f: "P2", tam: 30, al: "center", cor: pis ? OL : "#ffffff", sombra: false });
+  }
+  cx.restore();
 }
 function placaPorta(X, Y, nome, sub, t, prefeitura = false, nova = false) {
   // tabuleta de madeira pendurada, com o @ da pessoa (Pixelify) e a profissão

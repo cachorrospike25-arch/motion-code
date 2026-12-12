@@ -1,0 +1,249 @@
+{
+ "titulo": "Duzentos e catorze",
+ "cena": {
+  "beto": {
+   "x": 300,
+   "cor": true,
+   "num": "1",
+   "v": {
+    "pele": "#c98a5e",
+    "cor": "#4fb6e8",
+    "calca": "#2f3550",
+    "cabelo": "careca"
+   }
+  },
+  "lia": {
+   "x": 520,
+   "fixo": true,
+   "num": "1,2K",
+   "v": {
+    "pele": "#f2c29b",
+    "cor": "#ff6fae",
+    "calca": "#2f3a6b",
+    "cabelo": "longo",
+    "cabCor": "#7a3b1e"
+   }
+  },
+  "tito": {
+   "x": 800,
+   "cor": true,
+   "fixo": true,
+   "num": "192",
+   "v": {
+    "pele": "#e9b48c",
+    "cor": "#ff7a3d",
+    "calca": "#3b4a8f",
+    "cabelo": "topete",
+    "cabCor": "#4a2c1a"
+   }
+  },
+  "multidao": {
+   "n": 14
+  },
+  "passantes": []
+ },
+ "falas": [
+  {
+   "texto": "O Tito precisava de 8 seguidores pra chegar em 200.",
+   "destaque": [
+    "8",
+    "200."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "tipo": "numeros",
+     "em": 0
+    },
+    {
+     "tipo": "camera",
+     "x": 700,
+     "y": 1180,
+     "z": 1.25,
+     "em": 0,
+     "dura": 0.01
+    },
+    {
+     "tipo": "multidao",
+     "em": 0.4
+    }
+   ],
+   "voz": "O Tito precisava de oito seguidores pra chegar em duzentos."
+  },
+  {
+   "texto": "E acordou com 214!",
+   "destaque": [
+    "214!"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "tipo": "tito_num",
+     "de": "192",
+     "para": "214",
+     "em": 0.5
+    },
+    {
+     "tipo": "notifica",
+     "nome": "214 seguidores",
+     "texto": "eram 192",
+     "mais": "+22",
+     "em": 0.5,
+     "dura": 2.6
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "feliz",
+     "em": 0.8
+    }
+   ],
+   "voz": "E acordou com duzentos e catorze!"
+  },
+  {
+   "texto": "Passou dos 200. Cada número desse é gente de verdade que seguiu o perfil.",
+   "destaque": [
+    "200.",
+    "verdade"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "camera",
+     "x": 540,
+     "y": 1090,
+     "z": 1.0,
+     "em": 0.1,
+     "dura": 1.2
+    },
+    {
+     "tipo": "acena",
+     "quem": "beto",
+     "em": 0.6,
+     "dura": 1.6
+    },
+    {
+     "tipo": "acena",
+     "quem": "lia",
+     "em": 0.8,
+     "dura": 1.6
+    }
+   ],
+   "voz": "Passou dos duzentos. Cada número desse é gente de verdade que seguiu o perfil."
+  },
+  {
+   "texto": "Aí ele olhou pro Café VIP.",
+   "destaque": [
+    "Café",
+    "VIP."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "tipo": "camera",
+     "x": 330,
+     "y": 1000,
+     "z": 1.25,
+     "em": 0.1,
+     "dura": 1.2
+    }
+   ],
+   "voz": "Aí ele olhou pro Café Vip."
+  },
+  {
+   "texto": "Aquele que só deixa entrar quem tem mais de mil.",
+   "destaque": [
+    "só",
+    "mil."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "placa",
+     "alvo": "cafe",
+     "em": 0.3
+    }
+   ]
+  },
+  {
+   "texto": "Falta muito? Falta. Mas o Tito já foi cinza, com zero.",
+   "destaque": [
+    "muito?",
+    "cinza,",
+    "zero."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "camera",
+     "x": 700,
+     "y": 1180,
+     "z": 1.2,
+     "em": 0.2,
+     "dura": 1.2
+    }
+   ]
+  },
+  {
+   "texto": "Número pequeno, cuidado todo dia, cresce.",
+   "destaque": [
+    "pequeno,",
+    "cresce."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "meta",
+     "rotulo": "PRO CAFÉ VIP",
+     "atual": 214,
+     "total": 1000,
+     "marca": "1K",
+     "em": 0.2
+    }
+   ]
+  },
+  {
+   "texto": "Comenta SUBIU e manda pra alguém que tá começando do zero.",
+   "destaque": [
+    "SUBIU",
+    "manda",
+    "zero."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "fim",
+     "titulo": "RUMO AO CAFÉ VIP!",
+     "linha": "COMENTA SUBIU",
+     "em": 0.2
+    }
+   ]
+  },
+  {
+   "texto": "Com dinheiro é igual: pouco, bem decidido, cresce. O curso Não Perca Mais Tempo, de investimentos e mentoria, abre hoje. Link na bio.",
+   "destaque": [
+    "dinheiro",
+    "cresce.",
+    "Não",
+    "Perca",
+    "Mais",
+    "Tempo,",
+    "hoje."
+   ],
+   "pausa": 0.6,
+   "eventos": [
+    {
+     "tipo": "produto",
+     "titulo": "E O SEU DINHEIRO?",
+     "itens": [
+      "CURSO NÃO PERCA MAIS TEMPO",
+      "INVESTIMENTOS + MENTORIA",
+      "ABRE HOJE"
+     ],
+     "linha": "LINK NA BIO",
+     "em": 0.2
+    }
+   ]
+  }
+ ]
+}

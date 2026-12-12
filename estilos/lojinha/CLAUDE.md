@@ -29,7 +29,7 @@ Narração: **Kokoro local do repositório `tts-video-pipeline`** (sem chave; vo
 
 ## Curso de negócios (pré-lançamento, 06/12/2026)
 
-O Macks vai vender um **curso de negócios / empreender**, no tom dos dilemas da Lojinha. Ainda sem nome, preço nem link: por enquanto só marketing de pré-lançamento (lista de espera pelos comentários "CURSO"). Desde 09/12/2026 os finais dos vídeos falam do curso **Não Perca Mais Tempo** (investimentos + mentoria, lançamento sábado 12/12, lista de espera); ver a regra de ouro no `CLAUDE.md` da raiz. As respostas aos comentários ainda falam do serviço de vídeos até o Macks mudar.
+O Macks vai vender um **curso de negócios / empreender**, no tom dos dilemas da Lojinha. Ainda sem nome, preço nem link: por enquanto só marketing de pré-lançamento (lista de espera pelos comentários "CURSO"). Desde 09/12/2026 os finais dos vídeos falam do curso **Não Perca Mais Tempo** (investimentos + mentoria, lançamento sábado 12/12, lista de espera); ver a regra de ouro no `CLAUDE.md` da raiz. Desde 12/12/2026 (dia do lançamento) as respostas aos comentários da rotina de hora em hora também terminam com o curso ("já abriu, link na bio"), sem preço nem promessa de resultado.
 - Peça 1: post de foto "VEM AÍ: CURSO" (`anuncios/curso.html` -> `node anuncios/gerar-curso.mjs` -> `prontos/anuncios/curso-vem-ai.jpg`), aguardando aprovação.
 
 ## Como roda (de dentro desta pasta)

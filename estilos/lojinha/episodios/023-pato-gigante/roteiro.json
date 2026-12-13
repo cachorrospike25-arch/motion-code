@@ -1,0 +1,298 @@
+{
+ "titulo": "Pato ou pão",
+ "cena": {
+  "tipo": "loja",
+  "placa": "MINHA LOJINHA",
+  "selo": "VOCÊ DECIDE",
+  "hud": [
+   {
+    "icone": "nota",
+    "rotulo": "CAIXA",
+    "valor": "R$ 100"
+   },
+   {
+    "icone": "caixa",
+    "rotulo": "NO ESTOQUE",
+    "valor": "0"
+   },
+   {
+    "icone": "etiqueta",
+    "rotulo": "PÃES",
+    "valor": "0"
+   },
+   {
+    "icone": "estrela",
+    "rotulo": "SORTE",
+    "valor": "?"
+   }
+  ],
+  "personagens": [
+   {
+    "id": "dono",
+    "x": 945,
+    "v": {},
+    "s": 1.25
+   },
+   {
+    "id": "c1",
+    "x": 420,
+    "v": {
+     "cor": "#2f9e5b",
+     "cabelo": "espetado",
+     "pele": "#f1c49a"
+    },
+    "de": "esq"
+   }
+  ]
+ },
+ "falas": [
+  {
+   "texto": "O Seu Zé tem R$ 100 no caixa e nenhuma ideia.",
+   "voz": "O Seu Zé tem cem reais no caixa e nenhuma ideia.",
+   "destaque": [
+    "R$",
+    "100",
+    "nenhuma",
+    "ideia."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "banner",
+     "texto": "R$ 100 NO CAIXA",
+     "dura": 2.4,
+     "y": 700,
+     "cor": "#2fae5c"
+    },
+    {
+     "em": 1.8,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "cansado"
+    }
+   ]
+  },
+  {
+   "texto": "Aí entra um vendedor suspeito, de chapéu verde.",
+   "destaque": [
+    "vendedor",
+    "suspeito,",
+    "verde."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "entra",
+     "quem": "c1"
+    },
+    {
+     "em": 1.6,
+     "tipo": "balao",
+     "quem": "c1",
+     "texto": "Psiu... quer um negócio?",
+     "dura": 2.0
+    },
+    {
+     "em": 1.8,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "choque"
+    }
+   ]
+  },
+  {
+   "texto": "Ele vende um pato de borracha gigante por R$ 100.",
+   "voz": "Ele vende um pato de borracha gigante por cem reais.",
+   "destaque": [
+    "pato",
+    "gigante",
+    "R$",
+    "100."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "hud",
+     "i": 1,
+     "valor": "1 PATO"
+    },
+    {
+     "em": 0.4,
+     "tipo": "item",
+     "nome": "PATO GIGANTE",
+     "raridade": "ITEM LENDÁRIO",
+     "icone": "pato",
+     "cor": "#e0a21b",
+     "stats": [
+      "+999 CARISMA",
+      "+0 PÃES",
+      "- R$ 100"
+     ],
+     "dura": 3.6
+    },
+    {
+     "em": 2.2,
+     "tipo": "balao",
+     "quem": "c1",
+     "texto": "Ele grasna sozinho!",
+     "dura": 1.8
+    }
+   ]
+  },
+  {
+   "texto": "Garante que dá sorte. Ele nunca explicou pra quê.",
+   "voz": "Garante que dá sorte. Ele nunca explicou pra quê.",
+   "destaque": [
+    "sorte.",
+    "nunca",
+    "explicou"
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.4,
+     "tipo": "hud",
+     "i": 3,
+     "valor": "SORTE???"
+    },
+    {
+     "em": 1.4,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "neutro"
+    },
+    {
+     "em": 2.0,
+     "tipo": "balao",
+     "quem": "dono",
+     "texto": "Pra quê, hein?",
+     "dura": 1.8
+    }
+   ]
+  },
+  {
+   "texto": "Ou o Seu Zé compra farinha e faz 100 pães.",
+   "voz": "Ou o Seu Zé compra farinha e faz cem pães.",
+   "destaque": [
+    "farinha",
+    "100",
+    "pães."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "hud",
+     "i": 2,
+     "valor": "100 PÃES"
+    },
+    {
+     "em": 0.4,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "feliz"
+    }
+   ]
+  },
+  {
+   "texto": "Pão sustenta a loja. Pato sustenta o ego.",
+   "destaque": [
+    "Pão",
+    "Pato",
+    "ego."
+   ],
+   "pausa": 0.2,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "bravo"
+    },
+    {
+     "em": 1.4,
+     "tipo": "expr",
+     "quem": "dono",
+     "expr": "choque"
+    },
+    {
+     "em": 1.5,
+     "tipo": "balao",
+     "quem": "c1",
+     "texto": "Quá!",
+     "dura": 1.5
+    }
+   ]
+  },
+  {
+   "texto": "Pato gigante, ou 100 pães?",
+   "voz": "Pato gigante, ou cem pães?",
+   "destaque": [
+    "Pato",
+    "gigante,",
+    "100",
+    "pães?"
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "painel",
+     "titulo": "O QUE O SEU ZÉ COMPRA?",
+     "opcoes": [
+      "PATO GIGANTE",
+      "100 PÃES"
+     ],
+     "rodape": "COMENTA O NÚMERO"
+    }
+   ]
+  },
+  {
+   "texto": "Comenta 1 ou 2, e segue o perfil pra ver o que o Zé fez!",
+   "voz": "Comenta um ou dois, e segue o perfil pra ver o que o Zé fez!",
+   "destaque": [
+    "1",
+    "2,",
+    "perfil",
+    "Zé"
+   ],
+   "pausa": 0.4,
+   "eventos": [
+    {
+     "em": 0.3,
+     "tipo": "fim",
+     "titulo": "PATO OU PÃO?",
+     "linha": "COMENTA: 1 OU 2"
+    }
+   ]
+  },
+  {
+   "texto": "Dinheiro pequeno, bem decidido, vira loja. Mal decidido, vira pato. O curso Não Perca Mais Tempo, de investimentos e mentoria, já abriu. Link na bio.",
+   "voz": "Dinheiro pequeno, bem decidido, vira loja. Mal decidido, vira pato. O curso Não Perca Mais Tempo, de investimentos e mentoria, já abriu. Link na bio.",
+   "destaque": [
+    "pequeno,",
+    "pato.",
+    "Perca",
+    "Tempo",
+    "abriu."
+   ],
+   "pausa": 0.5,
+   "eventos": [
+    {
+     "em": 0.2,
+     "tipo": "produto",
+     "titulo": "E O SEU DINHEIRO?",
+     "itens": [
+      "CURSO NÃO PERCA MAIS TEMPO",
+      "INVESTIMENTOS + MENTORIA",
+      "JÁ ABRIU"
+     ],
+     "linha": "LINK NA BIO"
+    }
+   ]
+  }
+ ]
+}

@@ -749,6 +749,18 @@ function ficha(e, t) {
   }
   g.restore();
 }
+// pato de borracha gigante (item besteirol): corpo, cabeça, bico, asa e olho; balança com o tempo
+function pato(x, y, s, t) {
+  g.save(); g.translate(x, y); g.rotate(Math.sin(t * 3) * 0.06); g.scale(s, s);
+  elip(0, 40, 150, 105, "#ffd43b", 6);
+  elip(-20, 55, 70, 42, "#ffbf1f", 5);
+  g.beginPath(); g.moveTo(-142, 0); g.quadraticCurveTo(-190, -50, -165, -75); g.quadraticCurveTo(-135, -40, -105, -30); g.closePath(); forma("#ffd43b", 5);
+  circ(75, -75, 72, "#ffd43b", 6);
+  g.beginPath(); g.moveTo(130, -78); g.quadraticCurveTo(200, -95, 205, -62); g.quadraticCurveTo(185, -40, 128, -50); g.closePath(); forma("#ff8a1f", 5);
+  elip(88, -102, 15, 19, "#fff", 4); circ(94, -100, 8, INK, 0); circ(97, -104, 3, "#fff", 0);
+  g.lineWidth = 5; g.strokeStyle = INK; g.lineCap = "round"; g.beginPath(); g.moveTo(66, -130); g.lineTo(104, -122); g.stroke();
+  g.restore();
+}
 function item(e, t) {
   const a = t - e.t, d = e.dura || 4.2; if (a < 0 || a > d) return;
   const fora = a > d - 0.35 ? clamp((d - a) / 0.35) : 1, cor = e.cor || "#9b4dff", cy = 940;
@@ -764,7 +776,7 @@ function item(e, t) {
   // ícone do item num halo
   const hy = -ch / 2 + 280; const hg = g.createRadialGradient(0, hy, 10, 0, hy, 230); hg.addColorStop(0, "rgba(255,240,200,.9)"); hg.addColorStop(1, "rgba(255,240,200,0)"); g.fillStyle = hg; g.beginPath(); g.arc(0, hy, 230, 0, 7); g.fill();
   const bob = Math.sin(t * 3) * 10;
-  if (e.icone === "barraca") barraquinha(0, hy + 170 + bob, 0.95); else carrinho(0, hy + 230 + bob, 0.85, false, t);
+  if (e.icone === "pato") pato(0, hy + 90 + bob, 0.95, t); else if (e.icone === "barraca") barraquinha(0, hy + 170 + bob, 0.95); else carrinho(0, hy + 230 + bob, 0.85, false, t);
   brilhinhos(0, hy, 260, 200, 10, t);
   const nf = Math.min(1, (cw - 80) / largura(e.nome, 70)); g.save(); g.translate(0, ch / 2 - 300); g.scale(nf, nf); texto(e.nome, 0, 0, 70, "#ffe066", { stroke: "#140a30", lw: 12, sombra: 6 }); g.restore();
   (e.stats || []).forEach((s, i) => {

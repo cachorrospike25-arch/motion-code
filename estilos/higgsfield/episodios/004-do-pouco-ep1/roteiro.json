@@ -26,7 +26,13 @@
   "curtir": "ele continua na CLT do jeito que tá",
   "meta": 10,
   "regra": "antes de postar, ler followers_count no Windsor; 24 h depois, ler de novo. Subiu 10 ou mais: ep. 2 = o Davi começa a aprender com o Rafa. Senão: o Davi continua só na CLT.",
-  "leituras": []
+  "leituras": [
+   {
+    "data": "2026-12-13",
+    "followers_count": 212,
+    "nota": "lida no Windsor ao pedir o post (cópia em cache do dia); o post não saiu porque a hospedagem do vídeo falhou: reler na hora em que o Reels for ao ar"
+   }
+  ]
  },
  "estilo_prompt": "Cinematic film still from a Brazilian drama film, photorealistic, shot on 35mm film, anamorphic lens, natural skin texture with pores, realistic faces and hands, subtle film grain, motivated practical light, cold teal and neutral white tones, no orange cast, shallow depth of field, low-income neighborhood on the outskirts of a Brazilian city. No text, no letters, no logos, no brand names, no watermark.",
  "ativos": {

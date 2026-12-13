@@ -1,0 +1,1193 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "saldo",
+   "t0": 0.0,
+   "t1": 3.023,
+   "fala": {
+    "t0": 0.15,
+    "t1": 2.673,
+    "texto": "O Davi tinha quarenta e sete reais na conta.",
+    "voz": "narrador-noite"
+   },
+   "palavras": [
+    {
+     "w": "O",
+     "t0": 0.15,
+     "t1": 0.297
+    },
+    {
+     "w": "Davi",
+     "t0": 0.31,
+     "t1": 0.604
+    },
+    {
+     "w": "tinha",
+     "t0": 0.629,
+     "t1": 0.923
+    },
+    {
+     "w": "quarenta",
+     "t0": 0.948,
+     "t1": 1.389
+    },
+    {
+     "w": "e",
+     "t0": 1.427,
+     "t1": 1.574
+    },
+    {
+     "w": "sete",
+     "t0": 1.587,
+     "t1": 1.881
+    },
+    {
+     "w": "reais",
+     "t0": 1.907,
+     "t1": 2.053
+    },
+    {
+     "w": "na",
+     "t0": 2.066,
+     "t1": 2.213
+    },
+    {
+     "w": "conta.",
+     "t0": 2.226,
+     "t1": 2.637
+    }
+   ]
+  },
+  {
+   "cena": "pix",
+   "t0": 3.023,
+   "t1": 6.023,
+   "fala": {
+    "t0": 3.373,
+    "t1": 5.593,
+    "texto": "Às três e sete da manhã, caíram oito mil.",
+    "voz": "narrador-noite"
+   },
+   "palavras": [
+    {
+     "w": "Às",
+     "t0": 3.373,
+     "t1": 3.513
+    },
+    {
+     "w": "três",
+     "t0": 3.525,
+     "t1": 3.665
+    },
+    {
+     "w": "e",
+     "t0": 3.677,
+     "t1": 3.817
+    },
+    {
+     "w": "sete",
+     "t0": 3.829,
+     "t1": 4.109
+    },
+    {
+     "w": "da",
+     "t0": 4.133,
+     "t1": 4.273
+    },
+    {
+     "w": "manhã,",
+     "t0": 4.285,
+     "t1": 4.677
+    },
+    {
+     "w": "caíram",
+     "t0": 4.711,
+     "t1": 4.991
+    },
+    {
+     "w": "oito",
+     "t0": 5.015,
+     "t1": 5.295
+    },
+    {
+     "w": "mil.",
+     "t0": 5.319,
+     "t1": 5.571
+    }
+   ]
+  },
+  {
+   "cena": "rosto",
+   "t0": 6.023,
+   "t1": 8.223,
+   "fala": {
+    "t0": 6.323,
+    "t1": 7.331,
+    "texto": "Não eram dele.",
+    "voz": "narrador-noite"
+   },
+   "palavras": [
+    {
+     "w": "Não",
+     "t0": 6.323,
+     "t1": 6.483
+    },
+    {
+     "w": "eram",
+     "t0": 6.497,
+     "t1": 6.817
+    },
+    {
+     "w": "dele.",
+     "t0": 6.844,
+     "t1": 7.292
+    }
+   ]
+  },
+  {
+   "cena": "nando",
+   "t0": 8.223,
+   "t1": 13.223,
+   "fala": {
+    "t0": 8.723,
+    "t1": 12.708,
+    "texto": "Empresta tua conta. Cai um dinheiro, tu repassa e fica com dez por cento.",
+    "voz": "nando"
+   },
+   "palavras": [
+    {
+     "w": "Empresta",
+     "t0": 8.723,
+     "t1": 9.156
+    },
+    {
+     "w": "tua",
+     "t0": 9.194,
+     "t1": 9.338
+    },
+    {
+     "w": "conta.",
+     "t0": 9.351,
+     "t1": 9.755
+    },
+    {
+     "w": "Cai",
+     "t0": 9.79,
+     "t1": 9.934
+    },
+    {
+     "w": "um",
+     "t0": 9.947,
+     "t1": 10.091
+    },
+    {
+     "w": "dinheiro,",
+     "t0": 10.104,
+     "t1": 10.652
+    },
+    {
+     "w": "tu",
+     "t0": 10.7,
+     "t1": 10.844
+    },
+    {
+     "w": "repassa",
+     "t0": 10.857,
+     "t1": 11.29
+    },
+    {
+     "w": "e",
+     "t0": 11.327,
+     "t1": 11.472
+    },
+    {
+     "w": "fica",
+     "t0": 11.484,
+     "t1": 11.773
+    },
+    {
+     "w": "com",
+     "t0": 11.798,
+     "t1": 11.942
+    },
+    {
+     "w": "dez",
+     "t0": 11.955,
+     "t1": 12.099
+    },
+    {
+     "w": "por",
+     "t0": 12.112,
+     "t1": 12.256
+    },
+    {
+     "w": "cento.",
+     "t0": 12.269,
+     "t1": 12.673
+    }
+   ]
+  },
+  {
+   "cena": "bike",
+   "t0": 13.223,
+   "t1": 18.262,
+   "fala": {
+    "t0": 13.473,
+    "t1": 17.912,
+    "texto": "O Davi entrega comida de bicicleta. Oitocentos reais é o aluguel do mês.",
+    "voz": "narrador-noite"
+   },
+   "palavras": [
+    {
+     "w": "O",
+     "t0": 13.473,
+     "t1": 13.621
+    },
+    {
+     "w": "Davi",
+     "t0": 13.634,
+     "t1": 13.93
+    },
+    {
+     "w": "entrega",
+     "t0": 13.956,
+     "t1": 14.399
+    },
+    {
+     "w": "comida",
+     "t0": 14.438,
+     "t1": 14.882
+    },
+    {
+     "w": "de",
+     "t0": 14.921,
+     "t1": 15.068
+    },
+    {
+     "w": "bicicleta.",
+     "t0": 15.081,
+     "t1": 15.792
+    },
+    {
+     "w": "Oitocentos",
+     "t0": 15.853,
+     "t1": 16.445
+    },
+    {
+     "w": "reais",
+     "t0": 16.497,
+     "t1": 16.645
+    },
+    {
+     "w": "é",
+     "t0": 16.657,
+     "t1": 16.805
+    },
+    {
+     "w": "o",
+     "t0": 16.818,
+     "t1": 16.966
+    },
+    {
+     "w": "aluguel",
+     "t0": 16.979,
+     "t1": 17.423
+    },
+    {
+     "w": "do",
+     "t0": 17.462,
+     "t1": 17.61
+    },
+    {
+     "w": "mês.",
+     "t0": 17.622,
+     "t1": 17.889
+    }
+   ]
+  },
+  {
+   "cena": "mensagem",
+   "t0": 18.262,
+   "t1": 21.262,
+   "fala": {
+    "t0": 18.862,
+    "t1": 20.324,
+    "texto": "E a mensagem já chegou.",
+    "voz": "narrador-noite"
+   },
+   "palavras": [
+    {
+     "w": "E",
+     "t0": 18.862,
+     "t1": 19.015
+    },
+    {
+     "w": "a",
+     "t0": 19.028,
+     "t1": 19.181
+    },
+    {
+     "w": "mensagem",
+     "t0": 19.194,
+     "t1": 19.653
+    },
+    {
+     "w": "já",
+     "t0": 19.693,
+     "t1": 19.846
+    },
+    {
+     "w": "chegou.",
+     "t0": 19.859,
+     "t1": 20.287
+    }
+   ]
+  },
+  {
+   "cena": "mae",
+   "t0": 21.262,
+   "t1": 25.392,
+   "fala": {
+    "t0": 21.512,
+    "t1": 25.042,
+    "texto": "No quarto do lado, a mãe dele dorme. Ela não sabe de nada.",
+    "voz": "narrador-noite"
+   },
+   "palavras": [
+    {
+     "w": "No",
+     "t0": 21.512,
+     "t1": 21.657
+    },
+    {
+     "w": "quarto",
+     "t0": 21.67,
+     "t1": 21.96
+    },
+    {
+     "w": "do",
+     "t0": 21.985,
+     "t1": 22.13
+    },
+    {
+     "w": "lado,",
+     "t0": 22.142,
+     "t1": 22.548
+    },
+    {
+     "w": "a",
+     "t0": 22.584,
+     "t1": 22.729
+    },
+    {
+     "w": "mãe",
+     "t0": 22.741,
+     "t1": 22.886
+    },
+    {
+     "w": "dele",
+     "t0": 22.899,
+     "t1": 23.189
+    },
+    {
+     "w": "dorme.",
+     "t0": 23.214,
+     "t1": 23.62
+    },
+    {
+     "w": "Ela",
+     "t0": 23.655,
+     "t1": 23.945
+    },
+    {
+     "w": "não",
+     "t0": 23.97,
+     "t1": 24.115
+    },
+    {
+     "w": "sabe",
+     "t0": 24.128,
+     "t1": 24.418
+    },
+    {
+     "w": "de",
+     "t0": 24.443,
+     "t1": 24.588
+    },
+    {
+     "w": "nada.",
+     "t0": 24.601,
+     "t1": 25.007
+    }
+   ]
+  },
+  {
+   "cena": "comprovante",
+   "t0": 25.392,
+   "t1": 31.792,
+   "fala": {
+    "t0": 25.692,
+    "t1": 31.442,
+    "texto": "Aí ele vê o nome de quem mandou. Esse dinheiro era de alguém. E esse alguém, agora, tá sem nada.",
+    "voz": "narrador-noite"
+   },
+   "palavras": [
+    {
+     "w": "Aí",
+     "t0": 25.692,
+     "t1": 25.835
+    },
+    {
+     "w": "ele",
+     "t0": 25.847,
+     "t1": 26.133
+    },
+    {
+     "w": "vê",
+     "t0": 26.158,
+     "t1": 26.301
+    },
+    {
+     "w": "o",
+     "t0": 26.314,
+     "t1": 26.457
+    },
+    {
+     "w": "nome",
+     "t0": 26.469,
+     "t1": 26.755
+    },
+    {
+     "w": "de",
+     "t0": 26.78,
+     "t1": 26.923
+    },
+    {
+     "w": "quem",
+     "t0": 26.935,
+     "t1": 27.078
+    },
+    {
+     "w": "mandou.",
+     "t0": 27.091,
+     "t1": 27.491
+    },
+    {
+     "w": "Esse",
+     "t0": 27.526,
+     "t1": 27.812
+    },
+    {
+     "w": "dinheiro",
+     "t0": 27.837,
+     "t1": 28.266
+    },
+    {
+     "w": "era",
+     "t0": 28.303,
+     "t1": 28.589
+    },
+    {
+     "w": "de",
+     "t0": 28.614,
+     "t1": 28.757
+    },
+    {
+     "w": "alguém.",
+     "t0": 28.769,
+     "t1": 29.169
+    },
+    {
+     "w": "E",
+     "t0": 29.204,
+     "t1": 29.347
+    },
+    {
+     "w": "esse",
+     "t0": 29.36,
+     "t1": 29.646
+    },
+    {
+     "w": "alguém,",
+     "t0": 29.67,
+     "t1": 30.071
+    },
+    {
+     "w": "agora,",
+     "t0": 30.106,
+     "t1": 30.649
+    },
+    {
+     "w": "tá",
+     "t0": 30.696,
+     "t1": 30.839
+    },
+    {
+     "w": "sem",
+     "t0": 30.851,
+     "t1": 30.994
+    },
+    {
+     "w": "nada.",
+     "t0": 31.007,
+     "t1": 31.407
+    }
+   ]
+  },
+  {
+   "cena": "relogio",
+   "t0": 31.792,
+   "t1": 34.053,
+   "fala": {
+    "t0": 32.392,
+    "t1": 33.703,
+    "texto": "Ele tem até as seis.",
+    "voz": "narrador-noite"
+   },
+   "palavras": [
+    {
+     "w": "Ele",
+     "t0": 32.392,
+     "t1": 32.701
+    },
+    {
+     "w": "tem",
+     "t0": 32.728,
+     "t1": 32.883
+    },
+    {
+     "w": "até",
+     "t0": 32.896,
+     "t1": 33.205
+    },
+    {
+     "w": "as",
+     "t0": 33.232,
+     "t1": 33.387
+    },
+    {
+     "w": "seis.",
+     "t0": 33.4,
+     "t1": 33.679
+    }
+   ]
+  },
+  {
+   "cena": "escolha",
+   "t0": 34.053,
+   "t1": 44.895,
+   "fala": {
+    "t0": 34.553,
+    "t1": 44.545,
+    "texto": "Segue o perfil se o Davi deve ir atrás da dona do dinheiro. Curte se ele faz o Pix e fica com os oitocentos. Se a gente ganhar dez seguidores até amanhã, ele vai atrás dela.",
+    "voz": "narrador-noite"
+   },
+   "palavras": [
+    {
+     "w": "Segue",
+     "t0": 34.553,
+     "t1": 34.839
+    },
+    {
+     "w": "o",
+     "t0": 34.864,
+     "t1": 35.007
+    },
+    {
+     "w": "perfil",
+     "t0": 35.02,
+     "t1": 35.306
+    },
+    {
+     "w": "se",
+     "t0": 35.331,
+     "t1": 35.474
+    },
+    {
+     "w": "o",
+     "t0": 35.487,
+     "t1": 35.63
+    },
+    {
+     "w": "Davi",
+     "t0": 35.642,
+     "t1": 35.929
+    },
+    {
+     "w": "deve",
+     "t0": 35.954,
+     "t1": 36.24
+    },
+    {
+     "w": "ir",
+     "t0": 36.265,
+     "t1": 36.408
+    },
+    {
+     "w": "atrás",
+     "t0": 36.421,
+     "t1": 36.707
+    },
+    {
+     "w": "da",
+     "t0": 36.732,
+     "t1": 36.875
+    },
+    {
+     "w": "dona",
+     "t0": 36.888,
+     "t1": 37.174
+    },
+    {
+     "w": "do",
+     "t0": 37.199,
+     "t1": 37.342
+    },
+    {
+     "w": "dinheiro.",
+     "t0": 37.354,
+     "t1": 37.899
+    },
+    {
+     "w": "Curte",
+     "t0": 37.946,
+     "t1": 38.232
+    },
+    {
+     "w": "se",
+     "t0": 38.257,
+     "t1": 38.4
+    },
+    {
+     "w": "ele",
+     "t0": 38.413,
+     "t1": 38.699
+    },
+    {
+     "w": "faz",
+     "t0": 38.724,
+     "t1": 38.867
+    },
+    {
+     "w": "o",
+     "t0": 38.88,
+     "t1": 39.023
+    },
+    {
+     "w": "Pix",
+     "t0": 39.035,
+     "t1": 39.179
+    },
+    {
+     "w": "e",
+     "t0": 39.191,
+     "t1": 39.334
+    },
+    {
+     "w": "fica",
+     "t0": 39.347,
+     "t1": 39.633
+    },
+    {
+     "w": "com",
+     "t0": 39.658,
+     "t1": 39.801
+    },
+    {
+     "w": "os",
+     "t0": 39.814,
+     "t1": 39.957
+    },
+    {
+     "w": "oitocentos.",
+     "t0": 39.969,
+     "t1": 40.657
+    },
+    {
+     "w": "Se",
+     "t0": 40.716,
+     "t1": 40.859
+    },
+    {
+     "w": "a",
+     "t0": 40.872,
+     "t1": 41.015
+    },
+    {
+     "w": "gente",
+     "t0": 41.028,
+     "t1": 41.314
+    },
+    {
+     "w": "ganhar",
+     "t0": 41.339,
+     "t1": 41.625
+    },
+    {
+     "w": "dez",
+     "t0": 41.65,
+     "t1": 41.793
+    },
+    {
+     "w": "seguidores",
+     "t0": 41.806,
+     "t1": 42.379
+    },
+    {
+     "w": "até",
+     "t0": 42.428,
+     "t1": 42.715
+    },
+    {
+     "w": "amanhã,",
+     "t0": 42.74,
+     "t1": 43.284
+    },
+    {
+     "w": "ele",
+     "t0": 43.331,
+     "t1": 43.617
+    },
+    {
+     "w": "vai",
+     "t0": 43.642,
+     "t1": 43.785
+    },
+    {
+     "w": "atrás",
+     "t0": 43.798,
+     "t1": 44.084
+    },
+    {
+     "w": "dela.",
+     "t0": 44.109,
+     "t1": 44.51
+    }
+   ]
+  },
+  {
+   "cena": "final",
+   "t0": 44.895,
+   "t1": 53.818,
+   "fala": {
+    "t0": 45.195,
+    "t1": 53.468,
+    "texto": "Dinheiro fácil sempre cobra de alguém. Dinheiro de verdade se constrói. O curso Não Perca Mais Tempo, de investimentos e mentoria, tá aberto. Link na bio.",
+    "voz": "narrador-noite"
+   },
+   "palavras": [
+    {
+     "w": "Dinheiro",
+     "t0": 45.195,
+     "t1": 45.627
+    },
+    {
+     "w": "fácil",
+     "t0": 45.665,
+     "t1": 45.953
+    },
+    {
+     "w": "sempre",
+     "t0": 45.978,
+     "t1": 46.267
+    },
+    {
+     "w": "cobra",
+     "t0": 46.292,
+     "t1": 46.58
+    },
+    {
+     "w": "de",
+     "t0": 46.605,
+     "t1": 46.749
+    },
+    {
+     "w": "alguém.",
+     "t0": 46.762,
+     "t1": 47.165
+    },
+    {
+     "w": "Dinheiro",
+     "t0": 47.201,
+     "t1": 47.633
+    },
+    {
+     "w": "de",
+     "t0": 47.671,
+     "t1": 47.815
+    },
+    {
+     "w": "verdade",
+     "t0": 47.827,
+     "t1": 48.26
+    },
+    {
+     "w": "se",
+     "t0": 48.297,
+     "t1": 48.442
+    },
+    {
+     "w": "constrói.",
+     "t0": 48.454,
+     "t1": 48.858
+    },
+    {
+     "w": "O",
+     "t0": 48.893,
+     "t1": 49.037
+    },
+    {
+     "w": "curso",
+     "t0": 49.049,
+     "t1": 49.338
+    },
+    {
+     "w": "Não",
+     "t0": 49.363,
+     "t1": 49.507
+    },
+    {
+     "w": "Perca",
+     "t0": 49.52,
+     "t1": 49.808
+    },
+    {
+     "w": "Mais",
+     "t0": 49.833,
+     "t1": 49.977
+    },
+    {
+     "w": "Tempo,",
+     "t0": 49.99,
+     "t1": 50.393
+    },
+    {
+     "w": "de",
+     "t0": 50.428,
+     "t1": 50.572
+    },
+    {
+     "w": "investimentos",
+     "t0": 50.585,
+     "t1": 51.306
+    },
+    {
+     "w": "e",
+     "t0": 51.368,
+     "t1": 51.513
+    },
+    {
+     "w": "mentoria,",
+     "t0": 51.525,
+     "t1": 52.073
+    },
+    {
+     "w": "tá",
+     "t0": 52.121,
+     "t1": 52.265
+    },
+    {
+     "w": "aberto.",
+     "t0": 52.277,
+     "t1": 52.825
+    },
+    {
+     "w": "Link",
+     "t0": 52.873,
+     "t1": 53.017
+    },
+    {
+     "w": "na",
+     "t0": 53.029,
+     "t1": 53.173
+    },
+    {
+     "w": "bio.",
+     "t0": 53.186,
+     "t1": 53.445
+    }
+   ]
+  }
+ ],
+ "total": 53.818,
+ "legenda": [
+  {
+   "t0": 0.15,
+   "texto": "O Davi tinha R$ 47",
+   "voz": "narrador-noite",
+   "t1": 2.066
+  },
+  {
+   "t0": 2.066,
+   "texto": "na conta",
+   "voz": "narrador-noite",
+   "t1": 3.023
+  },
+  {
+   "t0": 3.373,
+   "texto": "Às 3h07 da manhã",
+   "voz": "narrador-noite",
+   "t1": 4.711
+  },
+  {
+   "t0": 4.711,
+   "texto": "caíram R$ 8 mil",
+   "voz": "narrador-noite",
+   "t1": 6.021
+  },
+  {
+   "t0": 6.323,
+   "texto": "Não eram dele",
+   "voz": "narrador-noite",
+   "t1": 7.742
+  },
+  {
+   "t0": 8.723,
+   "texto": "Empresta tua conta",
+   "voz": "nando",
+   "t1": 9.79
+  },
+  {
+   "t0": 9.79,
+   "texto": "Cai um dinheiro",
+   "voz": "nando",
+   "t1": 10.7
+  },
+  {
+   "t0": 10.7,
+   "texto": "tu repassa e fica",
+   "voz": "nando",
+   "t1": 11.798
+  },
+  {
+   "t0": 11.798,
+   "texto": "com 10%",
+   "voz": "nando",
+   "t1": 13.123
+  },
+  {
+   "t0": 13.473,
+   "texto": "O Davi entrega comida",
+   "voz": "narrador-noite",
+   "t1": 14.921
+  },
+  {
+   "t0": 14.921,
+   "texto": "de bicicleta",
+   "voz": "narrador-noite",
+   "t1": 15.853
+  },
+  {
+   "t0": 15.853,
+   "texto": "R$ 800 é o aluguel",
+   "voz": "narrador-noite",
+   "t1": 17.462
+  },
+  {
+   "t0": 17.462,
+   "texto": "do mês",
+   "voz": "narrador-noite",
+   "t1": 18.262
+  },
+  {
+   "t0": 18.862,
+   "texto": "E a mensagem já chegou",
+   "voz": "narrador-noite",
+   "t1": 20.737
+  },
+  {
+   "t0": 21.512,
+   "texto": "No quarto do lado",
+   "voz": "narrador-noite",
+   "t1": 22.584
+  },
+  {
+   "t0": 22.584,
+   "texto": "a mãe dele dorme",
+   "voz": "narrador-noite",
+   "t1": 23.655
+  },
+  {
+   "t0": 23.655,
+   "texto": "Ela não sabe de nada",
+   "voz": "narrador-noite",
+   "t1": 25.392
+  },
+  {
+   "t0": 25.692,
+   "texto": "Aí ele vê o nome",
+   "voz": "narrador-noite",
+   "t1": 26.78
+  },
+  {
+   "t0": 26.78,
+   "texto": "de quem mandou",
+   "voz": "narrador-noite",
+   "t1": 27.526
+  },
+  {
+   "t0": 27.526,
+   "texto": "Esse dinheiro era",
+   "voz": "narrador-noite",
+   "t1": 28.614
+  },
+  {
+   "t0": 28.614,
+   "texto": "de alguém",
+   "voz": "narrador-noite",
+   "t1": 29.204
+  },
+  {
+   "t0": 29.204,
+   "texto": "E esse alguém",
+   "voz": "narrador-noite",
+   "t1": 30.106
+  },
+  {
+   "t0": 30.106,
+   "texto": "agora",
+   "voz": "narrador-noite",
+   "t1": 30.696
+  },
+  {
+   "t0": 30.696,
+   "texto": "tá sem nada",
+   "voz": "narrador-noite",
+   "t1": 31.792
+  },
+  {
+   "t0": 32.392,
+   "texto": "Ele tem até as 6h",
+   "voz": "narrador-noite",
+   "t1": 34.053
+  },
+  {
+   "t0": 34.553,
+   "texto": "Segue o perfil se o Davi",
+   "voz": "narrador-noite",
+   "t1": 35.954
+  },
+  {
+   "t0": 35.954,
+   "texto": "deve ir atrás da dona",
+   "voz": "narrador-noite",
+   "t1": 37.199
+  },
+  {
+   "t0": 37.199,
+   "texto": "do dinheiro",
+   "voz": "narrador-noite",
+   "t1": 37.946
+  },
+  {
+   "t0": 37.946,
+   "texto": "Curte se ele faz o Pix",
+   "voz": "narrador-noite",
+   "t1": 39.191
+  },
+  {
+   "t0": 39.191,
+   "texto": "e fica com os R$ 800",
+   "voz": "narrador-noite",
+   "t1": 40.716
+  },
+  {
+   "t0": 40.716,
+   "texto": "Se a gente ganhar",
+   "voz": "narrador-noite",
+   "t1": 41.65
+  },
+  {
+   "t0": 41.65,
+   "texto": "10 seguidores",
+   "voz": "narrador-noite",
+   "t1": 42.428
+  },
+  {
+   "t0": 42.428,
+   "texto": "até amanhã",
+   "voz": "narrador-noite",
+   "t1": 43.331
+  },
+  {
+   "t0": 43.331,
+   "texto": "ele vai atrás dela",
+   "voz": "narrador-noite",
+   "t1": 44.895
+  },
+  {
+   "t0": 45.195,
+   "texto": "Dinheiro fácil sempre",
+   "voz": "narrador-noite",
+   "t1": 46.292
+  },
+  {
+   "t0": 46.292,
+   "texto": "cobra de alguém",
+   "voz": "narrador-noite",
+   "t1": 47.201
+  },
+  {
+   "t0": 47.201,
+   "texto": "Dinheiro de verdade",
+   "voz": "narrador-noite",
+   "t1": 48.297
+  },
+  {
+   "t0": 48.297,
+   "texto": "se constrói",
+   "voz": "narrador-noite",
+   "t1": 48.893
+  },
+  {
+   "t0": 48.893,
+   "texto": "O curso",
+   "voz": "narrador-noite",
+   "t1": 49.363
+  },
+  {
+   "t0": 49.363,
+   "texto": "Não Perca Mais Tempo",
+   "voz": "narrador-noite",
+   "t1": 50.428
+  },
+  {
+   "t0": 50.428,
+   "texto": "de investimentos",
+   "voz": "narrador-noite",
+   "t1": 51.368
+  },
+  {
+   "t0": 51.368,
+   "texto": "e mentoria",
+   "voz": "narrador-noite",
+   "t1": 52.121
+  },
+  {
+   "t0": 52.121,
+   "texto": "tá aberto",
+   "voz": "narrador-noite",
+   "t1": 52.873
+  },
+  {
+   "t0": 52.873,
+   "texto": "Link na bio",
+   "voz": "narrador-noite",
+   "t1": 53.818
+  }
+ ],
+ "ativos": "/home/user/motion-code/estilos/higgsfield/episodios/003-pix-das-3-ep1/ativos",
+ "pecas": [
+  "davi-ref",
+  "quarto",
+  "davi-cama",
+  "davi-rosto",
+  "mao-celular",
+  "rua-noite",
+  "nando",
+  "bike",
+  "porta-mae"
+ ]
+}

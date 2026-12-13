@@ -1,0 +1,276 @@
+[
+ {
+  "t": 0,
+  "som": "ambiente",
+  "ambiente": "chuva",
+  "trilha": "toca",
+  "ato": 0,
+  "cena": "saldo"
+ },
+ {
+  "t": 0.05,
+  "som": "grave",
+  "ato": 0,
+  "cena": "saldo"
+ },
+ {
+  "t": 3.023,
+  "som": "ambiente",
+  "ambiente": "chuva",
+  "trilha": "toca",
+  "ato": 1,
+  "cena": "pix"
+ },
+ {
+  "t": 3.143,
+  "som": "vibra",
+  "ato": 1,
+  "cena": "pix"
+ },
+ {
+  "t": 3.303,
+  "som": "notifica",
+  "ato": 1,
+  "cena": "pix"
+ },
+ {
+  "t": 4.965,
+  "som": "soco",
+  "ato": 1,
+  "cena": "pix"
+ },
+ {
+  "t": 6.023,
+  "som": "coracao",
+  "ato": 2,
+  "cena": "rosto"
+ },
+ {
+  "t": 6.023,
+  "som": "ambiente",
+  "ambiente": "coracao",
+  "trilha": "corta",
+  "ato": 2,
+  "cena": "rosto"
+ },
+ {
+  "t": 6.823,
+  "som": "coracao",
+  "ato": 2,
+  "cena": "rosto"
+ },
+ {
+  "t": 7.473,
+  "som": "titulo",
+  "ato": 2,
+  "cena": "rosto"
+ },
+ {
+  "t": 8.223,
+  "som": "clarao",
+  "ato": 3,
+  "cena": "nando"
+ },
+ {
+  "t": 8.223,
+  "som": "ambiente",
+  "ambiente": "rua",
+  "trilha": "toca",
+  "ato": 3,
+  "cena": "nando"
+ },
+ {
+  "t": 11.955,
+  "som": "brilho",
+  "ato": 3,
+  "cena": "nando"
+ },
+ {
+  "t": 13.223,
+  "som": "clarao",
+  "ato": 4,
+  "cena": "bike"
+ },
+ {
+  "t": 13.223,
+  "som": "ambiente",
+  "ambiente": "chuva",
+  "trilha": "toca",
+  "ato": 4,
+  "cena": "bike"
+ },
+ {
+  "t": 15.753,
+  "som": "papel",
+  "ato": 4,
+  "cena": "bike"
+ },
+ {
+  "t": 18.262,
+  "som": "ambiente",
+  "ambiente": "chuva",
+  "trilha": "toca",
+  "ato": 5,
+  "cena": "mensagem"
+ },
+ {
+  "t": 19.859,
+  "som": "mensagem",
+  "ato": 5,
+  "cena": "mensagem"
+ },
+ {
+  "t": 19.879,
+  "som": "vibra-curta",
+  "ato": 5,
+  "cena": "mensagem"
+ },
+ {
+  "t": 21.262,
+  "som": "ambiente",
+  "ambiente": "casa",
+  "trilha": "toca",
+  "ato": 6,
+  "cena": "mae"
+ },
+ {
+  "t": 21.362,
+  "som": "porta",
+  "ato": 6,
+  "cena": "mae"
+ },
+ {
+  "t": 25.392,
+  "som": "ambiente",
+  "ambiente": "chuva",
+  "trilha": "toca",
+  "ato": 7,
+  "cena": "comprovante"
+ },
+ {
+  "t": 25.542,
+  "som": "toque",
+  "ato": 7,
+  "cena": "comprovante"
+ },
+ {
+  "t": 26.469,
+  "som": "grave-leve",
+  "ato": 7,
+  "cena": "comprovante"
+ },
+ {
+  "t": 31.007,
+  "som": "grave",
+  "ato": 7,
+  "cena": "comprovante"
+ },
+ {
+  "t": 31.792,
+  "som": "ambiente",
+  "ambiente": "tique",
+  "trilha": "toca",
+  "ato": 8,
+  "cena": "relogio"
+ },
+ {
+  "t": 31.842,
+  "som": "tique",
+  "ato": 8,
+  "cena": "relogio"
+ },
+ {
+  "t": 32.342,
+  "som": "virada",
+  "ato": 8,
+  "cena": "relogio"
+ },
+ {
+  "t": 32.342,
+  "som": "tique",
+  "ato": 8,
+  "cena": "relogio"
+ },
+ {
+  "t": 32.842,
+  "som": "tique",
+  "ato": 8,
+  "cena": "relogio"
+ },
+ {
+  "t": 33.342,
+  "som": "tique",
+  "ato": 8,
+  "cena": "relogio"
+ },
+ {
+  "t": 33.842,
+  "som": "tique",
+  "ato": 8,
+  "cena": "relogio"
+ },
+ {
+  "t": 34.053,
+  "som": "grave",
+  "ato": 9,
+  "cena": "escolha"
+ },
+ {
+  "t": 34.053,
+  "som": "ambiente",
+  "ambiente": "silencio",
+  "trilha": "some",
+  "ato": 9,
+  "cena": "escolha"
+ },
+ {
+  "t": 34.553,
+  "som": "pop",
+  "ato": 9,
+  "cena": "escolha"
+ },
+ {
+  "t": 37.946,
+  "som": "pop",
+  "ato": 9,
+  "cena": "escolha"
+ },
+ {
+  "t": 41.65,
+  "som": "subida",
+  "ato": 9,
+  "cena": "escolha"
+ },
+ {
+  "t": 44.895,
+  "som": "ambiente",
+  "ambiente": "fim",
+  "trilha": "fora",
+  "ato": 10,
+  "cena": "final"
+ },
+ {
+  "t": 44.945,
+  "som": "grave",
+  "ato": 10,
+  "cena": "final"
+ },
+ {
+  "t": 47.827,
+  "som": "pop",
+  "ato": 10,
+  "cena": "final"
+ },
+ {
+  "t": 49.049,
+  "som": "pop",
+  "ato": 10,
+  "cena": "final"
+ },
+ {
+  "t": 52.873,
+  "som": "pop",
+  "ato": 10,
+  "cena": "final"
+ }
+]

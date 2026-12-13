@@ -112,7 +112,7 @@ function legenda(c, t, y = 0.73) {
     c.save(); c.translate(W / 2, H * y + i * tam * 1.12); c.scale(k, k);
     const lw = c.measureText(ln).width; // tarja escura atrás: lê em cima de qualquer tela
     c.fillStyle = "rgba(0,0,0,0.42)"; rrect(c, -lw / 2 - 26, -tam * 0.86, lw + 52, tam * 1.16, 18); c.fill();
-    texto(c, ln, 0, 0, { tam, peso: 800, alinha: "center", cor: nando ? "#ffc46b" : "#fff", contorno: "rgba(0,0,0,0.85)", contornoLarg: 10,
+    texto(c, ln, 0, 0, { tam, peso: 800, alinha: "center", cor: nando ? "#bcd4ff" : "#fff", contorno: "rgba(0,0,0,0.85)", contornoLarg: 10,
       sombra: "rgba(0,0,0,0.7)", sombraBlur: 24, sombraY: 4 });
     c.restore();
   });
@@ -161,13 +161,13 @@ function quadro(t) {
   if (o.letreiro) letreiro(ctx, o.letreiro, u);
   if (o.depois) o.depois(ctx);                 // grafismo por cima do grão (cartões da escolha, fecho)
   if (o.legenda !== false) legenda(ctx, t, o.legendaY);
-  // passagens: clarão quente para a lembrança, clarão frio na volta, mergulho no preto
+  // passagens: clarão branco para a lembrança, clarão frio na volta, mergulho no preto
   const tr = CENAS[a.cena].entrada, k = u;
-  if (tr === "clarao-quente" || tr === "clarao-frio") {
+  if (tr === "clarao-branco" || tr === "clarao-frio") {
     const f = Math.max(0, 1 - k / 0.45);
     if (f > 0) {
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "screen";
-      ctx.fillStyle = tr === "clarao-quente" ? `rgba(255,190,120,${f * 0.95})` : `rgba(170,205,255,${f * 0.8})`;
+      ctx.fillStyle = tr === "clarao-branco" ? `rgba(238,242,250,${f * 0.95})` : `rgba(170,205,255,${f * 0.8})`;
       ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = "source-over";
     }
   }

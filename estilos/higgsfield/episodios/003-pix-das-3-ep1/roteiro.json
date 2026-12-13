@@ -36,7 +36,7 @@
    }
   ]
  },
- "estilo_prompt": "Cinematic film still, photorealistic, 35mm lens, shot at night, the only light is a phone screen and a distant streetlight, fine film grain, cold teal shadows with amber accents, low-income neighborhood on the outskirts of a Brazilian city, natural skin texture, shallow depth of field. No text, no letters, no logos, no brand names, no watermark.",
+ "estilo_prompt": "Cinematic film still, photorealistic, 35mm lens, shot at night, the only light is a phone screen and a distant streetlight, fine film grain, cold teal and neutral white tones, no orange cast, low-income neighborhood on the outskirts of a Brazilian city, natural skin texture, shallow depth of field. No text, no letters, no logos, no brand names, no watermark.",
  "ativos": {
   "davi-ref": {
    "prompt": "Portrait reference of Davi, a 19-year-old Brazilian young man, brown skin (pardo), short dark hair with a slight fade, thin, tired eyes, wearing a worn faded grey t-shirt, neutral expression, sitting in a dark small bedroom, lit softly from below by a phone.",
@@ -74,12 +74,12 @@
    "res": "4k"
   },
   "rua-noite": {
-   "prompt": "Narrow street of a Brazilian favela-like neighborhood at night, unplastered brick houses, tangled electric wires, one sodium streetlight with warm orange glow, wet asphalt reflecting the light, empty, slightly hazy. Wide background plate, larger than the frame, no people, no car.",
+   "prompt": "Narrow street of a Brazilian favela-like neighborhood at night, unplastered brick houses, tangled electric wires, one cold white LED streetlight, bluish-white light, no orange or sodium light, wet asphalt reflecting the light, empty, slightly hazy. Wide background plate, larger than the frame, no people, no car.",
    "proporcao": "9:16",
    "res": "4k"
   },
   "nando": {
-   "prompt": "Nando, a 28-year-old Brazilian man, confident smirk, thick gold chain over a tight branded-looking black polo shirt (no visible logo), gold watch, leaning back against a shiny black sedan parked at night, warm orange streetlight from above, full body with the car, isolated cut-out.",
+   "prompt": "Nando, a 28-year-old Brazilian man, confident smirk, thick gold chain over a tight branded-looking black polo shirt (no visible logo), gold watch, leaning back against a shiny black sedan parked at night, cold white LED streetlight from above (bluish-white, no orange light), full body with the car, isolated cut-out.",
    "proporcao": "9:16",
    "res": "2k",
    "transparente": true

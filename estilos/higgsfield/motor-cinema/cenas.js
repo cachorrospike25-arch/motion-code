@@ -345,19 +345,19 @@ function rostoCodigo(c, u, abre) {
 function fazerRuaFundo() {
   const q = tela(W + 200, H), c = q.getContext("2d"), r = rng(21), L = W + 200;
   let g = c.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "#07090e"); g.addColorStop(0.55, "#1d140d"); g.addColorStop(1, "#0b0806");
+  g.addColorStop(0, "#06080d"); g.addColorStop(0.55, "#121821"); g.addColorStop(1, "#07090c");
   c.fillStyle = g; c.fillRect(0, 0, L, H);
   // casas de bloco empilhadas, caixas-d'água, janelas acesas
   let x = -20;
   while (x < L) {
     const w = 140 + r() * 220, topo = H * (0.18 + r() * 0.2);
-    c.fillStyle = `rgb(${18 + r() * 8},${13 + r() * 5},${11 + r() * 4})`; c.fillRect(x, topo, w, H * 0.78 - topo);
+    c.fillStyle = `rgb(${13 + r() * 5},${15 + r() * 6},${19 + r() * 7})`; c.fillRect(x, topo, w, H * 0.78 - topo);
     c.fillStyle = "rgba(0,0,0,0.25)"; for (let yy = topo; yy < H * 0.78; yy += 18) c.fillRect(x, yy, w, 2); // fiadas de bloco
     if (r() < 0.6) { c.fillStyle = "#0d1a24"; rrect(c, x + w * 0.2, topo - 46, 70, 46, 10); c.fill(); }
     for (let k = 0; k < 3; k++) if (r() < 0.45) {
       const wx = x + 20 + r() * (w - 70), wy = topo + 40 + r() * (H * 0.4);
-      c.fillStyle = r() < 0.7 ? "rgba(255,170,80,0.75)" : "rgba(140,180,255,0.6)"; c.fillRect(wx, wy, 34 + r() * 20, 40);
-      c.save(); c.globalCompositeOperation = "screen"; c.globalAlpha = 0.5; c.drawImage(tingir("rgba(255,160,70,0.6)"), wx - 40, wy - 40, 120, 120); c.restore();
+      const jan = r() < 0.6 ? "rgba(215,228,250,0.7)" : "rgba(140,180,255,0.6)"; c.fillStyle = jan; c.fillRect(wx, wy, 34 + r() * 20, 40);
+      c.save(); c.globalCompositeOperation = "screen"; c.globalAlpha = 0.45; c.drawImage(tingir(jan), wx - 40, wy - 40, 120, 120); c.restore();
     }
     x += w + 6;
   }
@@ -365,7 +365,7 @@ function fazerRuaFundo() {
   c.strokeStyle = "rgba(0,0,0,0.9)"; c.lineWidth = 3;
   for (let i = 0; i < 7; i++) { const y0 = H * (0.12 + r() * 0.12); c.beginPath(); c.moveTo(-10, y0); c.quadraticCurveTo(L / 2, y0 + 60 + r() * 80, L + 10, y0 + r() * 40); c.stroke(); }
   // chão molhado
-  g = c.createLinearGradient(0, H * 0.78, 0, H); g.addColorStop(0, "#130d09"); g.addColorStop(1, "#060403");
+  g = c.createLinearGradient(0, H * 0.78, 0, H); g.addColorStop(0, "#0c1015"); g.addColorStop(1, "#040507");
   c.fillStyle = g; c.fillRect(0, H * 0.78, L, H * 0.22);
   return q;
 }
@@ -375,18 +375,18 @@ function rua(c, u, o = {}) {
   if (ATV["rua-noite"]) { c.save(); c.translate(dx * 0.5, 0); cobrir(c, ATV["rua-noite"], 1.12); c.restore(); }
   else {
     c.drawImage(RUA_FUNDO, -100 + dx * 0.4, 0);
-    // poste: luz de sódio, cone de luz, reflexo no asfalto molhado
+    // poste de LED (luz branca e fria), cone de luz, reflexo no asfalto molhado
     const px = POSTE.x + dx * 0.7;
     c.fillStyle = "#050505"; c.fillRect(px + 60, POSTE.y - 30, 16, H * 0.8 - POSTE.y + 30);
     c.fillRect(px, POSTE.y - 30, 76, 12);
-    luz(c, px + 10, POSTE.y, 340, "rgba(255,160,70,0.55)");
-    luz(c, px + 10, POSTE.y, 90, "rgba(255,220,170,0.95)");
+    luz(c, px + 10, POSTE.y, 340, "rgba(190,210,245,0.5)");
+    luz(c, px + 10, POSTE.y, 90, "rgba(240,246,255,0.95)");
     c.save(); c.globalCompositeOperation = "screen";
     const cone = c.createLinearGradient(0, POSTE.y, 0, H * 0.85);
-    cone.addColorStop(0, "rgba(255,170,90,0.22)"); cone.addColorStop(1, "rgba(255,150,70,0.03)");
+    cone.addColorStop(0, "rgba(205,222,250,0.2)"); cone.addColorStop(1, "rgba(180,200,240,0.03)");
     c.fillStyle = cone; c.beginPath(); c.moveTo(px - 10, POSTE.y); c.lineTo(px + 30, POSTE.y); c.lineTo(px + 360, H * 0.86); c.lineTo(px - 400, H * 0.86); c.closePath(); c.fill();
     const rf = c.createLinearGradient(px - 60, 0, px + 80, 0);
-    rf.addColorStop(0, "rgba(255,150,70,0)"); rf.addColorStop(0.5, "rgba(255,160,80,0.35)"); rf.addColorStop(1, "rgba(255,150,70,0)");
+    rf.addColorStop(0, "rgba(190,210,245,0)"); rf.addColorStop(0.5, "rgba(205,222,250,0.32)"); rf.addColorStop(1, "rgba(190,210,245,0)");
     c.fillStyle = rf; c.fillRect(px - 60, H * 0.8, 140, H * 0.2);
     c.restore();
   }
@@ -453,11 +453,11 @@ function nandoCodigo(c, x, y, h, u, frio) {
   for (let i = 0; i <= 26; i++) {
     const a = i / 26, px = lerp(-58, 58, a), py = -822 + Math.sin(a * Math.PI) * 92;
     const br = 0.55 + 0.45 * Math.max(0, Math.cos((a - ((u * 0.45) % 1.4)) * 9));
-    n.fillStyle = `rgba(255,${190 + 40 * br},${90 + 60 * br},${0.6 + 0.4 * br})`; n.beginPath(); n.arc(px, py, 6.5, 0, 7); n.fill();
+    n.fillStyle = `rgba(${235 + 20 * br},${222 + 26 * br},${165 + 60 * br},${0.6 + 0.4 * br})`; n.beginPath(); n.arc(px, py, 6.5, 0, 7); n.fill();
   }
   const cint = 0.5 + 0.5 * Math.sin(u * 2.1);
-  luz(n, 4, -735, 46, `rgba(255,215,140,${0.5 + 0.4 * cint})`);
-  luz(n, 112, -598, 30, `rgba(255,230,170,${0.4 + 0.5 * (1 - cint)})`);
+  luz(n, 4, -735, 46, `rgba(250,240,200,${0.5 + 0.4 * cint})`);
+  luz(n, 112, -598, 30, `rgba(235,242,255,${0.4 + 0.5 * (1 - cint)})`);
   const k = h / 1000;
   c.save(); c.translate(x, y); c.rotate(-0.06); c.scale(k, k); c.drawImage(NANDO_C, -250, -1050); c.restore();
 }
@@ -626,16 +626,18 @@ const CENAS = {
     },
   },
   nando: {
-    ambiente: "rua", entrada: "clarao-quente",
+    ambiente: "rua", entrada: "clarao-branco",
     sons: (d) => [{ t: 0, som: "clarao" }, { t: d.pal("dez"), som: "brilho" }],
     desenha(c, u, d) {
       c.save(); camera(c, u, { zoom: 1.04 + u * 0.012, cy: 0.52 });
       rua(c, u);
       if (ATV.nando) { const img = ATV.nando, h = H * 0.62, w = (img.width * h) / img.height; c.drawImage(img, W * 0.5 - w / 2 - u * 6, H * 0.9 - h, w, h); }
-      else { carro(c, W * 0.18 - u * 8, H * 0.86, W * 1.05, u); nandoCodigo(c, W * 0.42 - u * 8, H * 0.89, H * 0.44, u); }
+      else { carro(c, W * 0.18 - u * 8, H * 0.86, W * 1.05, u, true); nandoCodigo(c, W * 0.42 - u * 8, H * 0.89, H * 0.44, u, true); }
       c.restore();
-      // lembrança: grão mais quente e bordas lavadas
-      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "soft-light"; c.fillStyle = "rgba(255,150,60,0.35)"; c.fillRect(0, 0, W, H); c.restore();
+      // lembrança: cor lavada (quase sem saturação) e uma névoa fria por cima, nada de laranja
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+      c.globalCompositeOperation = "saturation"; c.fillStyle = "rgba(128,128,128,0.6)"; c.fillRect(0, 0, W, H);
+      c.globalCompositeOperation = "soft-light"; c.fillStyle = "rgba(170,195,235,0.22)"; c.fillRect(0, 0, W, H); c.restore();
       return { letreiro: "ONTEM · 22:41", grao: 1.6 };
     },
   },

@@ -56,6 +56,18 @@
    "voz_origem": "voz do Macks: primeiros 47 s do vídeo do OpenClaw (a amostra aprovada no Motion Code), clonagem instantânea no Fish",
    "direcao_base": "voz grave e assentada, convicto",
    "aprovada": "29/10/2026, teste de frase (direção base e animado)"
+  },
+  "narrador-noite": {
+   "nome": "Narrador da noite (Higgsfield cinema, PIX DAS 3)",
+   "voz": "9fe4f4fa709f4869ab5b681eadbebae0",
+   "voz_origem": "Fish: vóz documentario crime (provisória, 13/12/2026; candidatas em episodios/003-pix-das-3-ep1/vozes-candidatas/)",
+   "direcao_base": "voz masculina grave, baixa e tensa, ritmo contido, suspense de madrugada, como narrador de série policial; sotaque brasileiro, pronúncia do Brasil, nunca de Portugal"
+  },
+  "nando": {
+   "nome": "Nando (PIX DAS 3)",
+   "voz": "4a9b52e008734c5692b729021661da61",
+   "voz_origem": "Fish: Jovem Carioca (provisória, 13/12/2026)",
+   "direcao_base": "homem de 28 anos, malandro de bairro, tranquilo e sedutor, sorrindo de canto, falando baixo como quem oferece um favor; sotaque brasileiro, pronúncia do Brasil"
   }
  },
  "alternativas": {

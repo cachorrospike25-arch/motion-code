@@ -2,7 +2,7 @@
 
 Estilo-mãe da soma **pintura da Higgsfield + animação em código**. A Higgsfield pinta as peças paradas (fundo, personagem em partes, texturas) e o código faz tudo o que acontece no tempo (câmera, movimento, brilho, profundidade, diagrama, sincronia com a fala). Uma não substitui a outra: a IA entra onde o código puro fica pobre (textura, material, luz, forma orgânica) e o código entra onde a IA não tem controle (tempo, geometria exata, consistência entre quadros).
 
-Nome dado pelo Macks em 21/10/2026. O roteiro escolhe a **variação** (`"variacao"`). `prancha` mantém o motor Canvas existente, em `motor/`. `motion-pro` é a variação de produto 3D em bancada, com motor Blender separado em `motor-motion-pro/`; usa modelos e vistas da Higgsfield, com animação e interface em código.
+Nome dado pelo Macks em 21/10/2026. O roteiro escolhe a **variação** (`"variacao"`). `prancha` mantém o motor Canvas existente, em `motor/`. `motion-pro` é a variação de produto 3D em bancada, com motor Blender separado em `motor-motion-pro/`; usa modelos e vistas da Higgsfield, com animação e interface em código. `cinema` é a série realista em 9:16 (peças fotorrealistas da Higgsfield, câmera, luz de tela, chuva, apps, grão e legenda em código), motor em `motor-cinema/`.
 
 ## Estado dos episódios
 
@@ -10,6 +10,7 @@ Nome dado pelo Macks em 21/10/2026. O roteiro escolhe a **variação** (`"variac
 |---|---|---|
 | `000-prova-abelha` | **prova aprovada** (21/10/2026), variação `prancha`: a abertura da Prancha Viva 001, 6 s, 16:9 | nenhum (continua rodando no motor de atos: só usa a cena `favo`) |
 | `001-ciclo-da-abelha` | **aprovado** (21/10/2026): os 13 atos da Prancha Viva 001 com a mesma narração, 62,8 s, 16:9; 17 peças pintadas; renderizado como teste, ainda não entregue | 9:16 e 1:1 e entregar em `prontos/higgsfield/` |
+| `003-pix-das-3-ep1` | **motor, som e legenda prontos; vídeo de teste renderizado sem voz** (13/12/2026), variação `cinema`: PIX DAS 3, ep. 1 "Oito mil", 11 atos, 9:16; as 9 peças da Higgsfield estão no roteiro mas não foram pintadas (a sessão na nuvem não alcança a Higgsfield): o motor desenha todas em código no lugar | 1) narração: a chave do Fish salva no ambiente da nuvem foi recusada (401), rodar `./fazer-cinema.sh episodios/003-pix-das-3-ep1` com a chave boa; ouvir as vozes provisórias (`narrador-noite`, `nando`) antes; 2) pintar as peças (`python3 ../../nucleo/ativos.py episodios/003-pix-das-3-ep1`, ~34 créditos: 3 em 2k e 6 em 4k) e renderizar de novo; 3) ler `followers_count` no Windsor na hora de postar |
 | `002-motion-pro-picape` | **prova renderizada e verificada** (22/10/2026), variação `motion-pro`: Toyota 4×4 original da Higgsfield; 12 s, Full HD, 24 fps, montagem em bancada, interface, trilha e efeitos | avaliação do Macks; MP4 na pasta do episódio |
 
 ## Variação Motion Pro
@@ -21,6 +22,18 @@ Nome dado pelo Macks em 21/10/2026. O roteiro escolhe a **variação** (`"variac
 - `motor-motion-pro/cena.py`: cenário, câmera, interface, separação de componentes e linha do tempo. Cada frame é função do tempo; pode renderizar quadros isolados com `--frames` ou os 288 com `--render all`.
 - `motor-motion-pro/som.py`: efeitos sincronizados. A trilha do 002 foi recuperada de uma geração Sonilo existente na Higgsfield.
 - `bash fazer-motion-pro.sh episodios/002-motion-pro-picape`: render e composição; `--montar` reaproveita os PNGs. A prova permanece na oficina do episódio até avaliação; só entrega aprovada vai para `prontos/`.
+
+## Variação Cinema (série realista, 9:16)
+
+Primeiro episódio: `003-pix-das-3-ep1` (PIX DAS 3, série interativa sobre golpe de Pix; ficção às claras, nomes e rostos originais, app de banco genérico). Linguagem: noite, luz fria da tela do celular e âmbar de poste, câmera na mão bem leve e sempre andando devagar, soco de câmera no número que importa, grão de película a 24 poses/s, faixas pretas de cinema (6,2% em cima e embaixo) com a hora digitada na faixa de cima, legenda curta com tarja.
+
+- **Peças** (`ativos` do roteiro, `estilo_prompt` fotográfico 35 mm): `davi-ref` (referência do rosto, vai como `refs` em todas com ele), `quarto` (fundo 4k), `davi-cama` e `nando` (recortados), `davi-rosto`, `mao-celular` (tela branca: o código desenha a tela), `rua-noite`, `bike`, `porta-mae`. **Toda peça tem a versão em código** no `motor-cinema/cenas.js`, no mesmo lugar e na mesma luz: o episódio roda inteiro antes de pintar, e cada png que cai em `ativos/` entra no lugar da versão em código no próximo render. Depois de pintar a `mao-celular`, medir onde fica a tela na pintura para encaixar o app (hoje o celular é sempre o de código, com a mão em código por cima).
+- **Telas de app são sempre código** (`appBanco`, `appChat`, `appComprovante`): saldo que conta, notificação que desce com mola, "digitando…", mensagem que pula, realce no nome do comprovante. Nada de marca real.
+- **Tempo** (`motor-cinema/tempo.py`): narração pelo `nucleo/2d/narrar.py` (cada ato pode ter a sua voz: `"voz": "nando"` na narração), palavras pelo faster-whisper (grafia do roteiro), frases da legenda de até ~24 letras que não terminam em palavra de ligação. `"mostrar"` no roteiro troca o falado pelo lido na legenda ("quarenta e sete reais" → "R$ 47"). `--sem-voz` estima o tempo pelas sílabas para testar o desenho sem o Fish.
+- **Cena** = `{desenha(c, u, d), sons(d), marcas(d), ambiente, entrada, trilha}` em `CENAS`. `d.pal("oito")` é quando a palavra é dita (segundos do ato): o soco, a notificação, a mensagem, o realce e os cartões da escolha caem na palavra. `entrada`: `clarao-quente` (vai para a lembrança), `clarao-frio` (volta), `preto`. `trilha`: `corta` (silêncio seco no ato, volta no seguinte), `some` (desce 0,6 s antes e não volta), `fora`.
+- **Som** (`motor-cinema/som.py`): `eventos()` do motor vira `eventos.json` (o som nasce do desenho); efeitos sintetizados (vibração, notificação, soco com puxada, coração, título, clarão, brilho da corrente, papel, mensagem, porta rangendo, toque, tique, virada do relógio, pop, subida); ambiente por cena (chuva, rua, casa, tom de sala) correndo o vídeo inteiro, sem silêncio digital; trilha `tensao` do `nucleo/trilha.py` (drone em Ré com a segunda menor, pulso de coração a 40 bpm, piano solto) a -17 dB da voz; mix final em -14 LUFS (Reels). `tweaks.json`: `voz`, `trilha`, `efeitos` em dB.
+- **Voto** (`"voto"` no roteiro): a escolha boa no SEGUIR, a menos boa no CURTIR. Antes de postar, ler `followers_count` do Instagram no Windsor (conector `instagram`, conta fora_do_roteiroai) e anotar no roteiro; 24 h depois, ler de novo. Subiu 10 ou mais: o ep. 2 segue o SEGUIR e abre mostrando o número real. Nenhum número inventado.
+- `./fazer-cinema.sh episodios/<slug> [--ate N] [--sem-voz]` (bash): tempo → `capturar.mjs` → som → montagem; sem teste, entrega `<slug>-9x16.mp4` + faixas em `prontos/higgsfield/<slug>/`. Na nuvem: `CHROME_BIN=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`. Render: ~5 min para 54 s.
 
 ## Regras da soma
 

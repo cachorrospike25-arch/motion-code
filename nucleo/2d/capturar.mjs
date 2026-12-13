@@ -18,9 +18,10 @@ const tweaks = fs.existsSync(pTw) ? JSON.parse(fs.readFileSync(pTw, "utf8")) : {
 // fonte (url("file://...")) e imagens do episódio (ativos/, prints/) como data URL, em window.DADOS[caminho].
 const cdp = process.env.CHROME_CDP;
 const browser = cdp ? await puppeteer.connect({ browserURL: cdp }) : await puppeteer.launch({
-  executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  // CHROME_BIN: outro Chrome (na sessão na nuvem: /opt/pw-browsers/chromium, que pede --no-sandbox)
+  executablePath: process.env.CHROME_BIN || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   headless: true,
-  args: ["--allow-file-access-from-files"],
+  args: ["--allow-file-access-from-files", ...(process.env.CHROME_BIN ? ["--no-sandbox"] : [])],
 });
 const page = await browser.newPage();
 if (cdp) {

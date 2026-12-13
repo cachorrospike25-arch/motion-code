@@ -1,0 +1,191 @@
+{
+ "titulo": "PIX DAS 3 — Episódio 1: Oito mil",
+ "variacao": "cinema",
+ "formato": "9:16",
+ "fps": 30,
+ "voz": "narrador-noite",
+ "respiro": 0.35,
+ "mostrar": {
+  "quarenta e sete reais": "R$ 47",
+  "três e sete da manhã": "3h07 da manhã",
+  "oito mil": "R$ 8 mil",
+  "dez por cento": "10%",
+  "Oitocentos reais": "R$ 800",
+  "oitocentos": "R$ 800",
+  "dez seguidores": "10 seguidores",
+  "até as seis": "até as 6h",
+  "Não Perca Mais Tempo": "Não Perca Mais Tempo",
+  "de quem mandou": "de quem mandou"
+ },
+ "serie": {
+  "nome": "PIX DAS 3",
+  "episodio": 1,
+  "nota": "inspirada no tema de golpes digitais; história, nomes e rostos originais"
+ },
+ "voto": {
+  "seguir": "ele vai atrás da dona do dinheiro",
+  "curtir": "ele faz o Pix e fica com R$ 800",
+  "meta": 10,
+  "regra": "antes de postar, ler followers_count no Windsor; 24 h depois, ler de novo. Subiu 10 ou mais: ep. 2 = Davi vai atrás da Rosângela. Senão: Davi faz o Pix.",
+  "leituras": [
+   {
+    "data": "2026-12-13",
+    "followers_count": 212,
+    "nota": "referência lida no Windsor durante a produção; reler na hora de postar (essa é a que vale)"
+   }
+  ]
+ },
+ "estilo_prompt": "Cinematic film still, photorealistic, 35mm lens, shot at night, the only light is a phone screen and a distant streetlight, fine film grain, cold teal shadows with amber accents, low-income neighborhood on the outskirts of a Brazilian city, natural skin texture, shallow depth of field. No text, no letters, no logos, no brand names, no watermark.",
+ "ativos": {
+  "davi-ref": {
+   "prompt": "Portrait reference of Davi, a 19-year-old Brazilian young man, brown skin (pardo), short dark hair with a slight fade, thin, tired eyes, wearing a worn faded grey t-shirt, neutral expression, sitting in a dark small bedroom, lit softly from below by a phone.",
+   "proporcao": "1:1",
+   "res": "2k"
+  },
+  "quarto": {
+   "prompt": "Empty small bedroom at 3 a.m., single bed with wrinkled sheets on the right, peeling painted wall, small window on the left with rain drops on the glass and a blurry orange streetlight outside, cheap wooden wardrobe, the room almost dark, cold blue ambient light. Wide background plate, larger than the frame.",
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "davi-cama": {
+   "prompt": "Davi (same person as the reference) sitting on the edge of a single bed, hunched forward, holding a phone with both hands, face lit blue from the phone screen below, full body, isolated cut-out.",
+   "refs": [
+    "davi-ref"
+   ],
+   "proporcao": "9:16",
+   "res": "2k",
+   "transparente": true
+  },
+  "davi-rosto": {
+   "prompt": "Extreme close-up of Davi's face (same person as the reference), eyes wide open in shock, lips slightly apart, cold blue light coming from a phone screen below his chin, tiny reflection of a bright screen in his pupils, dark background, sweat on the forehead.",
+   "refs": [
+    "davi-ref"
+   ],
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "mao-celular": {
+   "prompt": "Close-up of a young brown-skinned man's hand holding a modern smartphone vertically, the screen is pure flat white and fully visible facing the camera (it will be replaced), the screen glow lights the fingers, dark bedroom behind out of focus, worn grey t-shirt sleeve at the edge.",
+   "refs": [
+    "davi-ref"
+   ],
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "rua-noite": {
+   "prompt": "Narrow street of a Brazilian favela-like neighborhood at night, unplastered brick houses, tangled electric wires, one sodium streetlight with warm orange glow, wet asphalt reflecting the light, empty, slightly hazy. Wide background plate, larger than the frame, no people, no car.",
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "nando": {
+   "prompt": "Nando, a 28-year-old Brazilian man, confident smirk, thick gold chain over a tight branded-looking black polo shirt (no visible logo), gold watch, leaning back against a shiny black sedan parked at night, warm orange streetlight from above, full body with the car, isolated cut-out.",
+   "proporcao": "9:16",
+   "res": "2k",
+   "transparente": true
+  },
+  "bike": {
+   "prompt": "Old delivery bicycle leaning against a peeling bedroom wall at night, a square insulated delivery backpack (thermal bag) with a reflective stripe resting against it, dim blue light from a window, rain shadows on the wall. No logos.",
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "porta-mae": {
+   "prompt": "Point of view through a half-open bedroom door at night: warm yellow light from a hallway spills across the floor; inside, a middle-aged Brazilian woman sleeps on her side under a thin blanket, peaceful, a rosary on the bedside table, small humble room.",
+   "proporcao": "9:16",
+   "res": "4k"
+  }
+ },
+ "atos": [
+  {
+   "cena": "saldo",
+   "dura": 3.0,
+   "narracao": {
+    "texto": "O Davi tinha quarenta e sete reais na conta.",
+    "em": 0.15
+   }
+  },
+  {
+   "cena": "pix",
+   "dura": 3.0,
+   "narracao": {
+    "texto": "Às três e sete da manhã, caíram oito mil.",
+    "voz_texto": "Às três e sete da manhã... caíram oito mil.",
+    "em": 0.35
+   }
+  },
+  {
+   "cena": "rosto",
+   "dura": 2.2,
+   "narracao": {
+    "texto": "Não eram dele.",
+    "em": 0.3
+   }
+  },
+  {
+   "cena": "nando",
+   "dura": 5.0,
+   "narracao": {
+    "texto": "Empresta tua conta. Cai um dinheiro, tu repassa e fica com dez por cento.",
+    "voz": "nando",
+    "em": 0.5
+   }
+  },
+  {
+   "cena": "bike",
+   "dura": 4.0,
+   "narracao": {
+    "texto": "O Davi entrega comida de bicicleta. Oitocentos reais é o aluguel do mês.",
+    "em": 0.25
+   }
+  },
+  {
+   "cena": "mensagem",
+   "dura": 3.0,
+   "narracao": {
+    "texto": "E a mensagem já chegou.",
+    "em": 0.6
+   }
+  },
+  {
+   "cena": "mae",
+   "dura": 3.0,
+   "narracao": {
+    "texto": "No quarto do lado, a mãe dele dorme. Ela não sabe de nada.",
+    "em": 0.25
+   }
+  },
+  {
+   "cena": "comprovante",
+   "dura": 5.0,
+   "narracao": {
+    "texto": "Aí ele vê o nome de quem mandou. Esse dinheiro era de alguém. E esse alguém, agora, tá sem nada.",
+    "em": 0.3
+   }
+  },
+  {
+   "cena": "relogio",
+   "dura": 2.2,
+   "narracao": {
+    "texto": "Ele tem até as seis.",
+    "em": 0.6
+   }
+  },
+  {
+   "cena": "escolha",
+   "dura": 6.0,
+   "narracao": {
+    "texto": "Segue o perfil se o Davi deve ir atrás da dona do dinheiro. Curte se ele faz o Pix e fica com os oitocentos. Se a gente ganhar dez seguidores até amanhã, ele vai atrás dela.",
+    "em": 0.5,
+    "direcao": "voz masculina grave, firme e direta, olhando para quem assiste, chamando para a escolha, ainda com tensão; sotaque brasileiro, pronúncia do Brasil"
+   }
+  },
+  {
+   "cena": "final",
+   "dura": 6.0,
+   "narracao": {
+    "texto": "Dinheiro fácil sempre cobra de alguém. Dinheiro de verdade se constrói. O curso Não Perca Mais Tempo, de investimentos e mentoria, tá aberto. Link na bio.",
+    "em": 0.3,
+    "direcao": "voz masculina grave, calma e convicta, mais quente, conselho de quem já viu essa história; sotaque brasileiro, pronúncia do Brasil"
+   }
+  }
+ ]
+}

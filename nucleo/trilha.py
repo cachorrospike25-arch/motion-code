@@ -1,6 +1,6 @@
 """Trilha de fundo noturna, gerada só com código. Emenda sem corte quando repetida.
 
-Uso: python3 trilha.py [saida.wav] [--minutos 3] [--seed 7] [--estilo noite|contos|vila]
+Uso: python3 trilha.py [saida.wav] [--minutos 3] [--seed 7] [--estilo noite|contos|vila|kraft|tensao]
 
 Estilos:
   noite   Ré maior, pad quente e notas de piano distantes (a primeira trilha)
@@ -10,6 +10,8 @@ Estilos:
           esparsa e pad leve por baixo (Vila Acesa)
   kraft   reels explicativo: Dó / Lám / Fá / Sol a 80 bpm, bumbo e estalo leves, baixo pinçado e
           marimba esparsa (Kraft; o som.py do estilo corta a trilha antes das revelações)
+  tensao  suspense de série, quase parada: drone grave em Ré com a segunda menor (Mib) roçando por cima,
+          pulso surdo de coração lento a 40 bpm e notas de piano soltas e distantes (Higgsfield cinema, PIX DAS 3)
 """
 
 import subprocess
@@ -65,6 +67,12 @@ elif ESTILO == "kraft":
     step = 3.0
     scale = [72, 74, 76, 79, 81]
     corte_keys, espaco = 5000, (5.0, 9.0)
+elif ESTILO == "tensao":
+    # Ré grave com quinta e a segunda menor por cima; depois Sib/Ré: o mesmo chão, a cor muda pouco
+    chords = [[26, 38, 45, 50, 51], [26, 38, 46, 50, 53]]
+    step = 12.0
+    scale = [62, 65, 69, 70, 74]  # piano solto: Ré, Fá, Lá, Sib, Ré
+    corte_keys, espaco = 2600, (5.5, 10.0)
 else:
     # Rémaj9, Sim9, Solmaj7, Lá6sus — 10 s cada
     chords = [[50, 57, 61, 64, 66], [47, 54, 57, 61, 62], [43, 50, 54, 57, 62], [45, 52, 57, 59, 64]]
@@ -169,6 +177,18 @@ if ESTILO == "kraft":  # o fundo da referência (Kraft): bumbo e estalo a 80 bpm
                 soma(mar, st + meio + rng.uniform(-0.006, 0.006), rng.uniform(0.4, 0.75) * pinca(hz(nota), 0.16, ((1, 1), (4, 0.22))))
     mar = reverb(mar, seconds=1.2, mix=0.2)
     mix = 0.12 * norm(pad) + 0.5 * norm(bat) + 0.4 * norm(baixo) + 0.32 * norm(mar) + 0.03 * norm(room)
+
+if ESTILO == "tensao":  # pulso de coração lento (40 bpm) e o grave que respira; o pad fica por baixo
+    pulso = np.zeros(n)
+    tt = np.arange(int(0.6 * SR)) / SR
+    tum = np.sin(2 * np.pi * (38 * tt + 30 * 0.04 * (1 - np.exp(-tt / 0.04)))) * np.exp(-tt / 0.16)
+    for st in np.arange(0, DUR, 1.5):
+        for dt, g in ((0, 1.0), (0.26, 0.6)):
+            a = int((st + dt) * SR)
+            if a < n:
+                pulso[a:a + len(tum)] += g * tum[: n - a]
+    sopro = lowpass(rng.normal(0, 1, n), 400) * (0.6 + 0.4 * np.sin(2 * np.pi * t / 9.0))
+    mix = 0.6 * norm(pad) * (0.75 + 0.25 * np.sin(2 * np.pi * t / 12)) + 0.22 * norm(keys) + 0.32 * norm(pulso) + 0.08 * norm(sopro) + 0.05 * norm(room)
 
 # emenda: os últimos 4 s se fundem com o começo
 x = int(4 * SR)

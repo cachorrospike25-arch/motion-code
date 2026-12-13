@@ -2,7 +2,7 @@
 
 Cada ato dura `dura` segundos ou o que a narração dele pedir (fala + respiro), o que for maior.
 Uso (de dentro da pasta do estilo): python3 ../../nucleo/2d/narrar.py episodios/<slug> [--ate N]
-A voz é a do campo "voz" do roteiro.json (padrão: narrador).
+A voz é a do campo "voz" do roteiro.json (padrão: narrador); a narração de um ato pode trazer a sua ("voz": "nando").
 Saídas em episodios/<slug>/: audio/NN_<hash>.mp3 (cache), audio/narracao.wav, tempo.json
 """
 
@@ -37,6 +37,7 @@ def main():
         n = a.get("narracao")
         fala = None
         if n:
+            p = cfg["personagens"][n.get("voz") or r.get("voz", "narrador")]  # um ato pode ter outra voz (o personagem que fala)
             texto = f"[{n.get('direcao') or p['direcao_base']}] {n.get('voz_texto', n['texto'])}"
             tag = hashlib.sha1(json.dumps([cfg["modelo"], p, texto]).encode()).hexdigest()[:10]
             destino = audio / f"{i:02d}_{tag}.mp3"
@@ -46,7 +47,7 @@ def main():
             clip = voz.decode(destino)
             t0 = t + n.get("em", 0.4)
             clips.append((t0, clip))
-            fala = dict(t0=round(t0, 3), t1=round(t0 + len(clip) / voz.SR, 3), texto=n["texto"])
+            fala = dict(t0=round(t0, 3), t1=round(t0 + len(clip) / voz.SR, 3), texto=n["texto"], voz=n.get("voz") or r.get("voz", "narrador"))
         dura = max(a["dura"], (fala["t1"] - t + respiro) if fala else 0)
         tempo["atos"].append(dict(cena=a.get("cena"), entrada=a.get("entrada"), t0=round(t, 3), t1=round(t + dura, 3), fala=fala,
                                    **({"tela": a["tela"]} if "tela" in a else {})))  # dados da cena para motores que desenham a partir do roteiro (Aula)

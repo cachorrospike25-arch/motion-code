@@ -14,7 +14,7 @@
   "cena": "saldo"
  },
  {
-  "t": 3.023,
+  "t": 3.252,
   "som": "ambiente",
   "ambiente": "chuva",
   "trilha": "toca",
@@ -22,31 +22,31 @@
   "cena": "pix"
  },
  {
-  "t": 3.143,
+  "t": 3.372,
   "som": "vibra",
   "ato": 1,
   "cena": "pix"
  },
  {
-  "t": 3.303,
+  "t": 3.532,
   "som": "notifica",
   "ato": 1,
   "cena": "pix"
  },
  {
-  "t": 4.965,
+  "t": 5.63,
   "som": "soco",
   "ato": 1,
   "cena": "pix"
  },
  {
-  "t": 6.023,
+  "t": 6.652,
   "som": "coracao",
   "ato": 2,
   "cena": "rosto"
  },
  {
-  "t": 6.023,
+  "t": 6.652,
   "som": "ambiente",
   "ambiente": "coracao",
   "trilha": "corta",
@@ -54,25 +54,25 @@
   "cena": "rosto"
  },
  {
-  "t": 6.823,
+  "t": 7.452,
   "som": "coracao",
   "ato": 2,
   "cena": "rosto"
  },
  {
-  "t": 7.473,
+  "t": 8.12,
   "som": "titulo",
   "ato": 2,
   "cena": "rosto"
  },
  {
-  "t": 8.223,
+  "t": 8.852,
   "som": "clarao",
   "ato": 3,
   "cena": "nando"
  },
  {
-  "t": 8.223,
+  "t": 8.852,
   "som": "ambiente",
   "ambiente": "rua",
   "trilha": "toca",
@@ -80,19 +80,19 @@
   "cena": "nando"
  },
  {
-  "t": 11.955,
+  "t": 12.74,
   "som": "brilho",
   "ato": 3,
   "cena": "nando"
  },
  {
-  "t": 13.223,
+  "t": 14.025,
   "som": "clarao",
   "ato": 4,
   "cena": "bike"
  },
  {
-  "t": 13.223,
+  "t": 14.025,
   "som": "ambiente",
   "ambiente": "chuva",
   "trilha": "toca",
@@ -100,13 +100,13 @@
   "cena": "bike"
  },
  {
-  "t": 15.753,
+  "t": 16.54,
   "som": "papel",
   "ato": 4,
   "cena": "bike"
  },
  {
-  "t": 18.262,
+  "t": 19.085,
   "som": "ambiente",
   "ambiente": "chuva",
   "trilha": "toca",
@@ -114,19 +114,19 @@
   "cena": "mensagem"
  },
  {
-  "t": 19.859,
+  "t": 20.82,
   "som": "mensagem",
   "ato": 5,
   "cena": "mensagem"
  },
  {
-  "t": 19.879,
+  "t": 20.84,
   "som": "vibra-curta",
   "ato": 5,
   "cena": "mensagem"
  },
  {
-  "t": 21.262,
+  "t": 22.085,
   "som": "ambiente",
   "ambiente": "casa",
   "trilha": "toca",
@@ -134,13 +134,13 @@
   "cena": "mae"
  },
  {
-  "t": 21.362,
+  "t": 22.185,
   "som": "porta",
   "ato": 6,
   "cena": "mae"
  },
  {
-  "t": 25.392,
+  "t": 26.233,
   "som": "ambiente",
   "ambiente": "chuva",
   "trilha": "toca",
@@ -148,25 +148,25 @@
   "cena": "comprovante"
  },
  {
-  "t": 25.542,
+  "t": 26.383,
   "som": "toque",
   "ato": 7,
   "cena": "comprovante"
  },
  {
-  "t": 26.469,
+  "t": 27.1,
   "som": "grave-leve",
   "ato": 7,
   "cena": "comprovante"
  },
  {
-  "t": 31.007,
+  "t": 31.3,
   "som": "grave",
   "ato": 7,
   "cena": "comprovante"
  },
  {
-  "t": 31.792,
+  "t": 32.026,
   "som": "ambiente",
   "ambiente": "tique",
   "trilha": "toca",
@@ -174,49 +174,49 @@
   "cena": "relogio"
  },
  {
-  "t": 31.842,
+  "t": 32.076,
   "som": "tique",
   "ato": 8,
   "cena": "relogio"
  },
  {
-  "t": 32.342,
+  "t": 32.576,
   "som": "virada",
   "ato": 8,
   "cena": "relogio"
  },
  {
-  "t": 32.342,
+  "t": 32.576,
   "som": "tique",
   "ato": 8,
   "cena": "relogio"
  },
  {
-  "t": 32.842,
+  "t": 33.076,
   "som": "tique",
   "ato": 8,
   "cena": "relogio"
  },
  {
-  "t": 33.342,
+  "t": 33.576,
   "som": "tique",
   "ato": 8,
   "cena": "relogio"
  },
  {
-  "t": 33.842,
+  "t": 34.076,
   "som": "tique",
   "ato": 8,
   "cena": "relogio"
  },
  {
-  "t": 34.053,
+  "t": 34.45,
   "som": "grave",
   "ato": 9,
   "cena": "escolha"
  },
  {
-  "t": 34.053,
+  "t": 34.45,
   "som": "ambiente",
   "ambiente": "silencio",
   "trilha": "some",
@@ -224,25 +224,25 @@
   "cena": "escolha"
  },
  {
-  "t": 34.553,
+  "t": 34.95,
   "som": "pop",
   "ato": 9,
   "cena": "escolha"
  },
  {
-  "t": 37.946,
+  "t": 38.28,
   "som": "pop",
   "ato": 9,
   "cena": "escolha"
  },
  {
-  "t": 41.65,
+  "t": 42.24,
   "som": "subida",
   "ato": 9,
   "cena": "escolha"
  },
  {
-  "t": 44.895,
+  "t": 45.344,
   "som": "ambiente",
   "ambiente": "fim",
   "trilha": "fora",
@@ -250,25 +250,25 @@
   "cena": "final"
  },
  {
-  "t": 44.945,
+  "t": 45.394,
   "som": "grave",
   "ato": 10,
   "cena": "final"
  },
  {
-  "t": 47.827,
+  "t": 48.62,
   "som": "pop",
   "ato": 10,
   "cena": "final"
  },
  {
-  "t": 49.049,
+  "t": 50.14,
   "som": "pop",
   "ato": 10,
   "cena": "final"
  },
  {
-  "t": 52.873,
+  "t": 53.86,
   "som": "pop",
   "ato": 10,
   "cena": "final"

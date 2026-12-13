@@ -5,6 +5,7 @@
  "fps": 30,
  "voz": "narrador-noite",
  "respiro": 0.35,
+ "cauda": 1.6,
  "mostrar": {
   "quarenta e sete reais": "R$ 47",
   "três e sete da manhã": "3h07 da manhã",

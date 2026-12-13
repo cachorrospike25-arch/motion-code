@@ -7,6 +7,8 @@ O elenco mora em nucleo/vozes.json e as amostras de clone em nucleo/referencias/
 
 import base64
 import http.client
+import os
+import re
 import json
 import struct
 import subprocess
@@ -26,6 +28,11 @@ def env():
     arq = RAIZ / ".env"
     linhas = arq.read_text().splitlines() if arq.exists() else []
     return dict(l.split("=", 1) for l in linhas if "=" in l and not l.startswith("#"))
+
+
+def provedor():
+    """fish (padrão) ou kokoro: VOZ=kokoro no .env ou no ambiente usa a voz local (nucleo/voz_local.py), sem chave."""
+    return (os.environ.get("VOZ") or env().get("VOZ", "")).strip() or "fish"
 
 
 def chave():
@@ -67,6 +74,11 @@ def msgpack(o):
 
 
 def falar(body, destino):
+    if "_kokoro" in body:  # voz local: a direção entre colchetes é do Fish, o Kokoro leria em voz alta
+        from nucleo import voz_local
+        texto = re.sub(r"^\s*\[[^\]]*\]\s*", "", body["input"])
+        voz_local.falar(texto, body["_kokoro"]["voz"], body["_kokoro"].get("velocidade", 1.0), destino)
+        return
     via, k = chave()
     if via == "openrouter":
         r = pedir("https://openrouter.ai/api/v1/audio/speech", json.dumps(body).encode(),
@@ -91,6 +103,10 @@ def falar(body, destino):
 
 
 def corpo(modelo, p, texto):
+    if provedor() == "kokoro":
+        if not p.get("kokoro"):
+            sys.exit(f"VOZ=kokoro, mas a voz {p.get('nome', p)} não tem o campo 'kokoro' no vozes.json")
+        return {"_kokoro": p["kokoro"], "input": texto}
     body = {"model": modelo, "input": texto, "response_format": "mp3"}
     if chave()[0] == "fish":
         return {**body, "_p": p}  # o falar() monta o pedido do Fish a partir da voz

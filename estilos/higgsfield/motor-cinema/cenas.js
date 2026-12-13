@@ -806,10 +806,10 @@ const CENAS = {
           const k4 = ap(m.l4);
           if (k4 > 0) {
             const b = Math.sin(u * 6) * 8;
-            rrect(cc, W / 2 - 230, H * 0.67, 460, 110, 55); cc.fillStyle = `rgba(47,211,162,${k4})`; cc.fill();
-            texto(cc, "LINK NA BIO", W / 2, H * 0.67 + 74, { tam: 54, peso: 900, alinha: "center", cor: "#04241a", alpha: k4 });
+            rrect(cc, W / 2 - 230, H * 0.675, 460, 110, 55); cc.fillStyle = `rgba(47,211,162,${k4})`; cc.fill();
+            texto(cc, "LINK NA BIO", W / 2, H * 0.675 + 74, { tam: 54, peso: 900, alinha: "center", cor: "#04241a", alpha: k4 });
             cc.save(); cc.globalAlpha = k4; cc.strokeStyle = "#2fd3a2"; cc.lineWidth = 8; cc.lineCap = "round"; cc.beginPath();
-            cc.moveTo(W / 2, H * 0.67 - 30 + b); cc.lineTo(W / 2, H * 0.67 - 110 + b); cc.moveTo(W / 2 - 30, H * 0.67 - 80 + b); cc.lineTo(W / 2, H * 0.67 - 110 + b); cc.lineTo(W / 2 + 30, H * 0.67 - 80 + b); cc.stroke(); cc.restore();
+            cc.moveTo(W / 2, H * 0.67 - 14 + b * 0.5); cc.lineTo(W / 2, H * 0.67 - 52 + b * 0.5); cc.moveTo(W / 2 - 20, H * 0.67 - 34 + b * 0.5); cc.lineTo(W / 2, H * 0.67 - 52 + b * 0.5); cc.lineTo(W / 2 + 20, H * 0.67 - 34 + b * 0.5); cc.stroke(); cc.restore();
           }
         },
       };

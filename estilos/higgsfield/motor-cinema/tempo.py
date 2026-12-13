@@ -44,9 +44,16 @@ def transcrever(wav):
     cache = pasta / "audio" / "palavras.json"
     if cache.exists() and cache.stat().st_mtime > wav.stat().st_mtime:
         return json.loads(cache.read_text())
+    import numpy as np
     from faster_whisper import WhisperModel
-    m = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(str(wav), language=r.get("idioma", "pt"), word_timestamps=True, vad_filter=False)
+    try:
+        m = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+    except Exception as e:  # sem como baixar o grande: o small já marca bem o tempo das palavras
+        print(f"  transcritor large-v3-turbo indisponível ({str(e)[:80]}), uso o small")
+        m = WhisperModel("small", device="cpu", compute_type="int8")
+    # o áudio vai decodificado pelo ffmpeg (16 kHz mono): o PyAV de algumas instalações não abre o arquivo direto
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(wav), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"], capture_output=True, check=True).stdout
+    segs, _ = m.transcribe(np.frombuffer(pcm, np.float32), language=r.get("idioma", "pt"), word_timestamps=True, vad_filter=False)
     pals = [dict(w=w.word.strip(), t0=round(w.start, 3), t1=round(w.end, 3)) for s in segs for w in s.words]
     cache.write_text(json.dumps(pals, ensure_ascii=False, indent=0))
     return pals
@@ -65,9 +72,11 @@ def distribuir(texto, t0, t1):
 
 def palavras_do_ato(fala, trans):
     ps = fala["texto"].split()
-    dentro = [p for p in trans if p["t0"] >= fala["t0"] - 0.15 and p["t0"] < fala["t1"] + 0.1]
+    # palavra dentro da fala = termina depois do começo e começa antes do fim (o transcritor costuma puxar o começo
+    # da primeira palavra para dentro do silêncio anterior)
+    dentro = [p for p in trans if p["t1"] > fala["t0"] + 0.05 and p["t0"] < fala["t1"] - 0.05]
     if len(dentro) == len(ps):
-        return [dict(w=p, t0=d["t0"], t1=d["t1"]) for p, d in zip(ps, dentro)]
+        return [dict(w=p, t0=max(d["t0"], fala["t0"]), t1=d["t1"]) for p, d in zip(ps, dentro)]
     print(f"  aviso: transcritor deu {len(dentro)} palavras, o roteiro tem {len(ps)} ({fala['texto'][:40]}…): distribuo pelo tamanho")
     return distribuir(fala["texto"], fala["t0"], fala["t1"])
 
@@ -133,6 +142,10 @@ def main():
         if a.get("fala"):
             a["palavras"] = distribuir(a["fala"]["texto"], a["fala"]["t0"], a["fala"]["t1"]) if trans is None else palavras_do_ato(a["fala"], trans)
             legenda += frases(a)
+    cauda = r.get("cauda", 0)  # o último cartão fica na tela depois da última palavra (o fim escurece por cima)
+    if cauda:
+        tempo["atos"][-1]["t1"] = round(tempo["atos"][-1]["t1"] + cauda, 3)
+        tempo["total"] = round(tempo["total"] + cauda, 3)
     tempo["legenda"] = legenda
     tempo["ativos"] = str((pasta / "ativos").resolve())
     tempo["pecas"] = list(r.get("ativos", {}))

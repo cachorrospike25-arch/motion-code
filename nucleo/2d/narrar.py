@@ -39,7 +39,7 @@ def main():
         if n:
             p = cfg["personagens"][n.get("voz") or r.get("voz", "narrador")]  # um ato pode ter outra voz (o personagem que fala)
             texto = f"[{n.get('direcao') or p['direcao_base']}] {n.get('voz_texto', n['texto'])}"
-            tag = hashlib.sha1(json.dumps([cfg["modelo"], p, texto]).encode()).hexdigest()[:10]
+            tag = hashlib.sha1(json.dumps([cfg["modelo"], p, texto] + ([voz.provedor()] if voz.provedor() != "fish" else [])).encode()).hexdigest()[:10]  # trocar de provedor não reaproveita o cache
             destino = audio / f"{i:02d}_{tag}.mp3"
             if not destino.exists():
                 print(f"  narrando {i:02d}: {n['texto']}")

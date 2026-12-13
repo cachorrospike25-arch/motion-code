@@ -437,7 +437,7 @@ const NANDO_FORMAS = [ // silhueta em pedaços (cada um preenchido sozinho: a un
   (c) => { c.moveTo(6, -470); c.lineTo(108, -470); c.lineTo(76, -20); c.lineTo(24, -20); c.closePath(); },           // perna
   (c) => c.ellipse(-58, -12, 52, 20, 0, 0, 7), (c) => c.ellipse(58, -12, 52, 20, 0, 0, 7),                         // tênis
 ];
-function nandoCodigo(c, x, y, h, u, frio) {
+function nandoCodigo(c, x, y, h, u, frio, corrente = true) {
   if (!NANDO_C) NANDO_C = tela(500, 1100);
   const n = NANDO_C.getContext("2d"), cor = frio ? "rgba(150,190,255," : "rgba(255,170,90,";
   n.setTransform(1, 0, 0, 1, 0, 0); n.clearRect(0, 0, 500, 1100); n.translate(250, 1050);
@@ -450,14 +450,14 @@ function nandoCodigo(c, x, y, h, u, frio) {
   n.fillStyle = g; n.fillRect(-250, -1050, 500, 1100);
   n.globalCompositeOperation = "source-over";
   // corrente de ouro e o relógio: o que brilha nele
-  for (let i = 0; i <= 26; i++) {
+  if (corrente) for (let i = 0; i <= 26; i++) {
     const a = i / 26, px = lerp(-58, 58, a), py = -822 + Math.sin(a * Math.PI) * 92;
     const br = 0.55 + 0.45 * Math.max(0, Math.cos((a - ((u * 0.45) % 1.4)) * 9));
     n.fillStyle = `rgba(${235 + 20 * br},${222 + 26 * br},${165 + 60 * br},${0.6 + 0.4 * br})`; n.beginPath(); n.arc(px, py, 6.5, 0, 7); n.fill();
   }
   const cint = 0.5 + 0.5 * Math.sin(u * 2.1);
-  luz(n, 4, -735, 46, `rgba(250,240,200,${0.5 + 0.4 * cint})`);
-  luz(n, 112, -598, 30, `rgba(235,242,255,${0.4 + 0.5 * (1 - cint)})`);
+  if (corrente) luz(n, 4, -735, 46, `rgba(250,240,200,${0.5 + 0.4 * cint})`);
+  if (corrente) luz(n, 112, -598, 30, `rgba(235,242,255,${0.4 + 0.5 * (1 - cint)})`);
   const k = h / 1000;
   c.save(); c.translate(x, y); c.rotate(-0.06); c.scale(k, k); c.drawImage(NANDO_C, -250, -1050); c.restore();
 }

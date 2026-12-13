@@ -98,7 +98,7 @@ function legenda(c, t, y = 0.73) {
   const L = (TEMPO.legenda || []).find((l) => t >= l.t0 && t < l.t1);
   if (!L) return;
   c.setTransform(1, 0, 0, 1, 0, 0);
-  const nando = L.voz === "nando", tam = 62;
+  const nando = L.voz === "nando" || L.voz === "primo", tam = 62; // fala do outro personagem: legenda azul-clara
   c.font = `800 ${tam}px ${FONTE}`;
   const palavras = L.texto.split(" "), linhas = [];
   let atual = "";

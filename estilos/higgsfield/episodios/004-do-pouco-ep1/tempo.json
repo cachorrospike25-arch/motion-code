@@ -1,0 +1,1040 @@
+{
+ "fps": 30,
+ "formato": "9:16",
+ "atos": [
+  {
+   "cena": "alarme",
+   "entrada": null,
+   "t0": 0.0,
+   "t1": 3.631,
+   "fala": {
+    "t0": 0.5,
+    "t1": 3.281,
+    "texto": "Cinco e dez. O ônibus passa às cinco e quarenta.",
+    "voz": "davi"
+   },
+   "palavras": [
+    {
+     "w": "Cinco",
+     "t0": 0.5,
+     "t1": 0.76
+    },
+    {
+     "w": "e",
+     "t0": 0.76,
+     "t1": 0.88
+    },
+    {
+     "w": "dez.",
+     "t0": 0.88,
+     "t1": 1.06
+    },
+    {
+     "w": "O",
+     "t0": 1.3,
+     "t1": 1.46
+    },
+    {
+     "w": "ônibus",
+     "t0": 1.46,
+     "t1": 1.8
+    },
+    {
+     "w": "passa",
+     "t0": 1.8,
+     "t1": 2.1
+    },
+    {
+     "w": "às",
+     "t0": 2.1,
+     "t1": 2.32
+    },
+    {
+     "w": "cinco",
+     "t0": 2.32,
+     "t1": 2.52
+    },
+    {
+     "w": "e",
+     "t0": 2.52,
+     "t1": 2.68
+    },
+    {
+     "w": "quarenta.",
+     "t0": 2.68,
+     "t1": 3.22
+    }
+   ]
+  },
+  {
+   "cena": "onibus",
+   "entrada": null,
+   "t0": 3.631,
+   "t1": 7.224,
+   "fala": {
+    "t0": 3.931,
+    "t1": 6.874,
+    "texto": "Uma hora e meia de ônibus. Oito horas de estoque.",
+    "voz": "davi"
+   },
+   "palavras": [
+    {
+     "w": "Uma",
+     "t0": 3.931,
+     "t1": 4.1
+    },
+    {
+     "w": "hora",
+     "t0": 4.1,
+     "t1": 4.38
+    },
+    {
+     "w": "e",
+     "t0": 4.38,
+     "t1": 4.48
+    },
+    {
+     "w": "meia",
+     "t0": 4.48,
+     "t1": 4.74
+    },
+    {
+     "w": "de",
+     "t0": 4.74,
+     "t1": 4.92
+    },
+    {
+     "w": "ônibus.",
+     "t0": 4.92,
+     "t1": 5.52
+    },
+    {
+     "w": "Oito",
+     "t0": 5.74,
+     "t1": 5.94
+    },
+    {
+     "w": "horas",
+     "t0": 5.94,
+     "t1": 6.24
+    },
+    {
+     "w": "de",
+     "t0": 6.24,
+     "t1": 6.42
+    },
+    {
+     "w": "estoque.",
+     "t0": 6.42,
+     "t1": 6.86
+    }
+   ]
+  },
+  {
+   "cena": "saldo-fim",
+   "entrada": null,
+   "t0": 7.224,
+   "t1": 9.824,
+   "fala": {
+    "t0": 7.524,
+    "t1": 9.268,
+    "texto": "Dia vinte, e sobra isso.",
+    "voz": "davi"
+   },
+   "palavras": [
+    {
+     "w": "Dia",
+     "t0": 7.524,
+     "t1": 7.74
+    },
+    {
+     "w": "vinte,",
+     "t0": 7.74,
+     "t1": 8.16
+    },
+    {
+     "w": "e",
+     "t0": 8.16,
+     "t1": 8.4
+    },
+    {
+     "w": "sobra",
+     "t0": 8.4,
+     "t1": 8.72
+    },
+    {
+     "w": "isso.",
+     "t0": 8.72,
+     "t1": 9.1
+    }
+   ]
+  },
+  {
+   "cena": "laje",
+   "entrada": null,
+   "t0": 9.824,
+   "t1": 13.824,
+   "fala": {
+    "t0": 10.124,
+    "t1": 13.195,
+    "texto": "No aniversário da vó, meu primo Rafa sentou do meu lado.",
+    "voz": "davi"
+   },
+   "palavras": [
+    {
+     "w": "No",
+     "t0": 10.124,
+     "t1": 10.24
+    },
+    {
+     "w": "aniversário",
+     "t0": 10.24,
+     "t1": 10.78
+    },
+    {
+     "w": "da",
+     "t0": 10.78,
+     "t1": 10.92
+    },
+    {
+     "w": "vó,",
+     "t0": 10.92,
+     "t1": 11.16
+    },
+    {
+     "w": "meu",
+     "t0": 11.34,
+     "t1": 11.48
+    },
+    {
+     "w": "primo",
+     "t0": 11.48,
+     "t1": 11.78
+    },
+    {
+     "w": "Rafa",
+     "t0": 11.78,
+     "t1": 12.14
+    },
+    {
+     "w": "sentou",
+     "t0": 12.14,
+     "t1": 12.64
+    },
+    {
+     "w": "do",
+     "t0": 12.64,
+     "t1": 12.76
+    },
+    {
+     "w": "meu",
+     "t0": 12.76,
+     "t1": 12.9
+    },
+    {
+     "w": "lado.",
+     "t0": 12.9,
+     "t1": 13.18
+    }
+   ]
+  },
+  {
+   "cena": "rafa",
+   "entrada": null,
+   "t0": 13.824,
+   "t1": 16.424,
+   "fala": {
+    "t0": 14.124,
+    "t1": 15.756,
+    "texto": "E aí, Davi. Ainda no estoque?",
+    "voz": "primo"
+   },
+   "palavras": [
+    {
+     "w": "E",
+     "t0": 14.124,
+     "t1": 14.24
+    },
+    {
+     "w": "aí,",
+     "t0": 14.24,
+     "t1": 14.46
+    },
+    {
+     "w": "Davi.",
+     "t0": 14.52,
+     "t1": 14.8
+    },
+    {
+     "w": "Ainda",
+     "t0": 14.86,
+     "t1": 15.06
+    },
+    {
+     "w": "no",
+     "t0": 15.06,
+     "t1": 15.22
+    },
+    {
+     "w": "estoque?",
+     "t0": 15.22,
+     "t1": 15.72
+    }
+   ]
+  },
+  {
+   "cena": "davi",
+   "entrada": null,
+   "t0": 16.424,
+   "t1": 19.705,
+   "fala": {
+    "t0": 16.724,
+    "t1": 19.355,
+    "texto": "Fazer o quê. Pelo menos é carteira assinada.",
+    "voz": "davi"
+   },
+   "palavras": [
+    {
+     "w": "Fazer",
+     "t0": 16.724,
+     "t1": 17.06
+    },
+    {
+     "w": "o",
+     "t0": 17.06,
+     "t1": 17.16
+    },
+    {
+     "w": "quê.",
+     "t0": 17.16,
+     "t1": 17.32
+    },
+    {
+     "w": "Pelo",
+     "t0": 17.48,
+     "t1": 17.7
+    },
+    {
+     "w": "menos",
+     "t0": 17.7,
+     "t1": 18.1
+    },
+    {
+     "w": "é",
+     "t0": 18.1,
+     "t1": 18.28
+    },
+    {
+     "w": "carteira",
+     "t0": 18.28,
+     "t1": 18.74
+    },
+    {
+     "w": "assinada.",
+     "t0": 18.74,
+     "t1": 19.28
+    }
+   ]
+  },
+  {
+   "cena": "rafa-fala",
+   "entrada": null,
+   "t0": 19.705,
+   "t1": 24.808,
+   "fala": {
+    "t0": 20.005,
+    "t1": 24.458,
+    "texto": "Eu ganhava igual você. A diferença é que eu aprendi pra onde o dinheiro ia.",
+    "voz": "primo"
+   },
+   "palavras": [
+    {
+     "w": "Eu",
+     "t0": 20.005,
+     "t1": 20.12
+    },
+    {
+     "w": "ganhava",
+     "t0": 20.12,
+     "t1": 20.58
+    },
+    {
+     "w": "igual",
+     "t0": 20.58,
+     "t1": 20.84
+    },
+    {
+     "w": "você.",
+     "t0": 20.84,
+     "t1": 21.26
+    },
+    {
+     "w": "A",
+     "t0": 21.48,
+     "t1": 21.74
+    },
+    {
+     "w": "diferença",
+     "t0": 21.74,
+     "t1": 22.2
+    },
+    {
+     "w": "é",
+     "t0": 22.2,
+     "t1": 22.52
+    },
+    {
+     "w": "que",
+     "t0": 22.52,
+     "t1": 22.6
+    },
+    {
+     "w": "eu",
+     "t0": 22.6,
+     "t1": 22.68
+    },
+    {
+     "w": "aprendi",
+     "t0": 22.68,
+     "t1": 23.18
+    },
+    {
+     "w": "pra",
+     "t0": 23.18,
+     "t1": 23.38
+    },
+    {
+     "w": "onde",
+     "t0": 23.38,
+     "t1": 23.6
+    },
+    {
+     "w": "o",
+     "t0": 23.6,
+     "t1": 23.72
+    },
+    {
+     "w": "dinheiro",
+     "t0": 23.72,
+     "t1": 24.08
+    },
+    {
+     "w": "ia.",
+     "t0": 24.08,
+     "t1": 24.38
+    }
+   ]
+  },
+  {
+   "cena": "rafa-oferta",
+   "entrada": null,
+   "t0": 24.808,
+   "t1": 28.008,
+   "fala": {
+    "t0": 25.108,
+    "t1": 27.644,
+    "texto": "Te ensino. Uma hora por noite. Sete dias.",
+    "voz": "primo"
+   },
+   "palavras": [
+    {
+     "w": "Te",
+     "t0": 25.108,
+     "t1": 25.22
+    },
+    {
+     "w": "ensino.",
+     "t0": 25.22,
+     "t1": 25.66
+    },
+    {
+     "w": "Uma",
+     "t0": 25.66,
+     "t1": 25.88
+    },
+    {
+     "w": "hora",
+     "t0": 25.88,
+     "t1": 26.06
+    },
+    {
+     "w": "por",
+     "t0": 26.06,
+     "t1": 26.26
+    },
+    {
+     "w": "noite.",
+     "t0": 26.26,
+     "t1": 26.6
+    },
+    {
+     "w": "Sete",
+     "t0": 26.86,
+     "t1": 27.14
+    },
+    {
+     "w": "dias.",
+     "t0": 27.14,
+     "t1": 27.46
+    }
+   ]
+  },
+  {
+   "cena": "volta",
+   "entrada": null,
+   "t0": 28.008,
+   "t1": 31.479,
+   "fala": {
+    "t0": 28.408,
+    "t1": 31.129,
+    "texto": "Uma hora por noite... depois de oito no estoque.",
+    "voz": "davi"
+   },
+   "palavras": [
+    {
+     "w": "Uma",
+     "t0": 28.408,
+     "t1": 28.56
+    },
+    {
+     "w": "hora",
+     "t0": 28.56,
+     "t1": 28.82
+    },
+    {
+     "w": "por",
+     "t0": 28.82,
+     "t1": 29.02
+    },
+    {
+     "w": "noite...",
+     "t0": 29.02,
+     "t1": 29.48
+    },
+    {
+     "w": "depois",
+     "t0": 29.76,
+     "t1": 30.06
+    },
+    {
+     "w": "de",
+     "t0": 30.06,
+     "t1": 30.26
+    },
+    {
+     "w": "oito",
+     "t0": 30.26,
+     "t1": 30.52
+    },
+    {
+     "w": "no",
+     "t0": 30.52,
+     "t1": 30.66
+    },
+    {
+     "w": "estoque.",
+     "t0": 30.66,
+     "t1": 31.12
+    }
+   ]
+  },
+  {
+   "cena": "escolha-pouco",
+   "entrada": null,
+   "t0": 31.479,
+   "t1": 41.002,
+   "fala": {
+    "t0": 31.779,
+    "t1": 40.652,
+    "texto": "E aí, o que eu faço? Se você seguir, eu aprendo com o Rafa. Se curtir, continuo na CLT, do jeito que tá. Mais dez seguidores até amanhã, e eu começo.",
+    "voz": "davi"
+   },
+   "palavras": [
+    {
+     "w": "E",
+     "t0": 31.779,
+     "t1": 31.88
+    },
+    {
+     "w": "aí,",
+     "t0": 31.88,
+     "t1": 32.04
+    },
+    {
+     "w": "o",
+     "t0": 32.08,
+     "t1": 32.2
+    },
+    {
+     "w": "que",
+     "t0": 32.2,
+     "t1": 32.28
+    },
+    {
+     "w": "eu",
+     "t0": 32.28,
+     "t1": 32.38
+    },
+    {
+     "w": "faço?",
+     "t0": 32.38,
+     "t1": 32.76
+    },
+    {
+     "w": "Se",
+     "t0": 32.94,
+     "t1": 33.14
+    },
+    {
+     "w": "você",
+     "t0": 33.14,
+     "t1": 33.38
+    },
+    {
+     "w": "seguir,",
+     "t0": 33.38,
+     "t1": 33.72
+    },
+    {
+     "w": "eu",
+     "t0": 33.84,
+     "t1": 33.9
+    },
+    {
+     "w": "aprendo",
+     "t0": 33.9,
+     "t1": 34.26
+    },
+    {
+     "w": "com",
+     "t0": 34.26,
+     "t1": 34.4
+    },
+    {
+     "w": "o",
+     "t0": 34.4,
+     "t1": 34.56
+    },
+    {
+     "w": "Rafa.",
+     "t0": 34.56,
+     "t1": 34.84
+    },
+    {
+     "w": "Se",
+     "t0": 35.04,
+     "t1": 35.26
+    },
+    {
+     "w": "curtir,",
+     "t0": 35.26,
+     "t1": 35.66
+    },
+    {
+     "w": "continuo",
+     "t0": 35.8,
+     "t1": 36.24
+    },
+    {
+     "w": "na",
+     "t0": 36.24,
+     "t1": 36.34
+    },
+    {
+     "w": "CLT,",
+     "t0": 36.34,
+     "t1": 36.8
+    },
+    {
+     "w": "do",
+     "t0": 36.8,
+     "t1": 36.98
+    },
+    {
+     "w": "jeito",
+     "t0": 36.98,
+     "t1": 37.28
+    },
+    {
+     "w": "que",
+     "t0": 37.28,
+     "t1": 37.5
+    },
+    {
+     "w": "tá.",
+     "t0": 37.5,
+     "t1": 37.72
+    },
+    {
+     "w": "Mais",
+     "t0": 38.1,
+     "t1": 38.34
+    },
+    {
+     "w": "dez",
+     "t0": 38.34,
+     "t1": 38.5
+    },
+    {
+     "w": "seguidores",
+     "t0": 38.5,
+     "t1": 39.06
+    },
+    {
+     "w": "até",
+     "t0": 39.06,
+     "t1": 39.34
+    },
+    {
+     "w": "amanhã,",
+     "t0": 39.34,
+     "t1": 39.8
+    },
+    {
+     "w": "e",
+     "t0": 39.8,
+     "t1": 39.96
+    },
+    {
+     "w": "eu",
+     "t0": 39.96,
+     "t1": 40.08
+    },
+    {
+     "w": "começo.",
+     "t0": 40.08,
+     "t1": 40.54
+    }
+   ]
+  },
+  {
+   "cena": "final-pouco",
+   "entrada": null,
+   "t0": 41.002,
+   "t1": 47.602,
+   "fala": {
+    "t0": 41.302,
+    "t1": 44.8,
+    "texto": "O que o Rafa ensina tá no Não Perca Mais Tempo. Link na bio.",
+    "voz": "davi"
+   },
+   "palavras": [
+    {
+     "w": "O",
+     "t0": 41.302,
+     "t1": 41.38
+    },
+    {
+     "w": "que",
+     "t0": 41.38,
+     "t1": 41.48
+    },
+    {
+     "w": "o",
+     "t0": 41.48,
+     "t1": 41.56
+    },
+    {
+     "w": "Rafa",
+     "t0": 41.56,
+     "t1": 41.82
+    },
+    {
+     "w": "ensina",
+     "t0": 41.82,
+     "t1": 42.26
+    },
+    {
+     "w": "tá",
+     "t0": 42.26,
+     "t1": 42.46
+    },
+    {
+     "w": "no",
+     "t0": 42.46,
+     "t1": 42.58
+    },
+    {
+     "w": "Não",
+     "t0": 42.58,
+     "t1": 42.7
+    },
+    {
+     "w": "Perca",
+     "t0": 42.7,
+     "t1": 43.02
+    },
+    {
+     "w": "Mais",
+     "t0": 43.02,
+     "t1": 43.28
+    },
+    {
+     "w": "Tempo.",
+     "t0": 43.28,
+     "t1": 43.76
+    },
+    {
+     "w": "Link",
+     "t0": 43.94,
+     "t1": 44.26
+    },
+    {
+     "w": "na",
+     "t0": 44.26,
+     "t1": 44.42
+    },
+    {
+     "w": "bio.",
+     "t0": 44.42,
+     "t1": 44.7
+    }
+   ]
+  }
+ ],
+ "total": 47.602,
+ "legenda": [
+  {
+   "t0": 0.5,
+   "texto": "5h10",
+   "voz": "davi",
+   "t1": 1.3
+  },
+  {
+   "t0": 1.3,
+   "texto": "O ônibus passa às 5h40",
+   "voz": "davi",
+   "t1": 3.631
+  },
+  {
+   "t0": 3.931,
+   "texto": "1h30 de ônibus",
+   "voz": "davi",
+   "t1": 5.74
+  },
+  {
+   "t0": 5.74,
+   "texto": "8 horas de estoque",
+   "voz": "davi",
+   "t1": 7.224
+  },
+  {
+   "t0": 7.524,
+   "texto": "Dia 20",
+   "voz": "davi",
+   "t1": 8.16
+  },
+  {
+   "t0": 8.16,
+   "texto": "e sobra isso",
+   "voz": "davi",
+   "t1": 9.55
+  },
+  {
+   "t0": 10.124,
+   "texto": "No aniversário da vó",
+   "voz": "davi",
+   "t1": 11.34
+  },
+  {
+   "t0": 11.34,
+   "texto": "meu primo Rafa sentou",
+   "voz": "davi",
+   "t1": 12.64
+  },
+  {
+   "t0": 12.64,
+   "texto": "do meu lado",
+   "voz": "davi",
+   "t1": 13.63
+  },
+  {
+   "t0": 14.124,
+   "texto": "E aí",
+   "voz": "primo",
+   "t1": 14.52
+  },
+  {
+   "t0": 14.52,
+   "texto": "Davi",
+   "voz": "primo",
+   "t1": 14.86
+  },
+  {
+   "t0": 14.86,
+   "texto": "Ainda no estoque?",
+   "voz": "primo",
+   "t1": 16.17
+  },
+  {
+   "t0": 16.724,
+   "texto": "Fazer o quê",
+   "voz": "davi",
+   "t1": 17.48
+  },
+  {
+   "t0": 17.48,
+   "texto": "Pelo menos é carteira",
+   "voz": "davi",
+   "t1": 18.74
+  },
+  {
+   "t0": 18.74,
+   "texto": "assinada",
+   "voz": "davi",
+   "t1": 19.705
+  },
+  {
+   "t0": 20.005,
+   "texto": "Eu ganhava igual você",
+   "voz": "primo",
+   "t1": 21.48
+  },
+  {
+   "t0": 21.48,
+   "texto": "A diferença é que eu",
+   "voz": "primo",
+   "t1": 22.68
+  },
+  {
+   "t0": 22.68,
+   "texto": "aprendi pra onde",
+   "voz": "primo",
+   "t1": 23.6
+  },
+  {
+   "t0": 23.6,
+   "texto": "o dinheiro ia",
+   "voz": "primo",
+   "t1": 24.808
+  },
+  {
+   "t0": 25.108,
+   "texto": "Te ensino",
+   "voz": "primo",
+   "t1": 25.66
+  },
+  {
+   "t0": 25.66,
+   "texto": "Uma hora por noite",
+   "voz": "primo",
+   "t1": 26.86
+  },
+  {
+   "t0": 26.86,
+   "texto": "7 dias",
+   "voz": "primo",
+   "t1": 27.91
+  },
+  {
+   "t0": 28.408,
+   "texto": "Uma hora por noite",
+   "voz": "davi",
+   "t1": 29.76
+  },
+  {
+   "t0": 29.76,
+   "texto": "depois de oito",
+   "voz": "davi",
+   "t1": 30.52
+  },
+  {
+   "t0": 30.52,
+   "texto": "no estoque",
+   "voz": "davi",
+   "t1": 31.479
+  },
+  {
+   "t0": 31.779,
+   "texto": "E aí",
+   "voz": "davi",
+   "t1": 32.08
+  },
+  {
+   "t0": 32.08,
+   "texto": "o que eu faço?",
+   "voz": "davi",
+   "t1": 32.94
+  },
+  {
+   "t0": 32.94,
+   "texto": "Se você seguir",
+   "voz": "davi",
+   "t1": 33.84
+  },
+  {
+   "t0": 33.84,
+   "texto": "eu aprendo com o Rafa",
+   "voz": "davi",
+   "t1": 35.04
+  },
+  {
+   "t0": 35.04,
+   "texto": "Se curtir",
+   "voz": "davi",
+   "t1": 35.8
+  },
+  {
+   "t0": 35.8,
+   "texto": "continuo na CLT",
+   "voz": "davi",
+   "t1": 36.8
+  },
+  {
+   "t0": 36.8,
+   "texto": "do jeito que tá",
+   "voz": "davi",
+   "t1": 38.1
+  },
+  {
+   "t0": 38.1,
+   "texto": "Mais 10 seguidores",
+   "voz": "davi",
+   "t1": 39.06
+  },
+  {
+   "t0": 39.06,
+   "texto": "até amanhã",
+   "voz": "davi",
+   "t1": 39.8
+  },
+  {
+   "t0": 39.8,
+   "texto": "e eu começo",
+   "voz": "davi",
+   "t1": 40.99
+  },
+  {
+   "t0": 41.302,
+   "texto": "O que o Rafa ensina tá",
+   "voz": "davi",
+   "t1": 42.46
+  },
+  {
+   "t0": 42.46,
+   "texto": "no Não Perca Mais Tempo",
+   "voz": "davi",
+   "t1": 43.94
+  },
+  {
+   "t0": 43.94,
+   "texto": "Link na bio",
+   "voz": "davi",
+   "t1": 45.15
+  }
+ ],
+ "ativos": "/home/user/motion-code/estilos/higgsfield/episodios/004-do-pouco-ep1/ativos",
+ "pecas": [
+  "davi-ref",
+  "rafa-ref",
+  "quarto",
+  "onibus",
+  "mao-celular",
+  "laje",
+  "dupla",
+  "rafa-close",
+  "davi-close",
+  "aprende",
+  "estoque"
+ ]
+}

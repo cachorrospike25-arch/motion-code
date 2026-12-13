@@ -1,0 +1,168 @@
+[
+ {
+  "t": 0,
+  "som": "ambiente",
+  "ambiente": "casa",
+  "trilha": "toca",
+  "ato": 0,
+  "cena": "alarme"
+ },
+ {
+  "t": 0.05,
+  "som": "grave",
+  "ato": 0,
+  "cena": "alarme"
+ },
+ {
+  "t": 0.2,
+  "som": "vibra",
+  "ato": 0,
+  "cena": "alarme"
+ },
+ {
+  "t": 3.631,
+  "som": "ambiente",
+  "ambiente": "rua",
+  "trilha": "toca",
+  "ato": 1,
+  "cena": "onibus"
+ },
+ {
+  "t": 3.731,
+  "som": "titulo",
+  "ato": 1,
+  "cena": "onibus"
+ },
+ {
+  "t": 7.224,
+  "som": "ambiente",
+  "ambiente": "rua",
+  "trilha": "toca",
+  "ato": 2,
+  "cena": "saldo-fim"
+ },
+ {
+  "t": 7.274,
+  "som": "toque",
+  "ato": 2,
+  "cena": "saldo-fim"
+ },
+ {
+  "t": 8.4,
+  "som": "grave",
+  "ato": 2,
+  "cena": "saldo-fim"
+ },
+ {
+  "t": 9.824,
+  "som": "ambiente",
+  "ambiente": "rua",
+  "trilha": "toca",
+  "ato": 3,
+  "cena": "laje"
+ },
+ {
+  "t": 13.824,
+  "som": "ambiente",
+  "ambiente": "rua",
+  "trilha": "toca",
+  "ato": 4,
+  "cena": "rafa"
+ },
+ {
+  "t": 16.424,
+  "som": "ambiente",
+  "ambiente": "rua",
+  "trilha": "toca",
+  "ato": 5,
+  "cena": "davi"
+ },
+ {
+  "t": 19.705,
+  "som": "ambiente",
+  "ambiente": "rua",
+  "trilha": "toca",
+  "ato": 6,
+  "cena": "rafa-fala"
+ },
+ {
+  "t": 24.808,
+  "som": "ambiente",
+  "ambiente": "rua",
+  "trilha": "toca",
+  "ato": 7,
+  "cena": "rafa-oferta"
+ },
+ {
+  "t": 26.86,
+  "som": "soco",
+  "ato": 7,
+  "cena": "rafa-oferta"
+ },
+ {
+  "t": 28.008,
+  "som": "ambiente",
+  "ambiente": "rua",
+  "trilha": "toca",
+  "ato": 8,
+  "cena": "volta"
+ },
+ {
+  "t": 31.479,
+  "som": "grave",
+  "ato": 9,
+  "cena": "escolha-pouco"
+ },
+ {
+  "t": 31.479,
+  "som": "ambiente",
+  "ambiente": "silencio",
+  "trilha": "some",
+  "ato": 9,
+  "cena": "escolha-pouco"
+ },
+ {
+  "t": 33.38,
+  "som": "pop",
+  "ato": 9,
+  "cena": "escolha-pouco"
+ },
+ {
+  "t": 35.26,
+  "som": "pop",
+  "ato": 9,
+  "cena": "escolha-pouco"
+ },
+ {
+  "t": 38.34,
+  "som": "subida",
+  "ato": 9,
+  "cena": "escolha-pouco"
+ },
+ {
+  "t": 41.002,
+  "som": "ambiente",
+  "ambiente": "fim",
+  "trilha": "fora",
+  "ato": 10,
+  "cena": "final-pouco"
+ },
+ {
+  "t": 41.052,
+  "som": "grave",
+  "ato": 10,
+  "cena": "final-pouco"
+ },
+ {
+  "t": 42.4,
+  "som": "pop",
+  "ato": 10,
+  "cena": "final-pouco"
+ },
+ {
+  "t": 43.94,
+  "som": "pop",
+  "ato": 10,
+  "cena": "final-pouco"
+ }
+]

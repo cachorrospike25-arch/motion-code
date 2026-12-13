@@ -1,0 +1,204 @@
+{
+ "titulo": "DO POUCO — Episódio 1: O primo",
+ "variacao": "cinema",
+ "formato": "9:16",
+ "fps": 30,
+ "voz": "davi",
+ "respiro": 0.35,
+ "cauda": 1.6,
+ "mostrar": {
+  "Cinco e dez": "5h10",
+  "cinco e quarenta": "5h40",
+  "Uma hora e meia": "1h30",
+  "Oito horas": "8 horas",
+  "Dia vinte": "Dia 20",
+  "Sete dias": "7 dias",
+  "dez seguidores": "10 seguidores",
+  "Não Perca Mais Tempo": "Não Perca Mais Tempo"
+ },
+ "serie": {
+  "nome": "DO POUCO",
+  "episodio": 1,
+  "nota": "série interativa: o Davi começa do pouco, de CLT, e o público decide se ele aprende com o primo; história, nomes e rostos originais"
+ },
+ "voto": {
+  "seguir": "ele aprende com o primo",
+  "curtir": "ele continua na CLT do jeito que tá",
+  "meta": 10,
+  "regra": "antes de postar, ler followers_count no Windsor; 24 h depois, ler de novo. Subiu 10 ou mais: ep. 2 = o Davi começa a aprender com o Rafa. Senão: o Davi continua só na CLT.",
+  "leituras": []
+ },
+ "estilo_prompt": "Cinematic film still from a Brazilian drama film, photorealistic, shot on 35mm film, anamorphic lens, natural skin texture with pores, realistic faces and hands, subtle film grain, motivated practical light, cold teal and neutral white tones, no orange cast, shallow depth of field, low-income neighborhood on the outskirts of a Brazilian city. No text, no letters, no logos, no brand names, no watermark.",
+ "ativos": {
+  "davi-ref": {
+   "prompt": "Close-up portrait of Davi, a 19-year-old Brazilian young man, brown skin (pardo), short dark curly hair with a low fade, thin face, tired honest eyes, faint mustache, wearing a plain faded navy t-shirt, neutral expression, soft window light.",
+   "proporcao": "1:1",
+   "res": "2k"
+  },
+  "rafa-ref": {
+   "prompt": "Close-up portrait of Rafa, a 27-year-old Brazilian man, brown skin, short black hair neatly cut, short well-kept beard, calm confident half smile, wearing a simple plain dark green polo shirt, no jewelry, soft light.",
+   "proporcao": "1:1",
+   "res": "2k"
+  },
+  "quarto": {
+   "prompt": "Davi sitting on the edge of a single bed in a tiny bedroom before dawn, elbows on knees, looking down at a phone alarm glowing in his hand, blue pre-dawn light from a small window, work uniform shirt hanging on a chair, bare plastered wall. Wide shot, vertical frame.",
+   "refs": [
+    "davi-ref"
+   ],
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "onibus": {
+   "prompt": "Davi standing inside a crowded city bus at dawn, holding the overhead bar, head leaning on his arm, eyes half closed, other passengers blurred around him, cold daylight through the dirty window. Medium shot, vertical frame.",
+   "refs": [
+    "davi-ref"
+   ],
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "mao-celular": {
+   "prompt": "Close-up of a young brown-skinned man's hand holding a smartphone with a plain white screen, inside a dim bus at dusk, cold light. The screen is blank white.",
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "laje": {
+   "prompt": "A modest family birthday party on a rooftop concrete slab (laje) of an unfinished brick house at night, plastic chairs and a table with a small cake, white LED string lights, relatives chatting in the background out of focus, city lights of the hillside behind. Wide background plate, no main characters, vertical frame.",
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "dupla": {
+   "prompt": "Two cousins sitting side by side on plastic chairs at the edge of a rooftop slab at night during a family party: Davi on the left, tired, holding a soda cup; Rafa on the right, turned toward him, talking calmly. White string lights above, city lights behind. Medium two-shot, vertical frame.",
+   "refs": [
+    "davi-ref",
+    "rafa-ref"
+   ],
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "rafa-close": {
+   "prompt": "Over-the-shoulder close-up of Rafa talking at a night rooftop party, looking at someone just off camera, calm and sincere, white string light bokeh behind him, cool tones. Vertical frame.",
+   "refs": [
+    "rafa-ref"
+   ],
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "davi-close": {
+   "prompt": "Close-up of Davi listening at a night rooftop party, slightly embarrassed, looking down then up, white string light bokeh behind, cool tones. Vertical frame.",
+   "refs": [
+    "davi-ref"
+   ],
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "aprende": {
+   "prompt": "Davi at a small kitchen table late at night, studying from an old laptop and a notebook with handwritten notes, face lit by the cold laptop screen, focused. Vertical frame.",
+   "refs": [
+    "davi-ref"
+   ],
+   "proporcao": "9:16",
+   "res": "4k"
+  },
+  "estoque": {
+   "prompt": "Davi in a supermarket stockroom carrying a heavy cardboard box, wearing a work uniform, cold fluorescent light, exhausted, rows of shelves behind. Vertical frame.",
+   "refs": [
+    "davi-ref"
+   ],
+   "proporcao": "9:16",
+   "res": "4k"
+  }
+ },
+ "atos": [
+  {
+   "cena": "alarme",
+   "dura": 3.4,
+   "narracao": {
+    "texto": "Cinco e dez. O ônibus passa às cinco e quarenta.",
+    "em": 0.5
+   }
+  },
+  {
+   "cena": "onibus",
+   "dura": 3.4,
+   "narracao": {
+    "texto": "Uma hora e meia de ônibus. Oito horas de estoque.",
+    "em": 0.3
+   }
+  },
+  {
+   "cena": "saldo-fim",
+   "dura": 2.6,
+   "narracao": {
+    "texto": "Dia vinte, e sobra isso.",
+    "em": 0.3
+   }
+  },
+  {
+   "cena": "laje",
+   "dura": 4.0,
+   "narracao": {
+    "texto": "No aniversário da vó, meu primo Rafa sentou do meu lado.",
+    "em": 0.3
+   }
+  },
+  {
+   "cena": "rafa",
+   "dura": 2.6,
+   "narracao": {
+    "texto": "E aí, Davi. Ainda no estoque?",
+    "voz": "primo",
+    "em": 0.3
+   }
+  },
+  {
+   "cena": "davi",
+   "dura": 2.8,
+   "narracao": {
+    "texto": "Fazer o quê. Pelo menos é carteira assinada.",
+    "em": 0.3
+   }
+  },
+  {
+   "cena": "rafa-fala",
+   "dura": 4.6,
+   "narracao": {
+    "texto": "Eu ganhava igual você. A diferença é que eu aprendi pra onde o dinheiro ia.",
+    "voz": "primo",
+    "em": 0.3
+   }
+  },
+  {
+   "cena": "rafa-oferta",
+   "dura": 3.2,
+   "narracao": {
+    "texto": "Te ensino. Uma hora por noite. Sete dias.",
+    "voz": "primo",
+    "em": 0.3
+   }
+  },
+  {
+   "cena": "volta",
+   "dura": 3.4,
+   "narracao": {
+    "texto": "Uma hora por noite... depois de oito no estoque.",
+    "em": 0.4
+   }
+  },
+  {
+   "cena": "escolha-pouco",
+   "dura": 9.0,
+   "narracao": {
+    "texto": "E aí, o que eu faço? Se você seguir, eu aprendo com o Rafa. Se curtir, continuo na CLT, do jeito que tá. Mais dez seguidores até amanhã, e eu começo.",
+    "em": 0.3
+   }
+  },
+  {
+   "cena": "final-pouco",
+   "dura": 5.0,
+   "narracao": {
+    "texto": "O que o Rafa ensina tá no Não Perca Mais Tempo. Link na bio.",
+    "em": 0.3
+   }
+  }
+ ]
+}

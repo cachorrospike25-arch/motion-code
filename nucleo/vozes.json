@@ -76,6 +76,26 @@
     "voz": "pm_santa",
     "velocidade": 1.0
    }
+  },
+  "davi": {
+   "nome": "Davi (Higgsfield cinema, DO POUCO): narra em primeira pessoa e fala com o primo",
+   "voz": "4a9b52e008734c5692b729021661da61",
+   "voz_origem": "Fish: Jovem Carioca (provisória, 13/12/2026)",
+   "direcao_base": "rapaz de 19 anos, cansado, voz baixa e sincera, fala para a câmera como quem desabafa; sotaque brasileiro, pronúncia do Brasil, nunca de Portugal",
+   "kokoro": {
+    "voz": "pm_santa",
+    "velocidade": 1.0
+   }
+  },
+  "primo": {
+   "nome": "Rafa, o primo (Higgsfield cinema, DO POUCO)",
+   "voz": "9fe4f4fa709f4869ab5b681eadbebae0",
+   "voz_origem": "Fish: provisória (13/12/2026)",
+   "direcao_base": "homem de 27 anos, calmo e seguro, fala baixo e direto, tom de conselho de família, sem pose; sotaque brasileiro, pronúncia do Brasil, nunca de Portugal",
+   "kokoro": {
+    "voz": "pm_alex",
+    "velocidade": 1.0
+   }
   }
  },
  "alternativas": {

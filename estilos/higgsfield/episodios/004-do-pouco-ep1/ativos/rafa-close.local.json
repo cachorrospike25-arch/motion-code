@@ -1,0 +1,8 @@
+{
+ "modelo": "z_image_turbo-Q4_K",
+ "prompt": "Over-the-shoulder close-up of Rafa talking at a night rooftop party, looking at someone just off camera, calm and sincere, white string light bokeh behind him, cool tones. Vertical frame. Characters: Rafa, a 27-year-old Brazilian man, brown skin, short black hair neatly cut, short well-kept beard, calm confident half smile, wearing a simple plain dark green polo shirt, no jewelry. Cinematic film still from a Brazilian drama film, photorealistic, shot on 35mm film, anamorphic lens, natural skin texture with pores, realistic faces and hands, subtle film grain, motivated practical light, cold teal and neutral white tones, no orange cast, shallow depth of field, low-income neighborhood on the outskirts of a Brazilian city. No text, no letters, no logos, no brand names, no watermark.",
+ "w": 576,
+ "h": 1024,
+ "seed": 41757,
+ "passos": 8
+}

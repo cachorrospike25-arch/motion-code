@@ -1,0 +1,8 @@
+{
+ "modelo": "z_image_turbo-Q4_K",
+ "prompt": "Two cousins sitting side by side on plastic chairs at the edge of a rooftop slab at night during a family party: Davi on the left, tired, holding a soda cup; Rafa on the right, turned toward him, talking calmly. White string lights above, city lights behind. Medium two-shot, vertical frame. Characters: Davi, a 19-year-old Brazilian young man, brown skin (pardo), short dark curly hair with a low fade, thin face, tired honest eyes, faint mustache, wearing a plain faded navy t-shirt. Rafa, a 27-year-old Brazilian man, brown skin, short black hair neatly cut, short well-kept beard, calm confident half smile, wearing a simple plain dark green polo shirt, no jewelry. Cinematic film still from a Brazilian drama film, photorealistic, shot on 35mm film, anamorphic lens, natural skin texture with pores, realistic faces and hands, subtle film grain, motivated practical light, cold teal and neutral white tones, no orange cast, shallow depth of field, low-income neighborhood on the outskirts of a Brazilian city. No text, no letters, no logos, no brand names, no watermark.",
+ "w": 576,
+ "h": 1024,
+ "seed": 20602,
+ "passos": 8
+}

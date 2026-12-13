@@ -1,0 +1,8 @@
+{
+ "modelo": "z_image_turbo-Q4_K",
+ "prompt": "A modest family birthday party on a rooftop concrete slab (laje) of an unfinished brick house at night, plastic chairs and a table with a small cake, white LED string lights, relatives chatting in the background out of focus, city lights of the hillside behind. Wide background plate, no main characters, vertical frame. Cinematic film still from a Brazilian drama film, photorealistic, shot on 35mm film, anamorphic lens, natural skin texture with pores, realistic faces and hands, subtle film grain, motivated practical light, cold teal and neutral white tones, no orange cast, shallow depth of field, low-income neighborhood on the outskirts of a Brazilian city. No text, no letters, no logos, no brand names, no watermark.",
+ "w": 576,
+ "h": 1024,
+ "seed": 60010,
+ "passos": 8
+}

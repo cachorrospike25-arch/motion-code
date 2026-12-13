@@ -1,0 +1,8 @@
+{
+ "modelo": "z_image_turbo-Q4_K",
+ "prompt": "Davi in a supermarket stockroom carrying a heavy cardboard box, wearing a work uniform, cold fluorescent light, exhausted, rows of shelves behind. Vertical frame. Characters: Davi, a 19-year-old Brazilian young man, brown skin (pardo), short dark curly hair with a low fade, thin face, tired honest eyes, faint mustache, wearing a plain faded navy t-shirt. Cinematic film still from a Brazilian drama film, photorealistic, shot on 35mm film, anamorphic lens, natural skin texture with pores, realistic faces and hands, subtle film grain, motivated practical light, cold teal and neutral white tones, no orange cast, shallow depth of field, low-income neighborhood on the outskirts of a Brazilian city. No text, no letters, no logos, no brand names, no watermark.",
+ "w": 576,
+ "h": 1024,
+ "seed": 90411,
+ "passos": 8
+}

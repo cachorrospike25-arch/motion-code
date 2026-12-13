@@ -11,6 +11,13 @@ function foto(c, u, nome, o = {}) {
   c.translate((o.deriva ?? 0) * u, 0);
   cobrir(c, img, o.folga ?? 1.1);
   c.restore();
+  if (o.noite) { // a foto saiu clara demais: escurece para a hora da cena e acende a tela (celular, notebook) onde ela está
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalCompositeOperation = "multiply"; c.fillStyle = `rgba(${o.noiteCor || "70,92,140"},1)`; c.globalAlpha = o.noite; c.fillRect(0, 0, W, H);
+    c.globalAlpha = 1; c.globalCompositeOperation = "source-over";
+    if (o.tela) { const pisca = 0.9 + 0.1 * Math.sin(u * 3.1); luz(c, o.tela[0] * W, o.tela[1] * H, o.tela[2] * W, AZUL + (0.5 * pisca) + ")"); }
+    c.restore();
+  }
   return true;
 }
 function escurece(c, a) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = `rgba(0,0,0,${a})`; c.fillRect(0, 0, W, H); c.restore(); }
@@ -126,7 +133,7 @@ Object.assign(CENAS, {
     ambiente: "casa",
     sons: () => [{ t: 0.05, som: "grave" }, { t: 0.2, som: "vibra" }],
     desenha(c, u) {
-      if (!foto(c, u, "quarto", { zoom: 1.02, vel: 0.014, cy: 0.55 })) {
+      if (!foto(c, u, "quarto", { zoom: 1.02, vel: 0.014, cy: 0.55, noite: 1, tela: [0.12, 0.84, 0.5] })) {
         c.save(); camera(c, u, { zoom: 1 + u * 0.02, cy: 0.5 });
         quarto(c, u, true);
         const g = geoCel(W * 0.5, H * 0.5, W * 0.56);
@@ -220,8 +227,8 @@ Object.assign(CENAS, {
       const m = this.marcas(d);
       // esquerda: estudando à noite (SEGUE); direita: o estoque (CURTE)
       const A = OFF[0].getContext("2d"), B = OFF[1].getContext("2d");
-      for (const [cc, f] of [[A, (q) => { if (!foto(q, u, "aprende", { zoom: 1.06, vel: 0.01 })) { onibusCodigo(q, u + 4, true); } }],
-                             [B, (q) => { if (!foto(q, u, "estoque", { zoom: 1.1, vel: 0.006 })) { lajeCodigo(q, u + 6); } }]]) {
+      for (const [cc, f] of [[A, (q) => { if (!foto(q, u, "aprende", { zoom: 1.06, vel: 0.01, cx: 0.64, cy: 0.42, noite: 0.45, tela: [0.2, 0.86, 0.6] })) { onibusCodigo(q, u + 4, true); } }],
+                             [B, (q) => { if (!foto(q, u, "estoque", { zoom: 1.1, vel: 0.006, cx: 0.66, cy: 0.42 })) { lajeCodigo(q, u + 6); } }]]) {
         cc.setTransform(1, 0, 0, 1, 0, 0); cc.globalCompositeOperation = "source-over"; cc.filter = "none"; cc.fillStyle = "#000"; cc.fillRect(0, 0, W, H); f(cc);
       }
       B.setTransform(1, 0, 0, 1, 0, 0); B.globalCompositeOperation = "saturation"; B.fillStyle = "rgba(128,128,128,0.55)"; B.fillRect(0, 0, W, H); B.globalCompositeOperation = "source-over";

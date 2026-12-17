@@ -21,6 +21,7 @@ Origem: um reel que o Macks mandou em 05/12/2026 (link do Instagram, inacessíve
 | `004-cento-e-noventa` (4ª noite: a cidade pula de 135 para 190, notificações com os nomes de quem pediu para entrar (Lucas, Ana Clara, Isa, Yasmim), o Apagador dá ré sem desligar o motor, ideia da Luana (perfil do Tito), meta 190/200; o balão do Tito rola de 135 para 190 junto com o +55; 44,3 s, cartão do produto) | postado (06/12/2026, instagram.com/reel/Dgnj-3RNSeW) |
 | `005-o-onibus` (5ª manhã: o Tito dorme com 190 e acorda com 192 (dado real), a Naara dentista pede pra morar na cidade, o ônibus "SÓ +50" que barrou o Tito no 001 para, ele embarca e aparece na janela; meta 192/200; 46,5 s, cartão do produto) | postado (07/12/2026, instagram.com/reel/DgpPYXlhd0A) |
 | `006-duzentos-e-catorze` (6ª manhã, dia do lançamento do curso: o Tito precisava de 8 pra 200 e acorda com 214 (dado real de 12/12, eram 192), notificação "+22"; olha pro Café VIP "SÓ +1.000"; meta PRO CAFÉ VIP 214/1000; apelo único COMENTA SUBIU + "manda pra alguém que tá começando do zero"; final do curso "abre hoje"; 35,7 s) | postado (12/12/2026, media 18103447316155263) |
+| `007-duzentos-e-dez` (7ª manhã: o Tito tinha 214 e acorda com 210 (dado real de 17/12/2026), o balão cai piscando vermelho e a notificação mostra "-4"; "Dói? Dói. Mas 210 continuam aqui": a multidão entra e ele decide cuidar de quem ficou; meta PRO CAFÉ VIP 210/1000; apelo único COMENTA FIQUEI + "manda pra quem não desiste fácil"; final do curso "já está aberto"; 33,5 s; feito e postado sem revisão prévia, por autorização do Macks) | postado (17/12/2026, media 17884249056632057) |
 
 ## Como roda (de dentro desta pasta)
 
@@ -37,7 +38,7 @@ Do 002 em diante: `cena.beto.modo: "contorno"` (Beto em giz, só a borda de fora
 
 ## Ideias para os próximos
 
-- **🔥 O NÚMERO EM CIMA DA CABEÇA DO TITO É O NÚMERO REAL DE SEGUIDORES DO @fora_do_roteiroai** (ordem do Macks, 06/12/2026). O Tito é o próprio perfil: cada pessoa nova que segue vira número na cabeça dele. Antes de cada episódio, ler o `followers_count` do Instagram e pôr em `cena.tito.num`; quando o episódio conta os seguidores novos, o evento `tito_num` (`de`, `para`, `em`) rola o balão do Tito do número antigo para o novo (0,5 s, cresce e pisca verde). Nunca deixar o Tito com "1" quando o perfil já tem mais.
+- **🔥 O NÚMERO EM CIMA DA CABEÇA DO TITO É O NÚMERO REAL DE SEGUIDORES DO @fora_do_roteiroai** (ordem do Macks, 06/12/2026). O Tito é o próprio perfil: cada pessoa nova que segue vira número na cabeça dele. Antes de cada episódio, ler o `followers_count` do Instagram e pôr em `cena.tito.num`; quando o episódio conta os seguidores novos, o evento `tito_num` (`de`, `para`, `em`) rola o balão do Tito do número antigo para o novo (0,5 s, cresce e pisca verde; se o número cai, pisca vermelho, rola para baixo e toca uma batida grave). `notifica` com `mais` começando por "-" fica vermelho. Nunca deixar o Tito com "1" quando o perfil já tem mais.
 - Série: o número do Tito acompanha o perfil (próximo episódio mostra quanto subiu com os comentários "SUBIU"; os nomes de quem comentou podem aparecer como balões).
 - 003: a noite em que o Apagador volta (o nome mais comentado no 002 vira o próximo personagem com 0).
 

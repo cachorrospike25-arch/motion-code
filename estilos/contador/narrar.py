@@ -101,6 +101,11 @@ def mixar(voz, eventos, dur):
         if k == "numeros":
             for j in range(8): poe(pop(0.1), t + 0.07 * j, 0.45)
         elif k in ("pulsa", "pulsa_tito"): poe(pop(0.14), t, 0.5)
+        elif k == "tito_num":  # balão rola: queda é uma batida grave, subida é o arpejo
+            try: cai = float(str(e.get("para"))) < float(str(e.get("de")))
+            except ValueError: cai = False
+            if cai: poe(tum(60, 0.45), t + 0.5, 0.9)
+            else: poe(sobe(), t + 0.3, 0.5)
         elif k == "placa": poe(ding(), t, 0.35)
         elif k == "onibus":
             poe(ronco(1.8, 55, 2), t, 0.5); poe(pssh(), t + 1.55, 0.5); poe(pop(0.1), t + 1.7, 0.5)

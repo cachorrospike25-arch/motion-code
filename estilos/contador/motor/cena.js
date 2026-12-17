@@ -184,16 +184,16 @@ function pessoa(p, t) {
   g.restore(); g.restore();
 }
 // contador em cima da cabeça
-function contador(x, y, num, { esc = 1, cinza = false, rolar = null, flash = 0 } = {}) {
+function contador(x, y, num, { esc = 1, cinza = false, rolar = null, flash = 0, cai = false } = {}) {
   if (esc <= 0.01) return; g.save(); g.translate(x, y); g.scale(esc, esc);
   const tam = 46, w = Math.max(116, largura(num, tam) + 84);
   caixa(-w / 2 + 4, -32, w, 70, 35, "rgba(20,20,40,.25)", 0);
-  caixa(-w / 2, -38, w, 70, 35, cinza ? "#c3c5cc" : (flash ? mixCor("#ffffff", "#7dffa8", flash) : "#ffffff"), 5);
+  caixa(-w / 2, -38, w, 70, 35, cinza ? "#c3c5cc" : (flash ? mixCor("#ffffff", cai ? "#ff8a8a" : "#7dffa8", flash) : "#ffffff"), 5);
   // ícone de pessoa
   const ix = -w / 2 + 34, cc = cinza ? "#7c7f8a" : "#e8506e"; circ(ix, -12, 9, cc, 0); g.fillStyle = cc; rr(ix - 14, 0, 28, 16, 8); g.fill();
   g.beginPath(); g.moveTo(-10, 30); g.lineTo(0, 44); g.lineTo(10, 30); forma(cinza ? "#c3c5cc" : "#fff", 0); g.lineWidth = 5; g.strokeStyle = OUT; g.beginPath(); g.moveTo(-10, 32); g.lineTo(0, 44); g.lineTo(10, 32); g.stroke();
   const tx = 16, cor = cinza ? "#6b6e78" : OUT;
-  if (rolar) { g.save(); rr(-w / 2 + 56, -34, w - 64, 62, 20); g.clip(); const k = easeOut(rolar.k); texto(rolar.de, tx, -2 - k * 70, tam, cor); texto(rolar.para, tx, -2 + (1 - k) * 70, tam, OUT); g.restore(); }
+  if (rolar) { g.save(); rr(-w / 2 + 56, -34, w - 64, 62, 20); g.clip(); const k = easeOut(rolar.k), d = cai ? -1 : 1; texto(rolar.de, tx, -2 - d * k * 70, tam, cor); texto(rolar.para, tx, -2 + d * (1 - k) * 70, tam, OUT); g.restore(); }
   else texto(num, tx, -2, tam, cor);
   g.restore();
 }
@@ -368,7 +368,7 @@ function notifica(e, t) {
   const av = g.createLinearGradient(-380, -40, -290, 40); av.addColorStop(0, "#ffb347"); av.addColorStop(1, "#e8506e"); circ(-330, -3, 52, av, 5);
   g.fillStyle = "#fff"; g.beginPath(); g.moveTo(-330, 22); g.bezierCurveTo(-370, -4, -356, -40, -330, -18); g.bezierCurveTo(-304, -40, -290, -4, -330, 22); g.fill();
   texto(e.nome || "alguém", -250, -30, 46, OUT, { align: "left", fam: "Fredoka", peso: 700 }); texto(e.texto || "começou a seguir", -250, 24, 40, "#5a5e70", { align: "left", fam: "Fredoka", peso: 600 });
-  texto(e.mais || "+1", 360, -2, 72, "#21b15a", { stroke: OUT, lw: 0 });
+  texto(e.mais || "+1", 360, -2, 72, String(e.mais || "").startsWith("-") ? "#e0303f" : "#21b15a", { stroke: OUT, lw: 0 });
   g.restore();
 }
 function meta(t) {
@@ -491,9 +491,9 @@ function titoCor(c, t, cont) {
   // o número do Tito é o número real de seguidores do perfil: evento "tito_num" {de, para} rola o contador
   let num = titoNum(t), op = { esc: 1 };
   ev("tito_num").forEach(e => {
-    const k = (t - e.t) / 0.5;
-    if (k >= 1) { num = String(e.para); const f = clamp(1 - (t - e.t - 0.5) / 1.2); if (f > 0) op = { esc: 1 + 0.18 * f, flash: f }; }
-    else if (k >= 0) { op = { esc: 1 + 0.18 * easeOut(k), flash: 1, rolar: { de: String(e.de || num), para: String(e.para), k } }; num = String(e.para); }
+    const k = (t - e.t) / 0.5, cai = parseFloat(e.para) < parseFloat(e.de || num); // queda: pisca vermelho e rola para baixo
+    if (k >= 1) { num = String(e.para); const f = clamp(1 - (t - e.t - 0.5) / 1.2); if (f > 0) op = { esc: 1 + 0.18 * f, flash: f, cai }; }
+    else if (k >= 0) { op = { esc: 1 + 0.18 * easeOut(k), flash: 1, cai, rolar: { de: String(e.de || num), para: String(e.para), k } }; num = String(e.para); }
   });
   // embarca: o Tito anda até a porta do ônibus e some lá dentro (reaparece na janela, em onibus())
   const em = ev("embarca").find(e => (e.quem || "tito") === "tito");

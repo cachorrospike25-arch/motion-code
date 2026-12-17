@@ -1,0 +1,242 @@
+{
+ "titulo": "Duzentos e dez",
+ "cena": {
+  "beto": {
+   "x": 300,
+   "cor": true,
+   "num": "1",
+   "v": {
+    "pele": "#c98a5e",
+    "cor": "#4fb6e8",
+    "calca": "#2f3550",
+    "cabelo": "careca"
+   }
+  },
+  "lia": {
+   "x": 520,
+   "fixo": true,
+   "num": "1,2K",
+   "v": {
+    "pele": "#f2c29b",
+    "cor": "#ff6fae",
+    "calca": "#2f3a6b",
+    "cabelo": "longo",
+    "cabCor": "#7a3b1e"
+   }
+  },
+  "tito": {
+   "x": 800,
+   "cor": true,
+   "fixo": true,
+   "num": "214",
+   "v": {
+    "pele": "#e9b48c",
+    "cor": "#ff7a3d",
+    "calca": "#3b4a8f",
+    "cabelo": "topete",
+    "cabCor": "#4a2c1a"
+   }
+  },
+  "multidao": {
+   "n": 14
+  },
+  "passantes": []
+ },
+ "falas": [
+  {
+   "texto": "O Tito tinha 214 seguidores. Acordou com 210.",
+   "destaque": [
+    "214",
+    "210."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "numeros",
+     "em": 0
+    },
+    {
+     "tipo": "camera",
+     "x": 700,
+     "y": 1180,
+     "z": 1.25,
+     "em": 0,
+     "dura": 0.01
+    },
+    {
+     "tipo": "tito_num",
+     "de": "214",
+     "para": "210",
+     "em": -1.3
+    },
+    {
+     "tipo": "notifica",
+     "nome": "210 seguidores",
+     "texto": "eram 214",
+     "mais": "-4",
+     "em": -1.3,
+     "dura": 2.8
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "choque",
+     "em": -1.0
+    }
+   ],
+   "voz": "O Tito tinha duzentos e catorze seguidores. Acordou com duzentos e dez."
+  },
+  {
+   "texto": "Caiu quatro. Ninguém avisou.",
+   "destaque": [
+    "quatro.",
+    "Ninguém"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "triste",
+     "em": 0.3
+    },
+    {
+     "tipo": "camera",
+     "x": 760,
+     "y": 1220,
+     "z": 1.4,
+     "em": 0.1,
+     "dura": 1.6
+    }
+   ]
+  },
+  {
+   "texto": "Dói? Dói. Mas 210 continuam aqui.",
+   "destaque": [
+    "Dói.",
+    "210",
+    "aqui."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "camera",
+     "x": 540,
+     "y": 1090,
+     "z": 1.0,
+     "em": 0.8,
+     "dura": 1.2
+    },
+    {
+     "tipo": "multidao",
+     "em": 0.9
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "neutro",
+     "em": 1.2
+    }
+   ],
+   "voz": "Dói? Dói. Mas duzentos e dez continuam aqui."
+  },
+  {
+   "texto": "Então o Tito decidiu: em vez de correr atrás de quem saiu, cuidar de quem ficou.",
+   "destaque": [
+    "saiu,",
+    "ficou."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "feliz",
+     "em": 1.0
+    },
+    {
+     "tipo": "acena",
+     "quem": "tito",
+     "em": -1.6,
+     "dura": 1.6
+    },
+    {
+     "tipo": "acena",
+     "quem": "beto",
+     "em": -1.3,
+     "dura": 1.4
+    },
+    {
+     "tipo": "acena",
+     "quem": "lia",
+     "em": -1.1,
+     "dura": 1.4
+    }
+   ]
+  },
+  {
+   "texto": "O Café VIP ficou quatro passos mais longe. Ele segue andando.",
+   "destaque": [
+    "Café",
+    "VIP",
+    "andando."
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "meta",
+     "rotulo": "PRO CAFÉ VIP",
+     "atual": 210,
+     "total": 1000,
+     "marca": "1K",
+     "em": 0.3
+    }
+   ],
+   "voz": "O Café Vip ficou quatro passos mais longe. Ele segue andando."
+  },
+  {
+   "texto": "Comenta FIQUEI se você é um dos 210 e manda pra quem não desiste fácil.",
+   "destaque": [
+    "FIQUEI",
+    "210",
+    "manda"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "fim",
+     "titulo": "OS 210 FICARAM",
+     "linha": "COMENTA FIQUEI",
+     "em": 0.2
+    }
+   ],
+   "voz": "Comenta fiquei se você é um dos duzentos e dez e manda pra quem não desiste fácil."
+  },
+  {
+   "texto": "Com dinheiro é igual: quando cai, cuida do que ficou. O curso Não Perca Mais Tempo, de investimentos e mentoria, já está aberto. Link na bio.",
+   "destaque": [
+    "dinheiro",
+    "ficou.",
+    "Não",
+    "Perca",
+    "Mais",
+    "Tempo,",
+    "aberto."
+   ],
+   "pausa": 0.6,
+   "eventos": [
+    {
+     "tipo": "produto",
+     "titulo": "E O SEU DINHEIRO?",
+     "itens": [
+      "CURSO NÃO PERCA MAIS TEMPO",
+      "INVESTIMENTOS + MENTORIA",
+      "JÁ ESTÁ ABERTO"
+     ],
+     "linha": "LINK NA BIO",
+     "em": 0.2
+    }
+   ]
+  }
+ ]
+}

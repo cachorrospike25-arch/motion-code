@@ -19,6 +19,8 @@ function anima(tipo, t, base, campo = "valor") {
   return v;
 }
 const hpEm = t => anima("hp", t, C.hud.hp), hpMaxEm = t => anima("hp", t, C.hud.hpMax, "max");
+const mpEm = t => anima("mp", t, C.hud.mp || 0), mpMaxEm = t => anima("mp", t, C.hud.mpMax || 0, "max");
+function classeDe(id, t) { const e = ult("classe", t, e => e.quem === id); return e ? e.valor : PERS[id].classe; }
 const xpEm = t => anima("xp", t, C.hud.xp), xpMaxEm = t => { const e = ult("xp", t, e => e.max != null); return e ? e.max : C.hud.xpMax; };
 function hpGoblin(t, id) {
   let v = MONS[id].hp;
@@ -188,8 +190,10 @@ function goblin(x, y, o) {
   let L = goblinPartes(o);
   if (o.silhueta) L = L.map(p => [p[0] === "#ffd84a" ? "#ff3040" : p[0] === "#d1283a" ? "#ff3040" : "#0d0a12", ...p.slice(1)]);
   if (o.branco) L = L.map(p => ["#ffffff", ...p.slice(1)]);
+  if (o.fantasma) L = L.map(p => [p[0] === "#ffd84a" ? "#ffffff" : p[0] === "#d1283a" ? "#e6d6ff" : ["#4a8a30", "#3a6a24", "#5a3418", OL].includes(p[0]) ? "#5a2a7a" : p[0] === "#ffffff" ? "#e6d6ff" : ROXO, ...p.slice(1)]);
+  if (o.espelho) L = L.map(p => [p[0], -p[1] - p[3], ...p.slice(2)]);
   if (o.sombra !== false && !o.silhueta) { g.fillStyle = "rgba(0,0,0,.35)"; g.fillRect(Math.round(x - 8), Math.round(o.chao ?? y), 16, 2); }
-  partes(L, Math.round(x), Math.round(y), g, o.silhueta ? "#0d0a12" : o.branco ? "#ffffff" : OL);
+  partes(L, Math.round(x), Math.round(y), g, o.silhueta ? "#0d0a12" : o.branco ? "#ffffff" : o.fantasma ? "#2a1438" : OL);
 }
 function bonecoDeitado(ap, x, y, o) {
   t2.clearRect(0, 0, 32, 32); boneco(ap, 16, 28, { ...o, sombra: false, anda: false }, t2);
@@ -223,7 +227,7 @@ function hudRPG(t) {
   cx.fillStyle = pisca ? "#ffffff" : OURO; chanfro(bx, 140, wl, 40, 4);
   txt(lv, bx + 12, 171, { f: "P2", tam: 22, cor: OL, sombra: false });
   const gl = Math.floor(t * 7) % 9 === 0;
-  txt("CLASSE " + eu.classe, bx + wl + 22 + (gl ? 6 : 0), 172, { f: "P2", tam: 20, cor: gl ? "#7cf0ff" : "#d9b3ff", sd: 2 });
+  txt("CLASSE " + classeDe(eu.id, t), bx + wl + 22 + (gl ? 6 : 0), 172, { f: "P2", tam: 20, cor: gl ? "#7cf0ff" : "#d9b3ff", sd: 2 });
   // HP
   const hp = hpEm(t), hm = hpMaxEm(t), k = hp / hm, baixo = k <= 0.2, pis = baixo && Math.floor(t * 4) % 2 === 0;
   txt("HP", 218, 222, { f: "P2", tam: 20, cor: "#ff8a96", sd: 2 });
@@ -236,12 +240,13 @@ function hudRPG(t) {
   txt(Math.round(xp) + "/" + xm, 672, 272, { f: "P2", tam: 18 });
   // MP (vazio: ainda sem classe)
   txt("MP", 862, 222, { f: "P2", tam: 20, cor: "#8ad0ff", sd: 2 });
-  barra(916, 196, 112, 28, (C.hud.mp || 0) / Math.max(1, C.hud.mpMax || 1), AZUL, 4);
-  txt((C.hud.mp || 0) + "/" + (C.hud.mpMax || 0), 1028, 272, { f: "P2", tam: 18, al: "right", cor: "#8a94c8" });
+  const mp = mpEm(t), mpm = mpMaxEm(t);
+  barra(916, 196, 112, 28, mp / Math.max(1, mpm), AZUL, 4);
+  txt(Math.round(mp) + "/" + Math.round(mpm), 1028, 272, { f: "P2", tam: 18, al: "right", cor: "#8a94c8" });
 }
 function painelSistema(t, e) {
   const k = t - e.t, fimK = (e.dura || 2) - k;
-  const abre = passo(k / 0.2, 4) * (fimK < 0.2 ? passo(fimK / 0.2, 4) : 1); if (abre <= 0) return;
+  const abre = (e.pronto ? 1 : passo(k / 0.2, 4)) * (fimK < 0.2 ? passo(fimK / 0.2, 4) : 1); if (abre <= 0) return;
   const n = (e.linhas || []).length, w = 940, h0 = 140 + n * 66, x = (W - w) / 2, y0 = e.y || 360, h = Math.round(h0 * abre);
   const gl = e.glitch && Math.floor(t * 14) % 4 === 0, dx = gl ? Math.round((rng(Math.floor(t * 30))() * 2 - 1) * 3) * 8 : 0;
   const perigo = e.cor === VERMELHO, pisc = perigo && Math.floor(t * 5) % 2 === 0;
@@ -287,7 +292,7 @@ function fichaRPG(t) {
   txt("LV " + nivelDe(p.id, t), x + 395, y0 + 231, { f: "P2", tam: 28, al: "center", cor: OL, sombra: false });
   txt("CLASSE", x + 500, y0 + 232, { f: "P2", tam: 20, cor: "#8a94c8", sd: 2 });
   const gl = Math.floor(t * 9) % 6 === 0;
-  txt(p.classe, x + 640 + (gl ? 8 : 0), y0 + 240, { f: "P2", tam: 40, cor: gl ? "#7cf0ff" : "#d9b3ff", sd: 4 });
+  txt(classeDe(p.id, t), x + 640 + (gl ? 8 : 0), y0 + 240, { f: "P2", tam: 40, cor: gl ? "#7cf0ff" : "#d9b3ff", sd: 4 });
   txt("HP 30/30   MP 0/0", x + 320, y0 + 312, { f: "P2", tam: 24, cor: "#b9c2e6", sd: 3 });
   const al = ult("alerta", t, a => a.t >= e.t), cmp = e.compara;
   const linhas = [...(e.atributos || []), ["ARMA"]];
@@ -378,18 +383,30 @@ function salao(t, te) {
   const falhou = ds.find(d => d.falha);
   let estado = "aceso", cor = null;
   if (falhou && t > falhou.t + 0.5) estado = "cinza";
+  else if (ultimo && ultimo.fica && !ultimo.falha && t - ultimo.t >= 1.4) cor = ultimo.cor;
   else if (ultimo && t - ultimo.t < 1.4) cor = ultimo.falha ? (Math.floor(t * 12) % 2 ? "#ffffff" : "#7a7f8a") : ultimo.cor;
   cristal(t, estado, cor);
   // estilhaços caindo na falha
   if (falhou && t > falhou.t + 0.5 && t < falhou.t + 1.4) { const kk = t - falhou.t - 0.5; for (let i = 0; i < 6; i++) R("#9aa0ab", 60 + i * 3, 100 + Math.round(kk * kk * 60) + i % 3, 1, 1); }
   // gente: os dois jovens, o Kael, o Dante entrando
-  const ord = ["j1", "j2", "kael", "dante"].map(id => {
+  const bl = ult("bloqueio", t, b => b.t >= te.t), inv = ult("invoca", t, v => v.t >= te.t);
+  const ord = (te.gente || ["j1", "j2", "kael", "dante"]).map(id => {
     const p = PERS[id], q = id === "kael" ? { x: 50, y: 152, anda: false } : posicao(id, t);
     return { p, ...q, y: id === "kael" ? 152 : (p.y ?? 150) };
   }).filter(q => q.x > -12 && q.x < LW + 12).sort((a, b) => a.y - b.y);
   for (const q of ord) {
-    const ex = exprEm(q.p.id, t), toca = q.p.id === "kael" && falhou && t > falhou.t - 0.4 && t < falhou.t + 0.6;
+    const dk = ds.find(d => d.quem === "kael"), ex = exprEm(q.p.id, t);
+    const toca = (q.p.id === "kael" && dk && t > dk.t - 0.4 && t < dk.t + 0.6) || (q.p.id === "dante" && bl && t > bl.t - 0.35 && t < bl.t + 0.15);
+    if (q.p.id === "kael" && inv && t > inv.t) { const pul = Math.floor(t * 6) % 2; g.fillStyle = "#1a0a26"; g.fillRect(q.x - 9 - pul, q.y - 1, 18 + 2 * pul, 4); g.fillStyle = "#5a2a7a"; g.fillRect(q.x - 7, q.y, 14, 1); }
     boneco(q.p.ap, q.x, q.y, { t, anda: q.anda, frame: Math.floor(t * 6) % 2, expr: ex, falando: falandoEm(q.p.id, t), acena: toca, seed: q.p.seed });
+  }
+  // a alma do goblin sobe da sombra do Kael e fica entre ele e o Dante
+  if (inv && t > inv.t) {
+    const k = t - inv.t, sobe = easeOut(clamp(k / 0.7)), gx = 50 + Math.round(easeOut(clamp(k / 0.7)) * 14), gy = 152 + Math.round((1 - sobe) * 10) + Math.round(Math.sin(t * 5));
+    g.save(); g.globalAlpha = (0.35 + 0.55 * sobe) * (Math.floor(t * 10) % 7 === 0 ? 0.7 : 1);
+    goblin(gx, gy, { fantasma: true, espelho: true, ataque: bl && t > bl.t - 0.2 && t < bl.t + 0.4, sombra: false });
+    g.restore();
+    fumaca(gx, 150, t, 22, 8, 11, "#2a1438");
   }
   for (const e of evs("emote", e => t >= e.t && t < e.t + (e.dura || 1))) { const q = posicao(e.quem, t); emoteRiso(q.x + 2, q.y - 52, (t - e.t) / (e.dura || 1)); }
   cx.imageSmoothingEnabled = false; cx.drawImage(low, 0, 0, W, H);
@@ -402,6 +419,15 @@ function salao(t, te) {
     cx.fillStyle = ultimo.cor; cx.globalAlpha = a; cx.fillRect(536 - 60 + Math.round(k * 8) * 4, 300, 120 - Math.round(k * 8) * 8, 600); cx.globalAlpha = 1;
   }
   if (falhou && t > falhou.t && t < falhou.t + 0.3) { cx.fillStyle = "rgba(255,255,255,.6)"; cx.fillRect(0, 300, W, 990); }
+  if (inv && t > inv.t) { const a = 0.16 + Math.sin(t * 4) * 0.05; const gr = cx.createRadialGradient(57 * P, 140 * P, 20, 57 * P, 140 * P, 420); gr.addColorStop(0, `rgba(180,107,224,${a})`); gr.addColorStop(1, "rgba(180,107,224,0)"); cx.fillStyle = gr; cx.fillRect(0, 300, W, 990); }
+  if (bl && t > bl.t && t < bl.t + 1.5) {
+    const k = t - bl.t;
+    if (k < 0.12) { cx.fillStyle = "rgba(230,214,255,.75)"; cx.fillRect(0, 300, W, 990); }
+    const s = back(clamp(k / 0.22)); cx.globalAlpha = k > 1.2 ? clamp((1.5 - k) / 0.3) : 1;
+    cx.save(); cx.translate(W / 2, 600); cx.scale(s, s);
+    txt("BLOQUEADO!", 0, 0, { f: "P2", tam: 84, al: "center", cor: LILAS, contorno: OL, sd: 7 }); cx.restore();
+    cx.globalAlpha = 1;
+  }
   // placas: classe de quem despertou; o Kael ganha "???"; o Dante, a dele
   const placas = [];
   for (const d of ds) placas.push([d.quem, d.falha ? "???" : d.classe, d.t]);
@@ -594,8 +620,9 @@ function escolha3(t, te) {
   cx.fillStyle = "rgba(8,6,20,.7)"; cx.fillRect(0, 0, W, H);
   const k = t - te.t, abre = passo(k / 0.25, 5), x = 60, w = 960, y0 = 330, h0 = 900, h = Math.round(h0 * abre);
   janela(x, y0 + (h0 - h) / 2, w, h); if (abre < 1) return;
-  txt("QUAL CLASSE", W / 2, y0 + 82, { f: "P2", tam: 40, al: "center", cor: AMARELO, sd: 4 });
-  txt("O KAEL DESPERTA?", W / 2, y0 + 140, { f: "P2", tam: 40, al: "center", cor: AMARELO, sd: 4 });
+  const [t1, t2] = (te.titulo || "QUAL CLASSE|O KAEL DESPERTA?").split("|");
+  txt(t1, W / 2, y0 + 82, { f: "P2", tam: 40, al: "center", cor: AMARELO, sd: 4 });
+  if (t2) txt(t2, W / 2, y0 + 140, { f: "P2", tam: 40, al: "center", cor: AMARELO, sd: 4 });
   (te.opcoes || []).forEach((o, i) => {
     const y = y0 + 190 + i * 230, ak = clamp((k - 0.3 - i * 0.25) / 0.2); if (ak <= 0) return;
     const fala = L.falas.find(f => f.t0 <= t && t <= f.t1 + 0.4);
@@ -617,6 +644,8 @@ function tremorM(t) {
     if (e.tipo === "golpe" && e.em_quem === "kael" && d > 0.3 && d < 0.6) a = Math.max(a, 24 * (1 - (d - 0.3) / 0.3));
     if (e.tipo === "critico" && d > 0.5 && d < 0.9) a = Math.max(a, 32 * (1 - (d - 0.5) / 0.4));
     if (e.tipo === "tela" && e.valor === "escada" && d > 0.45 && d < 0.8) a = Math.max(a, 16 * (1 - (d - 0.45) / 0.35));
+    if (e.tipo === "bloqueio" && d > 0 && d < 0.35) a = Math.max(a, 28 * (1 - d / 0.35));
+    if (e.tipo === "desperta" && !e.falha && d > 0 && d < 0.5) a = Math.max(a, 12 * (1 - d / 0.5));
     if (e.tipo === "desperta" && e.falha && d > 0 && d < 0.4) a = Math.max(a, 14 * (1 - d / 0.4));
   }
   if (!a) return [0, 0];

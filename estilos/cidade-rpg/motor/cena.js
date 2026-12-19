@@ -780,7 +780,7 @@ function levelup(t, te) {
     if (te.habilidade && k > 0.35 + linhas.length * 0.25) {
       const y = y0 + 70 + linhas.length * 60 + 14;
       cx.fillStyle = Math.floor(k * 4) % 2 ? "rgba(79,182,255,.3)" : "rgba(79,182,255,.18)"; cx.fillRect(140, y - 46, 800, 68);
-      icone("escudo", 160, y - 40, 5);
+      icone(te.iconeHab || "escudo", 160, y - 40, 5);
       txt("NOVA HABILIDADE: " + te.habilidade, 230, y, { f: "P2", tam: 26, cor: "#9fe0ff", sd: 3 });
     }
     if (te.item && k > 0.35 + linhas.length * 0.25 + (te.habilidade ? 0.3 : 0)) {

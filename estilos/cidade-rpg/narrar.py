@@ -293,6 +293,8 @@ def mixar(voz, eventos, dur):
             if e.get("secreta"): poe(bus, brilho_item(), t, 1.0); poe(bus, jingle_chip(), t + 0.1, 0.6)
             else: poe(bus, moedas(6), t, 0.7)
         elif k == "alma": poe(bus, sussurro(e.get("dura", 1.5)), t, 1.1)
+        elif k == "invoca": poe(bus, sussurro(1.4), t, 1.1); poe(bus, coro([f("D", 3), f("A", 3), f("C", 4)], 1.6), t + 0.2, 0.7)
+        elif k == "bloqueio": poe(bus, clang(), t, 1.1); poe(bus, chiado(0.3, 12, 9), t, 0.5)
         # A Vila dos Seguidores (motor vila)
         elif k == "luzes":
             d = e.get("dura", 3.0); notas = [f(n_, o) for o in (5, 6) for n_ in ("C", "E", "G", "A")]

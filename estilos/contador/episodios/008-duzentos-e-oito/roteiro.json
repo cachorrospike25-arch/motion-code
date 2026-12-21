@@ -1,0 +1,235 @@
+{
+ "titulo": "Duzentos e oito",
+ "cena": {
+  "beto": {
+   "x": 300,
+   "cor": true,
+   "num": "1",
+   "v": {
+    "pele": "#c98a5e",
+    "cor": "#4fb6e8",
+    "calca": "#2f3550",
+    "cabelo": "careca"
+   }
+  },
+  "lia": {
+   "x": 520,
+   "fixo": true,
+   "num": "1,2K",
+   "v": {
+    "pele": "#f2c29b",
+    "cor": "#ff6fae",
+    "calca": "#2f3a6b",
+    "cabelo": "longo",
+    "cabCor": "#7a3b1e"
+   }
+  },
+  "tito": {
+   "x": 800,
+   "cor": true,
+   "fixo": true,
+   "num": "210",
+   "v": {
+    "pele": "#e9b48c",
+    "cor": "#ff7a3d",
+    "calca": "#3b4a8f",
+    "cabelo": "topete",
+    "cabCor": "#4a2c1a"
+   }
+  },
+  "multidao": {
+   "n": 14
+  },
+  "passantes": []
+ },
+ "falas": [
+  {
+   "texto": "O Tito tinha 214. Depois 210. Hoje acordou com 208.",
+   "destaque": [
+    "214.",
+    "210.",
+    "208."
+   ],
+   "pausa": 0.3,
+   "voz": "O Tito tinha duzentos e catorze. Depois, duzentos e dez. Hoje acordou com duzentos e oito.",
+   "eventos": [
+    {
+     "tipo": "numeros",
+     "em": 0
+    },
+    {
+     "tipo": "camera",
+     "x": 700,
+     "y": 1180,
+     "z": 1.25,
+     "em": 0,
+     "dura": 0.01
+    },
+    {
+     "tipo": "tito_num",
+     "de": "210",
+     "para": "208",
+     "em": -1.4
+    },
+    {
+     "tipo": "notifica",
+     "nome": "208 seguidores",
+     "texto": "eram 210",
+     "mais": "-2",
+     "em": -1.4,
+     "dura": 2.8
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "choque",
+     "em": -1.1
+    }
+   ]
+  },
+  {
+   "texto": "No fim da rua, o farol do Apagador acendeu.",
+   "destaque": [
+    "Apagador"
+   ],
+   "pausa": 0.3,
+   "eventos": [
+    {
+     "tipo": "farol",
+     "em": 0.6
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "triste",
+     "em": 0.9
+    },
+    {
+     "tipo": "camera",
+     "x": 540,
+     "y": 1090,
+     "z": 1.0,
+     "em": 0.2,
+     "dura": 1.4
+    }
+   ]
+  },
+  {
+   "texto": "Mas ele só leva quem chega a zero. E 208 pessoas ainda estão aqui.",
+   "destaque": [
+    "zero.",
+    "208",
+    "aqui."
+   ],
+   "pausa": 0.3,
+   "voz": "Mas ele só leva quem chega a zero. E duzentas e oito pessoas ainda estão aqui.",
+   "eventos": [
+    {
+     "tipo": "multidao",
+     "em": 1.6
+    },
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "neutro",
+     "em": 2.0
+    }
+   ]
+  },
+  {
+   "texto": "Aí o Tito fez a conta: se cada um trouxer só uma pessoa, vira 416.",
+   "destaque": [
+    "uma",
+    "416."
+   ],
+   "pausa": 0.3,
+   "voz": "Aí o Tito fez a conta: se cada um trouxer só uma pessoa, vira quatrocentos e dezesseis.",
+   "eventos": [
+    {
+     "tipo": "expr",
+     "quem": "tito",
+     "expr": "feliz",
+     "em": 1.2
+    },
+    {
+     "tipo": "notifica",
+     "nome": "se cada um trouxer 1",
+     "texto": "208 + 208 = 416",
+     "mais": "+208",
+     "em": -1.8,
+     "dura": 2.6
+    },
+    {
+     "tipo": "acena",
+     "quem": "tito",
+     "em": -1.4,
+     "dura": 1.4
+    },
+    {
+     "tipo": "acena",
+     "quem": "beto",
+     "em": -1.2,
+     "dura": 1.3
+    },
+    {
+     "tipo": "acena",
+     "quem": "lia",
+     "em": -1.0,
+     "dura": 1.3
+    }
+   ]
+  },
+  {
+   "texto": "Comenta ENTREI com o seu nome: no próximo episódio você aparece na cidade. E manda pra quem ainda não chegou.",
+   "destaque": [
+    "ENTREI",
+    "nome:",
+    "manda"
+   ],
+   "pausa": 0.3,
+   "voz": "Comenta entrei com o seu nome: no próximo episódio você aparece na cidade. E manda pra quem ainda não chegou.",
+   "eventos": [
+    {
+     "tipo": "meta",
+     "rotulo": "PRO CAFÉ VIP",
+     "atual": 208,
+     "total": 1000,
+     "marca": "1K",
+     "em": 0.2
+    },
+    {
+     "tipo": "fim",
+     "titulo": "208 NA CIDADE",
+     "linha": "COMENTA ENTREI",
+     "em": 2.4
+    }
+   ]
+  },
+  {
+   "texto": "Dinheiro também cresce de um em um. O curso Não Perca Mais Tempo, de investimentos e mentoria, já está aberto. Link na bio.",
+   "destaque": [
+    "Dinheiro",
+    "um",
+    "Não",
+    "Perca",
+    "Mais",
+    "Tempo,",
+    "aberto."
+   ],
+   "pausa": 0.6,
+   "eventos": [
+    {
+     "tipo": "produto",
+     "titulo": "E O SEU DINHEIRO?",
+     "itens": [
+      "CURSO NÃO PERCA MAIS TEMPO",
+      "INVESTIMENTOS + MENTORIA",
+      "JÁ ESTÁ ABERTO"
+     ],
+     "linha": "LINK NA BIO",
+     "em": 0.2
+    }
+   ]
+  }
+ ]
+}
